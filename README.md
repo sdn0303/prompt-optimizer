@@ -144,7 +144,7 @@ Anthropic updates the per-model pages often. When a page says something newer th
 
 ## Contributing
 
-Issues and pull requests are welcome. For changes to the references, cite the official page that supports the change. Pages that only repeat official docs (community guides) may be noted, but they never override a primary source.
+Contributions are reviewed and merged by the maintainer. Please open an issue before a pull request, and read [CONTRIBUTING.md](CONTRIBUTING.md). Report security problems privately as described in [SECURITY.md](SECURITY.md).
 
 ## Japanese edition
 
