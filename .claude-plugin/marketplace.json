@@ -1,0 +1,14 @@
+{
+  "name": "prompt-optimizer",
+  "description": "A Claude plugin that rewrites rough chat requests into prompts tuned for a specific Claude model.",
+  "owner": {
+    "name": "sdn0303"
+  },
+  "plugins": [
+    {
+      "name": "prompt-optimizer",
+      "source": "./",
+      "description": "Rewrite a rough chat request into a prompt tuned for a specific Claude model, grounded in Anthropic's official prompting docs."
+    }
+  ]
+}

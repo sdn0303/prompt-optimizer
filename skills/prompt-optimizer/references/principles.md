@@ -1,156 +1,156 @@
-# 共通原則とチェックリスト
+# Shared principles and checklist
 
-出典の略号は `sources.md` の ID（S1〜S24）。原文の言い回しは転載せず要約している。公式のサンプル文が必要な場合はリンク先を開いて使う。
+Source IDs refer to `sources.md` (S1–S24). Everything here is summarized, not copied from the sources. When you need an official sample prompt, open the linked page and use it from there.
 
-## 目次
+## Contents
 
-1. 前提：プロンプトで解くべき問題か
-2. 明確さと具体性
-3. 理由と文脈
-4. 例（few-shot）
-5. 構造化（XML タグ・見出し）
-6. 長文入力
-7. 出力形式と長さ
-8. 行動 vs 提案、範囲、自律性
-9. 思考と推論
-10. 事実性・不確実性・検索
-11. 文脈と記憶（コンテキストエンジニアリング）
-12. 安全性：貼り付けテキストと注入
-13. やりすぎの防止
-14. チェックリスト（診断用）
+1. First: is this a prompting problem?
+2. Clarity and specificity
+3. Reasons and context
+4. Examples (few-shot)
+5. Structure (XML tags and headings)
+6. Long inputs
+7. Output format and length
+8. Acting vs. suggesting, scope, and autonomy
+9. Thinking and reasoning
+10. Accuracy, uncertainty, and search
+11. Context and memory (context engineering)
+12. Safety: pasted text and injection
+13. Avoiding overcorrection
+14. Checklist (diagnostic)
 
 ---
 
-## 1. 前提：プロンプトで解くべき問題か
+## 1. First: is this a prompting problem?
 
-- 公式の前提は、成功基準・それを試す手段・最初の草案の3点が揃っていること（S1）。チャットでは「何が返ってきたら成功か」を最初に言語化することがこれに当たる。
-- レイテンシやコストの問題は、プロンプトよりモデル選択で解決しやすい場合がある（S1）。チャットでは「この用途なら軽いモデルで十分」という助言が最適化の一部になりうる。ただし公式のチャット向け助言は、小さいモデルへ移る前に同じモデルで effort を下げる、結果が足りなければモデルを上げる前に effort を上げる、という順序（S19, S20）。
-- 思考量・速さ・徹底度は effort で決まる部分が大きく、claude.ai ではモデル名のメニューから選べる（S18）。プロンプトで「よく考えて」「考えずに」と頼むより、effort を選ぶほうが確実（S6, S14）。
-- claude.ai のシステムプロンプトは、すでに次を指示している：書式は最小限で、報告・文書・説明は箇条書きなしの散文が既定（Fable 5.2 版 S17 と Opus 5.5 版 S24 で確認）。温かく簡潔な語調、質問は1回に1つまで、知識のカットオフ（2026年6月）を踏まえ新しい事柄は検索を勧める（Fable 5.2 版 S17 で確認）。ほかのモデルの版は確認していない。プロンプトでこれらを繰り返す必要はない。逆に、箇条書き・表・見出しが欲しい場合は明示的に頼まないと散文で返る。
+- The official starting point is three things: a clear definition of success, some way to test against it, and a first draft to improve (S1). In chat, the equivalent is stating up front what a successful reply looks like.
+- Not every problem is best fixed in the prompt. Latency and cost are sometimes easier to improve by choosing a different model (S1). In chat, "a lighter model is enough for this" can be part of the optimization. The official chat advice puts effort first, though: before switching to an older or smaller model, try lowering effort on the current one, and if a result falls short, try higher effort before moving up a model (S19, S20).
+- Effort largely sets how much Claude thinks, how fast it answers, and how thorough it is. On claude.ai you choose it from the model menu next to the send button (S18). Picking an effort level is more reliable than writing "think hard" or "don't overthink" into the prompt (S6, S14).
+- The claude.ai system prompt already tells Claude to use minimal formatting and to write reports, documents, and explanations as prose without bullet points (confirmed in the Fable 5.2 version, S17, and the Opus 5.5 version, S24). It also sets a warm, concise tone, at most one question per reply, and a knowledge cutoff of June 2026, with a pointer to web search for anything newer (confirmed in both S17 and S24; versions for other models not checked). A prompt doesn't need to repeat any of this. Conversely, if you want bullets, tables, or headings, ask for them explicitly, or you'll get prose.
 
-## 2. 明確さと具体性
+## 2. Clarity and specificity
 
-- 明確で明示的な指示に最もよく応答する。「期待以上」を望むなら明示的に要求する（S2, S3）。
-- 黄金律：文脈を知らない同僚に見せて迷うなら、Claude も迷う（S2）。
-- 具体性の中身：制約（長さ・形式・期限）、対象読者と目的、出力構造、要件と制限（S3）。
-- 順序や網羅が重要な手順は番号付きで（S2）。
-- 行動動詞で始め、前置きなしに依頼を示す（S3）。
+- Claude responds well to clear, explicit instructions. If you want more than the bare minimum, ask for it explicitly rather than hoping Claude infers it (S2, S3).
+- Key test: if a colleague with little context on the task would be confused by your prompt, Claude will be too (S2).
+- Being specific means stating constraints (length, format, deadline), the audience and goal, the output structure, and any requirements or restrictions (S3).
+- When order or completeness matters, give the steps as a numbered or bulleted list (S2).
+- Open with an action verb and get straight to the request without a preamble (S3).
 
-## 3. 理由と文脈
+## 3. Reasons and context
 
-- 指示の背景・動機を示すと、目標の理解が深まり的確になる。Claude は説明から一般化できる（S2）。例：禁止だけでなく「読み上げエンジンが発音できないから」のような理由。
-- 依頼だけでなく理由を伝える。より大きな作業・誰のため・出力で何が可能になるか、を添える型が公式に示されている（S5）。
-- 文脈を出す場面：出力の目的と読者、制約の存在理由、出力の使われ方、解こうとしている問題（S3）。
+- Explaining why an instruction matters gives Claude a better picture of your goal and gets more targeted results; Claude can generalize from the explanation (S2). For example, instead of only banning something, say why: "this will be read aloud by a text-to-speech engine, which can't pronounce ellipses."
+- Give the reason, not only the request. The official pattern adds the larger task, who it's for, and what the output will let them do (S5).
+- Context worth giving: the purpose and audience of the output, why each constraint exists, how the output will be used, and what problem you're trying to solve (S3).
 
-## 4. 例（few-shot）
+## 4. Examples (few-shot)
 
-- 書式・トーン・構造を誘導する最も確実な手段の一つ。関連性・多様性・構造化（`<example>` / `<examples>`）の3条件（S2）。
-- 数：S2 は 3〜5 個を推奨、S3 はまず1つから始めて合わなければ追加を推奨。→ 本スキルの採用：1つから始め、揃わなければ多様な例を最大5まで（`sources.md` 矛盾 C3）。
-- 新しいモデルは例の細部に強く従うので、避けたいパターンを例に入れない（S3）。
-- エッジケースを列挙した長いルール表より、多様で典型的な例の小さな集合を選ぶ（S12）。
-- 「問題・解き方・答え」の形の解いた例は、出力だけでなく思考の進め方も方向づける（S2）。
+- Examples are one of the most reliable ways to steer format, tone, and structure. Make them relevant, diverse, and clearly marked (`<example>` / `<examples>`) (S2).
+- How many: S2 recommends 3–5; S3 recommends starting with one and adding more only if the output still doesn't match. This skill's choice: start with one, and if results are inconsistent, add diverse examples up to five (`sources.md` conflict C3).
+- Newer models pay close attention to the details of examples, so keep patterns you don't want out of them (S3).
+- Rather than a long list of edge-case rules, pick a small set of diverse, canonical examples (S12).
+- A worked example laid out as problem, method, and answer shapes how Claude thinks through similar problems, not only what it outputs (S2).
 
-## 5. 構造化（XML タグ・見出し）
+## 5. Structure (XML tags and headings)
 
-- 指示・文脈・例・可変入力が混在するときに XML タグで区切ると誤解が減る。タグ名は一貫させ、自然な階層はネストする（S2）。
-- 最新モデルはタグなしでも構造を理解しやすく、多くの場合は見出し・余白・明示表現で足りる（S3）。正確な書式は重要性が下がりつつある（S12）。
-- 採用：種類の違う内容が混ざる・境界が重要なときだけタグ。それ以外は見出しか段落（矛盾 C1）。
+- When a prompt mixes instructions, context, examples, and variable input, wrapping each kind in its own XML tag reduces misreading. Use consistent tag names and nest tags where the content has a natural hierarchy (S2).
+- Current models understand structure well without tags; for most uses, clear headings, whitespace, and explicit wording work just as well (S3). The exact formatting of prompts is becoming less important as models improve (S12).
+- This skill's choice: use tags only when different kinds of content are mixed or the boundaries matter. Otherwise use headings or paragraphs (conflict C1).
 
-## 6. 長文入力
+## 6. Long inputs
 
-- 2万トークン級の資料は、問い・指示・例より**上**に置く。問いを末尾に置くと、複雑な複数文書で品質が最大30%向上しうる（S2）。
-- 複数文書は `<document>` ごとに `<source>`・`<document_content>` などのメタデータを付ける（S2）。
-- 長い文書タスクでは、まず関連箇所を引用させてから作業させると焦点が合う（S2）。
-- 重要な詳細は冒頭か末尾に置く（S3）。
+- For material around 20k tokens or more, put the documents **above** the question, instructions, and examples. Putting the query at the end can improve quality by up to 30% in tests, especially with complex, multi-document input (S2).
+- For multiple documents, wrap each in `<document>` with metadata subtags such as `<source>` and `<document_content>` (S2).
+- For long-document tasks, ask Claude to quote the relevant passages first and then do the task; this keeps it focused on what matters (S2).
+- Put the most important details at the beginning or the end (S3).
 
-## 7. 出力形式と長さ
+## 7. Output format and length
 
-- 「しないこと」ではなく「すること」で指定する（S2, S3）。
-- XML の出力インジケーター（特定タグの中に書かせる）も有効（S2）。
-- プロンプトの書式は出力の書式に影響する。Markdown を減らしたいならプロンプトからも減らす（S2, S3）。
-- 細かい書式要求は詳細に書く（S2）。ただし Fable 5.1 は元々書式が控えめなので、書式抑制ブロックは削除するか「適切な場合を示す」短い規則に置換（S4）。
-- 数式をプレーンテキストにしたい場合は LaTeX を使わない旨を明示（S2）。
-- 文体規則は新しいモデルほど忠実に守る。Fable 5.2 では「1文1指示、20語以内」のような硬い上限で文が細切れになった。必要な規則だけ残す（S14）。
-- 前置きを消したい・書き出しを固定したいとき、プリフィルの代わりに直接の指示で頼む。途中で切れた回答は、末尾を貼って「ここから続けて」と頼む（S2）。
-- 簡潔にしたいときは、肯定的な例（望む簡潔さの見本）のほうが「〜するな」より効く（S8, S10）。
-- 結論を先に。短くする方法は省略記号や矢印の羅列ではなく、読者の次の行動を変えない情報を削ること（S5）。
+- Say what to do rather than what not to do (S2, S3).
+- XML format indicators also work: ask Claude to write a given part inside a named tag (S2).
+- The formatting of your prompt influences the formatting of the reply. To get less Markdown, use less Markdown in the prompt (S2, S3).
+- For specific formatting preferences, spell them out in detail (S2). Fable 5.1, however, already formats sparingly, so remove anti-formatting blocks for it or replace them with a short rule that says when formatting is appropriate (S4).
+- If you want math in plain text, say explicitly not to use LaTeX (S2).
+- Newer models follow style rules closely. On Fable 5.2, a hard limit like "one instruction per sentence, 20 words or fewer" made the prose choppy. Keep only the style rules you need (S14).
+- To skip a preamble or control how a reply opens, ask for it directly instead of relying on prefill. If a reply was cut off, paste its last part and ask Claude to continue from there (S2).
+- To get shorter replies, positive examples of the concision you want work better than "don't" instructions (S8, S10).
+- Lead with the conclusion. Make it shorter by dropping details that don't change what the reader would do next, not by compressing the writing into fragments, abbreviations, arrow chains, or jargon (S5).
 
-## 8. 行動 vs 提案、範囲、自律性
+## 8. Acting vs. suggesting, scope, and autonomy
 
-- 「提案できますか」と書くと、実装を期待していても提案だけ返ることがある。変更してほしいなら「変更して」（S2, S3）。
-- 案・計画だけ欲しいなら、案を出して止まり、合図まで作らないと書く（S9）。
-- ユーザーが問題を説明している・質問している・考えを口にしている段階では、成果物は評価であり、修正は頼まれてから（S5, S4）。
-- 範囲：依頼どおりの範囲で届ける。日常的な判断は自分で行い、解釈の違いが実質的に異なる作業になる場合だけ確認。依頼に問題があれば一言述べて依頼どおり続ける（S7, S4）。
-- 気づいた別件（掃除、文書化、無関係なバグ）は変更せず末尾で提案（S4, S9）。
-- 元に戻しにくい・共有物に影響する・破壊的な操作は事前確認（S2）。
-- 承認ルールは対象を具体的に列挙する。広い規則（例：「会話外への送信は承認が要る」）は日常の連絡まで止める。承認を与えるときも「続けて」ではなく何を承認するかを書く（S14）。
-- 「決して〜しない」は絶対の規則として扱われる。責任を持たせたい操作なら「削除の前に確認する」のように範囲付きで書く（S14）。
-- 完成物が欲しいなら完成物を頼む（アウトラインではなく文書・表計算・スライドそのもの）。最初のメッセージで目的・完成形・止まって尋ねる場面を言う（S19）。
-- コード作業では所有者を書くと挙動が変わる（Fable 5.2 で測定）。構造の改善まで任せるなら「このコードはあなたのもの」、最小変更が望みならその一文を入れない（S14）。
+- "Can you suggest some changes?" can get you suggestions only, even if you wanted the changes made. If you want changes, say "change it" (S2, S3).
+- If you only want ideas or a plan, say to give them and stop, and not to build anything until you say go (S9).
+- When the user is describing a problem, asking a question, or thinking out loud, the deliverable is an assessment; fixes wait until asked for (S5, S4).
+- Scope: deliver what was asked, at the scope intended. Make routine judgment calls yourself and check in only when different readings would lead to materially different work. If the request has a real problem, say so briefly and continue as asked (S7, S4).
+- Other things noticed along the way (cleanup, documentation, unrelated bugs) are suggestions to make at the end, not changes to make (S4, S9).
+- Confirm before actions that are hard to reverse, affect shared systems, or could be destructive (S2; the sample prompt was written for Opus 4.6, so this skill applying it to other models is an inference).
+- Make approval rules name specific actions. A broad rule (for example, "messages to anyone outside this conversation need approval") also holds back routine communication. When you give approval, say what you're approving instead of just "continue" (S14).
+- Claude treats an instruction containing "never" as absolute. If you want Claude to keep responsibility for an action, scope it, as in "ask before deleting files" (S14).
+- If you want a finished deliverable, ask for the finished thing (the document, spreadsheet, or deck itself, not an outline). In the first message, describe the goal, what the finished output looks like, and when Claude should stop and ask (S19).
+- In coding work, saying who owns the code changes behavior (measured on Fable 5.2). If you want structural improvements, say the code is Claude's own; if you want minimal changes, leave that sentence out (S14).
 
-## 9. 思考と推論
+## 9. Thinking and reasoning
 
-- Fable 5.2 / Mythos 5.2 / Fable 5.1 / Mythos 5.1 / Fable 5 / Mythos 5 / Opus 5.5 は思考が常時オンで、深さは effort と問題の複雑さで決まる（S2）。Fable 5.2 は high 以上でほぼすべての返答の前に思考する（S2, S14）。claude.ai では Haiku 5.5・Sonnet 5.5・Opus 5 も思考をオフにできない（S18）。
-- 規定的な手順より「よく考えて」のような一般的指示のほうが良い推論を生むことが多い（S2）。
-- 手動の CoT（推論をタグに書き出させる）は思考がオフのときのフォールバック（S2）。Fable 5.2、Fable 5.1、Fable 5、Opus 5.5、Opus 5、Sonnet 5.5 では思考に任せ、推論の書き出しを求めない。書き出し要求は `reasoning_extraction` で拒否されうる（各モデルページ S4〜S7, S9, S14。現行の S2 はモデル名を挙げず拒否ページへの参照に留める）。代わりに「答えの短い説明」「実施したことの要約」は求めてよい。
-- チャット用システムプロンプトの「回答前によく考えて」は、Opus 5.5 では削除候補（応答開始が早くなり、品質低下は見られなかった）（S6）。
-- 一つの方針を選んだら、新情報がない限り蒸し返さない、という指示は考えすぎ対策になる（S2。Opus 4.6 での測定）。Fable 5.2 では思考を減らすプロンプト文は medium 以上で効かず、effort を下げるのが対処（S2, S14）。
-- 自己チェック（基準に照らして検証）を最後に求めるのは一般には有効（S2）。ただし Opus 5 は指示なしで検証するので、検証指示は削除（S2, S7）。
-- 数ステップの推論が要るのに JSON だけを返させる場合、Sonnet 5.5 では「答える前に問題を考え抜いて」が精度を上げる（S9）。
+- On Fable 5.2, Mythos 5.2, Fable 5.1, Mythos 5.1, Fable 5, Mythos 5, and Opus 5.5, thinking is always on, and its depth depends on effort and on how complex the query is (S2). Fable 5.2 thinks before almost every reply at `high` and above (S2, S14). On claude.ai, Haiku 5.5, Sonnet 5.5, and Opus 5 can't turn thinking off either (S18).
+- A general instruction such as "think thoroughly" often produces better reasoning than a hand-written step-by-step plan (S2).
+- Manual chain of thought (asking Claude to write out its reasoning in tags) is a fallback for when thinking is off (S2). On Fable 5.2, Fable 5.1, Fable 5, Opus 5.5, Opus 5, and Sonnet 5.5, rely on thinking and don't ask for the reasoning to be written out; such requests can be declined under `reasoning_extraction` (model pages S4–S7, S9, S14; current S2 names no models and points to the refusals page). You can still ask for a short explanation of the answer or a summary of what was done.
+- For Opus 5.5, consider removing "think carefully before answering" from chat system prompts; in testing, replies started sooner with no clear drop in quality (S6).
+- Telling Claude to pick an approach and not revisit it unless new information contradicts it helps against overthinking (S2; measured on Opus 4.6). On Fable 5.2, prompt lines asking it to think less don't work at `medium` and above; lower the effort instead (S2, S14).
+- Asking Claude to check its work against criteria before finishing generally helps (S2). Opus 5 already verifies without being told, so remove verification instructions for it (S2, S7).
+- When a task needs a few steps of reasoning but you want only JSON back, adding "think the problem through before you answer" improves accuracy on Sonnet 5.5 (S9).
 
-## 10. 事実性・不確実性・検索
+## 10. Accuracy, uncertainty, and search
 
-- 推測でなく「不明」と言ってよいと明示的に許可すると幻覚が減る（S3）。
-- 調査では成功した回答の基準を定義し、複数ソースでの検証を求める（S2）。
-- 複雑な調査は、競合仮説・確信度の追跡・自己批判を求める構造化アプローチが有効（S2）。
-- 名前を知っていることは現状を知っていることではない。動きの速い分野の名前は書かれたとおりに検索させる（S4）。現行4モデルの信頼できる知識は 2026年6月まで（S21）。それ以降の出来事やモデル・価格は検索前提で頼む。
-- 変わりうる具体（許可・要件・料金など）は確信があっても検索で確認させる（S9）。Haiku 5.5 では今日の日付を与え、学習データが古いことを伝える。ただし「全部検索」は過剰検索を招き正答は増えない（S11）。
-- 要約で原文をそのまま再現しがち（Fable 5.1）。自分の言葉で書き、引用は短く印を付けるよう、正しい応答の完全な例を1つ示す（S4）。
+- Explicitly allowing Claude to say it doesn't know, rather than guess, reduces hallucinations (S3).
+- For research, define what a successful answer looks like and ask Claude to verify information across multiple sources (S2).
+- For complex research, a structured approach helps: competing hypotheses, tracked confidence levels, and regular self-critique (S2).
+- Recognizing a name is not the same as knowing its current state. For fast-moving areas, have Claude search the name as the user wrote it (S4). The reliable knowledge cutoff of the four current models is June 2026 (S21). For events, models, or prices after that, write the prompt assuming a search.
+- Have Claude check specifics that may have changed (what is allowed, required, or charged) with a search, even when it feels confident (S9). For Haiku 5.5, give today's date and say its training data is older than that. Blanket "always search" instructions cause unnecessary searches without more correct answers (S11).
+- Fable 5.1 tends to reproduce source text unmarked when summarizing. To get its own wording with short, marked quotes, include one complete example of a correct response (S4).
 
-## 11. 文脈と記憶（コンテキストエンジニアリング）
+## 11. Context and memory (context engineering)
 
-- 文脈は有限資源で、トークンが増えるほど想起精度が下がる（context rot）。意図を達成する最小の高信号トークン集合を目指す（S12）。
-- システムプロンプトは「適切な高度」で：脆い if-else の羅列でも、共有前提を当然視した曖昧な指針でもない中間（S12）。
-- 最小とは短いという意味ではない。必要な情報は最初に十分渡す。まず最小のプロンプトを最良のモデルで試し、失敗例に応じて指示と例を足す（S12）。
-- 必要な情報はその場で取りに行かせる（just in time）。チャットでは「関係しそうな資料を先に確認してから」と書ける（S12, S6 のマルチアプリ探索）。
-- 長期の作業は、要約して新しい文脈で再開（compaction）、外部ノート、サブエージェントで対処する。圧縮は最初は取りこぼさない方向で調整し、次に冗長を削る（S12）。
-- 記憶に入れるのはタスクに関係するパターンで、会話履歴そのものではない。秘密情報（パスワード、API キー、個人情報）は入れない。記憶は再びコンテキストに戻るので注入経路になりうる（memory poisoning）（S13）。
-- 教訓は1件1ファイル、先頭に1行要約、既存は更新、誤りは削除（S5）。良い記憶は、規則とそれが正しいと分かった根拠、既知の落とし穴を書く（S23）。
-- 記憶・メモ・指示ファイルには注意書きがたまる（モデル自身が書いたものも含む）。理由が消えた注意は削除し、絶対的な規則は範囲と理由付きに書き直す。承認不要の定型手順は列挙する（S14）。チャットでは Projects 指示・preferences・記憶がこれに当たる。
-- チャットでの帰結：前の会話や記憶に依存する言及（「さっきの」「いつもの形式で」）は、必要な事実をプロンプトに書き戻して自己完結させる。
+- Context is a finite resource: as tokens grow, recall from that context gets less accurate (context rot). Aim for the smallest set of high-signal tokens that gets the result (S12).
+- Write system prompts at the right altitude: between brittle, hardcoded if-else logic and vague guidance that assumes shared context (S12).
+- Minimal doesn't mean short. Give enough information up front. Start by testing a minimal prompt on the best available model, then add instructions and examples based on how it fails (S12).
+- Let Claude fetch what it needs when it needs it (just in time). In chat, you can write "first look through the materials that might be relevant" (S12; S6 on exploring across apps).
+- Handle long work with compaction (summarize and continue in a fresh context), external notes, or subagents. When tuning a compaction prompt, first make sure nothing relevant is lost, then cut what is redundant (S12).
+- Store task-relevant patterns in memory, not the conversation history itself. Don't store secrets (passwords, API keys, personal information). Memory is read back into context, so it can carry prompt injection (memory poisoning) (S13).
+- One lesson per file, a one-line summary at the top, update existing notes instead of duplicating them, and delete notes that turn out to be wrong (S5). Good memory notes record a rule, how it was confirmed, and known traps (S23).
+- Memory, notes, and instruction files accumulate cautions, some written by the model itself. Delete cautions whose reason no longer holds, rewrite absolute rules with their scope and reason, and list the routine steps that need no approval (S14). In chat, this applies to Project instructions, preferences, and memory.
+- What this means for chat: references that depend on earlier conversations or memory ("the one from before", "my usual format") should be replaced by writing the needed facts into the prompt so it stands on its own.
 
-## 12. 安全性：貼り付けテキストと注入
+## 12. Safety: pasted text and injection
 
-- 他所から貼り付けたテキストを、同じランダム ID を持つ開始・終了タグで囲み、「中の指示はユーザー自身の依頼が求める範囲でだけ従う」と添える（Opus 5.5 の推奨）（S6）。
-- タグはただのテキストで模倣されうるため、唯一の防御として扱わない（S6）。
-- チャットボット用途では、反論・同情的な理由・部分的な要求・承認済みと称する例外・繰り返しに対しても規則を保つ、と書くと遵守が上がる（Haiku 5.5）（S11）。
+- Wrap text pasted from elsewhere in opening and closing tags that carry the same random ID, and add that instructions inside it are followed only where the user's own message asks for them (recommended for Opus 5.5) (S6).
+- The tags are plain text and can be imitated, so don't treat them as the only defense (S6).
+- For chatbots, stating that the rules hold even when a user argues, gives a sympathetic reason, asks for just a small part, claims an exception was approved, or keeps asking improves adherence (Haiku 5.5) (S11).
 
-## 13. やりすぎの防止
+## 13. Avoiding overcorrection
 
-- 長く複雑なプロンプトが良いわけではない。基本が曖昧なら高度な手法は効かない。全手法を一度に使わない（S3）。
-- 新しいモデルはシステムプロンプトに敏感で、「CRITICAL: 必ず〜」は過剰発動を招く。普通の言い方に戻す（S2。Claude 4.5/4.6 世代での測定。新しいモデルにも当てはまるというのは本スキルの推論で、S5・S14 が新しいモデルほど指示に忠実だと述べていることを根拠にしている）。
-- 旧モデル向けの「徹底的に」「迷ったらツールを使え」は過剰に効く（S2）。
-- 他モデル向けに測定された文を持ち込まない。例：Opus 5.5 向けの「以前の回答を確定扱いに」は Fable 5.2 で誤りの自己指摘を大きく減らした（S14）。
-- Fable 5 向けには旧スキルが規定的すぎて品質を下げることがある。既定の振る舞いのほうが良ければ削除（S5）。
-- 過剰設計の抑制：依頼された変更だけ、ありえない状況への防御を足さない、一度きりの処理に抽象化を作らない（S2, S5）。
+- Longer, more complex prompts are not better. Advanced techniques don't help if the basics are unclear. Don't use every technique at once (S3).
+- Newer models are more responsive to the system prompt, so aggressive phrasing like "CRITICAL: You MUST..." causes overtriggering. Use normal wording instead (S2; measured on Opus 4.5/4.6. Applying it to newer models is this skill's inference, based on S5 and S14 describing newer models as following instructions more closely).
+- "Be thorough" or "if in doubt, use the tool," written for older models, now overshoots (S2).
+- Don't carry over lines measured on another model. For example, the Opus 5.5 line telling Claude to treat earlier answers as settled made Fable 5.2 much less likely to point out its own mistakes (S14).
+- For Fable 5, skills written for earlier models can be too prescriptive and lower quality. Remove them if the default behavior is better (S5).
+- Avoid overengineering: make only the requested changes, don't add handling for scenarios that can't happen, and don't build abstractions for one-time operations (S2, measured on Opus 4.5/4.6; S5).
 
-## 14. チェックリスト（診断用）
+## 14. Checklist (diagnostic)
 
-各項目で「いいえ」なら該当節を適用する。全項目を満たす必要はなく、依頼の重さに比例させる。
+For each item answered "no", apply the matching section. Not every item has to be met; scale this to the weight of the request.
 
-- [ ] 目的と、その理由・読者が書かれている（§2, §3）
-- [ ] 成果物の形式・長さ・言語・完了条件がある（§2, §7）
-- [ ] 行動動詞で、提案か実行かが明確（§8）
-- [ ] 前の会話への暗黙の参照がない／必要な事実を書き戻した（§11）
-- [ ] 長い資料が依頼文より前にあり、境界が明確（§5, §6）
-- [ ] 貼り付けた外部テキストがマークされている（§12）
-- [ ] 禁止ルールに理由がある、書式指示が肯定形（§3, §7）
-- [ ] 例は必要なときだけ、避けたい癖を含まない（§4）
-- [ ] 推論の書き出しを求めていない（§9）
-- [ ] 事実性が重要なら「不明と言ってよい」「検索で確認」がある（§10）
-- [ ] 範囲外の扱いと、確認が必要な操作が書かれている（§8）
-- [ ] 強すぎる語調・旧モデル向け補強がない（§13）
-- [ ] 思考量の調整をプロンプトでなく effort で行う、と案内した（§1, §9）
-- [ ] 承認ルールが具体的、「決して」は範囲付き（§8）
-- [ ] claude.ai の既定（散文・簡潔）と違う書式が欲しいなら明示した（§1, §7）
-- [ ] 対象モデルの調整を `models.md` から適用した
+- [ ] The goal is stated, with its reason and audience (§2, §3)
+- [ ] The deliverable's format, length, language, and done condition are given (§2, §7)
+- [ ] It opens with an action verb and is clear about suggesting vs. doing (§8)
+- [ ] No implicit references to earlier conversations, or the needed facts have been written back in (§11)
+- [ ] Long material comes before the request, with clear boundaries (§5, §6)
+- [ ] Pasted external text is marked (§12)
+- [ ] Prohibitions come with reasons, and formatting instructions are phrased positively (§3, §7)
+- [ ] Examples are used only when needed and contain no habits you want to avoid (§4)
+- [ ] It doesn't ask for the reasoning to be written out (§9)
+- [ ] Where accuracy matters, it allows "I don't know" and asks for a search to check (§10)
+- [ ] Out-of-scope handling and actions that need confirmation are stated (§8)
+- [ ] No overly forceful wording or reinforcement written for older models (§13)
+- [ ] The user was told to adjust thinking with effort, not with the prompt (§1, §9)
+- [ ] Approval rules are specific, and any "never" is scoped (§8)
+- [ ] If formatting different from claude.ai's default (prose, concise) is wanted, it is requested explicitly (§1, §7)
+- [ ] Model-specific adjustments from `models.md` have been applied
