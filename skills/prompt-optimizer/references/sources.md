@@ -1,68 +1,71 @@
-# 一次資料と矛盾の記録
+# Primary sources and how conflicts were resolved
 
-初版の取得日：2026-10-23（JST、S1〜S13 は日本語版を参照）。
-更新：2026-12-03。S1・S2・S4〜S11 は英語版（`.md`）を取り直して現行の記述と照合し、S14〜S24 を追加した。S12・S13 は取り直していない（初版の記述のまま）。
-更新：2026-12-13。S14・S21 と S6・S9・S11 を英語版で取り直し、節見出しを全部確認したうえで、Fable 5.2 の「最後まで続ける」、Opus 5.5 の「Prompts written for thinking disabled」「User-facing progress updates」、Sonnet 5.5 の「Mid-turn user messages」「Tools for complex visual inputs」、Haiku 5.5 の「Mid-turn user messages」の各節を全文で読んだ。S25・S26 は「Behavior differences」の節だけ読み、S18 は本文を全文読んだ。API のリリースノート（12-03〜12-11）にモデル・プロンプトに関わる変更はなく、新しいモデルもない。S17・S22 は取得したが照合していない。S12・S13・S15・S16・S19・S20・S23・S24 と K1・K2 は取り直していない。
-2026-12-03 の読み方は資料ごとに違うので記録しておく。全文を読んだのは S14・S18・S1・S2・S4〜S11（S1・S2・S4〜S11 は旧記述との照合として）。部分的に読んだのは、S15（モデル仕様・挙動の違い・拒否・料金・提供先の節）、S17 と S24（製品情報・語調と書式・知識カットオフの節）、S22（Fable 5.1 と Opus 5.5 からの移行の節と、プリフィル・サンプリングの行）。S16・S19・S20・S23 は本文テキストの前半から関係する段落を読んだ。K1・K2 は冒頭の一画面分だけ。S3 はページを取り直し、題名と記述の変化を確認した。
+## Retrieval history
 
-| ID | 資料 | URL | 主な寄与 |
+- **2026-10-23**: first version. S1–S13 were read in their Japanese editions.
+- **2026-12-03**: S1, S2 and S4–S11 refetched in English and checked against the existing text; S14–S24 added. Read in full: S14, S18, and S1, S2, S4–S11 (as a check of the existing text). Read in part: S15 (specs, behavior differences, refusals, pricing, availability), S17 and S24 (product information, tone and formatting, knowledge cutoff), S22 (migrating from Fable 5.1 and Opus 5.5, and the prefill and sampling rows). S16, S19, S20 and S23: the relevant paragraphs in the first half of the body text. K1 and K2: the first screen only. S3: refetched to check the title and changes.
+- **2026-12-13**: S14, S21, S6, S9 and S11 refetched in English. All section headings checked; read in full: the "Finish the whole task" section of S14, "Prompts written for thinking disabled" and "User-facing progress updates" in S6, "Mid-turn user messages" and "Tools for complex visual inputs" in S9, "Mid-turn user messages" in S11. S25 and S26: "Behavior differences" only. S18 read in full. The API release notes for 2026-12-03 to 12-11 contain no model or prompting changes, and there is no new model. S17 and S22 were fetched but not rechecked. S12, S13, S15, S16, S19, S20, S23, S24, K1 and K2 were not refetched.
+- **2026-12-13 (English rewrite)**: the skill was rewritten in English from the English editions of all sources listed below. The Japanese text of 2026-12-13 is kept in `docs/` of the repository.
+
+## Sources
+
+| ID | Source | URL | What it contributes |
 |---|---|---|---|
-| S1 | プロンプトエンジニアリングの概要 | https://platform.claude.com/docs/ja/build-with-claude/prompt-engineering/overview | 前提（成功基準・試験手段・草案）、プロンプト以外で解くべき問題 |
-| S2 | プロンプティングのベストプラクティス | https://platform.claude.com/docs/ja/build-with-claude/prompt-engineering/claude-prompting-best-practices | 共通原則（明確さ、理由、例、XML、長文、書式、ツール、思考、エージェント、移行） |
-| S3 | プロンプトエンジニアリングのベストプラクティス（ブログ、2025-11-10） | https://claude.com/ja/resources/articles/best-practices-for-prompt-engineering | チャット視点の基本技法、手法選択の判断表、トラブルシュート、やりすぎの戒め |
-| S4 | Claude Fable 5.1 へのプロンプト | https://platform.claude.com/docs/ja/build-with-claude/prompt-engineering/prompting-claude-fable-5-1 | 書式控えめ、密な文、出典再現、やり切り、範囲、検索、要約6項目 |
-| S5 | Claude Fable 5 のプロンプティング | https://platform.claude.com/docs/ja/build-with-claude/prompt-engineering/prompting-claude-fable-5 | 強い指示追従、境界、進捗主張の監査、理由の提示、読みやすさ、記憶 |
-| S6 | Claude Opus 5.5 へのプロンプティング | https://platform.claude.com/docs/ja/build-with-claude/prompt-engineering/prompting-claude-opus-5-5 | effort 既定 medium、熟考指示の削除、貼り付けテキストのマーク、周辺確認、デザイン |
-| S7 | Claude Opus 5 のプロンプティング | https://platform.claude.com/docs/ja/build-with-claude/prompt-engineering/prompting-claude-opus-5 | 冗長性、文書の長さ、過剰検証、範囲、自己訂正の実況 |
-| S8 | Claude Opus 4.8 のプロンプティング | https://platform.claude.com/docs/ja/build-with-claude/prompt-engineering/prompting-claude-opus-4-8 | 文字どおりの解釈、ツール使用、デザイン既定、前もった指定、コードレビュー |
-| S9 | Claude Sonnet 5.5 へのプロンプト | https://platform.claude.com/docs/ja/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-5 | 自発性と範囲、案だけ求める指示、検索、JSON 推論、コード検証 |
-| S10 | Claude Sonnet 5 へのプロンプト | https://platform.claude.com/docs/ja/build-with-claude/prompt-engineering/prompting-claude-sonnet-5 | 文字どおりの解釈、temperature 非対応、デザイン、コードレビュー |
-| S11 | Claude Haiku 5.5 へのプロンプト | https://platform.claude.com/docs/ja/build-with-claude/prompt-engineering/prompting-claude-haiku-5-5 | 日付と検索、早期停止、検証、システムプロンプト遵守 |
-| S12 | Effective context engineering for AI agents（2025-09-29 公開、2026-10-18 更新） | https://www.anthropic.com/research/effective-context-engineering-for-ai-agents | 最小の高信号トークン、適切な高度、典型例、just-in-time、圧縮・ノート・サブエージェント |
-| S13 | Memory & context management cookbook（2025-05-22 公開） | https://platform.claude.com/cookbook/tool-use-memory-cookbook | 記憶に入れるもの・入れないもの、memory poisoning、コンテキスト編集 |
-| S14 | Prompting Claude Fable 5.2 | https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-2 | effort の合わせ方、途中終了、承認、コードの所有者、長いターンの進捗、サブエージェント、慎重さの蓄積、旧モデル向け指示の見直し、報告の読みやすさ、拒否 |
-| S15 | What's new in Claude Fable 5.2 | https://platform.claude.com/docs/en/models/fable-5-2/whats-new-fable-5-2 | 仕様（1M コンテキスト、128k 出力、思考常時オン）、挙動の違い、拒否とフォールバック、料金、提供先 |
-| S16 | Introducing Claude Fable 5.2 and Claude Mythos 5.2（2026-11-09） | https://www.anthropic.com/claude-fable-and-mythos-5-2 | 公開日、Fable と Mythos の関係、Claude アプリと Claude Code の既定 effort は medium、モデル選択の推奨（Opus 5.5 から） |
-| S17 | Claude Fable 5.2 system prompts（claude.ai、2026-11-09 版） | https://platform.claude.com/docs/en/release-notes/system-prompts/claude-fable-5-2 | claude.ai が既定で与える語調・書式・質問・知識カットオフの指示 |
-| S18 | Change the model, effort, and thinking settings（ヘルプ記事） | https://support.claude.com/en/articles/8664678-change-the-model-effort-and-thinking-settings | claude.ai の Effort 選択の対象モデル、思考をオフにできないモデル、途中変更 |
-| S19 | Using Claude Opus 5.5 as your daily driver for knowledge work（Claude ブログ） | https://claude.com/resources/articles/using-claude-opus-5-5-as-your-daily-driver-for-knowledge-work | モデル選択、チャットでのプロンプト習慣の変え方（完成物を頼む、最初に完成形、熟考指示の削除、画像を添付、避けるスタイルの明示） |
-| S20 | How to select the right effort setting in Claude（Claude Academy） | https://academy.claude.com/tutorials/how-to-select-the-right-effort-setting-for-claude-cowork-and-chat | effort の意味、上げる／下げる兆候、モデル変更より effort 調整 |
-| S21 | Models overview | https://platform.claude.com/docs/en/models/overview | 現行モデル一覧、API ID、既定 effort、知識カットオフ（2026年6月） |
-| S22 | Claude Fable 5.2 and Claude Mythos 5.2 migration guide | https://platform.claude.com/docs/en/models/fable-5-2/migration-guide | Fable 5.1・Opus 5.5 からの移行。プリフィル 400、`temperature` 等は省く、既定 effort の差 |
-| S23 | The components of agent memory（Anthropic Engineering、2026-11-06） | https://www.anthropic.com/research/components-of-agent-memory | 良い記憶の中身（規則と根拠、落とし穴）、モデル世代ごとの記憶の使い方 |
-| S24 | Claude Opus 5.5 system prompts（claude.ai、2026-11-09 版） | https://platform.claude.com/docs/en/release-notes/system-prompts/claude-opus-5-5 | 書式の既定（報告・文書は箇条書きなしの散文）が S17 と同じであることの確認 |
-| S25 | What's new in Claude Opus 5.5 | https://platform.claude.com/docs/en/models/opus-5-5/whats-new-opus-5-5 | Opus 5 からの挙動の違い（既定 effort、思考量、`cryptanalysis` 拒否、図表の読み取り） |
-| S26 | What's new in Claude Sonnet 5.5 | https://platform.claude.com/docs/en/models/sonnet-5-5/whats-new-sonnet-5-5 | Sonnet 5 からの挙動の違い（effort の再較正、`between_tools`、拒否カテゴリ） |
+| S1 | Prompt engineering overview | https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview | Prerequisites (success criteria, ways to test, a first draft); problems better solved outside the prompt |
+| S2 | Prompting best practices | https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices | Shared principles: clarity, reasons, examples, XML, long context, formatting, tools, thinking, agents, migration |
+| S3 | Best practices for prompt engineering (blog, 2025-11-10) | https://claude.com/resources/articles/best-practices-for-prompt-engineering | Core techniques from a chat perspective, choosing techniques, troubleshooting, the warning against overdoing it |
+| S4 | Prompting Claude Fable 5.1 | https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-1 | Sparse formatting, dense prose, reproducing sources, finishing work, scope, search, the six-item summary |
+| S5 | Prompting Claude Fable 5 | https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5 | Strong instruction following, boundaries, auditing progress claims, giving reasons, readability, memory |
+| S6 | Prompting Claude Opus 5.5 | https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-5 | Default effort medium, removing deliberation instructions, marking pasted text, exploring context, design |
+| S7 | Prompting Claude Opus 5 | https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5 | Verbosity, document length, over-verification, scope, narrating self-corrections |
+| S8 | Prompting Claude Opus 4.8 | https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-4-8 | Literal reading, tool use, design defaults, specifying up front, code review |
+| S9 | Prompting Claude Sonnet 5.5 | https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-5 | Initiative and scope, plan-only requests, search, reasoning with JSON output, verifying code |
+| S10 | Prompting Claude Sonnet 5 | https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5 | Literal reading, no `temperature`, design, code review |
+| S11 | Prompting Claude Haiku 5.5 | https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-haiku-5-5 | Dates and search, early stopping, verification, keeping to the system prompt |
+| S12 | Effective context engineering for AI agents (published 2025-09-29, updated 2026-10-18) | https://www.anthropic.com/research/effective-context-engineering-for-ai-agents | Smallest high-signal token set, the right altitude, canonical examples, just-in-time context, compaction, notes, subagents |
+| S13 | Memory & context management cookbook (published 2025-05-22) | https://platform.claude.com/cookbook/tool-use-memory-cookbook | What to store in memory and what not to, memory poisoning, context editing |
+| S14 | Prompting Claude Fable 5.2 | https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-2 | Calibrating effort, stopping early, approvals, code ownership, progress during long turns, subagents, piled-up caution, prompts written for earlier models, readable reports, refusals |
+| S15 | What's new in Claude Fable 5.2 | https://platform.claude.com/docs/en/models/fable-5-2/whats-new-fable-5-2 | Specs (1M context, 128k output, always-on thinking), behavior differences, refusals and fallback, pricing, availability |
+| S16 | Introducing Claude Fable 5.2 and Claude Mythos 5.2 (2026-11-09) | https://www.anthropic.com/claude-fable-and-mythos-5-2 | Release date, how Fable and Mythos relate, default effort medium in the Claude apps and Claude Code, which model to start with (Opus 5.5) |
+| S17 | Claude Fable 5.2 system prompts (claude.ai, 2026-11-09 version) | https://platform.claude.com/docs/en/release-notes/system-prompts/claude-fable-5-2 | Tone, formatting, questions and knowledge cutoff instructions claude.ai gives by default |
+| S18 | Change the model, effort, and thinking settings (help article) | https://support.claude.com/en/articles/8664678-change-the-model-effort-and-thinking-settings | Which models offer Effort on claude.ai, models where thinking cannot be turned off, changing settings mid-chat |
+| S19 | Using Claude Opus 5.5 as your daily driver for knowledge work (Claude blog) | https://claude.com/resources/articles/using-claude-opus-5-5-as-your-daily-driver-for-knowledge-work | Choosing a model; changing chat habits (ask for the finished file, describe the end result first, drop deliberation instructions, attach images, name styles to avoid) |
+| S20 | How to select the right effort setting in Claude (Claude Academy) | https://academy.claude.com/tutorials/how-to-select-the-right-effort-setting-for-claude-cowork-and-chat | What effort means, signs to raise or lower it, adjusting effort before changing models |
+| S21 | Models overview | https://platform.claude.com/docs/en/models/overview | Current models, API IDs, default effort, knowledge cutoff (June 2026) |
+| S22 | Claude Fable 5.2 and Claude Mythos 5.2 migration guide | https://platform.claude.com/docs/en/models/fable-5-2/migration-guide | Migrating from Fable 5.1 and Opus 5.5: prefill returns 400, omit `temperature` and similar, differences in default effort |
+| S23 | The components of agent memory (Anthropic Engineering, 2026-11-06) | https://www.anthropic.com/research/components-of-agent-memory | What good memory contains (rules with reasons, pitfalls), how each model generation uses memory |
+| S24 | Claude Opus 5.5 system prompts (claude.ai, 2026-11-09 version) | https://platform.claude.com/docs/en/release-notes/system-prompts/claude-opus-5-5 | Confirms the same formatting default as S17 (reports and documents in prose without bullets) |
+| S25 | What's new in Claude Opus 5.5 | https://platform.claude.com/docs/en/models/opus-5-5/whats-new-opus-5-5 | Behavior differences from Opus 5: default effort, more thinking, `cryptanalysis` refusals, reading charts |
+| S26 | What's new in Claude Sonnet 5.5 | https://platform.claude.com/docs/en/models/sonnet-5-5/whats-new-sonnet-5-5 | Behavior differences from Sonnet 5: recalibrated effort, `between_tools`, refusal categories |
 
-### コミュニティ資料（参考扱い）
+### Community sources (for reference only)
 
-一次資料と食い違う場合は一次資料を採る。数値や文例はここから引かない。
+Where these disagree with a primary source, the primary source wins. No numbers or example wording are taken from them.
 
-| ID | 資料 | URL | 使い方 |
+| ID | Source | URL | Use |
 |---|---|---|---|
-| K1 | Fable 5.2 Best Practices: Tell It the Codebase Is Yours（claudefa.st） | https://claudefa.st/blog/guide/development/fable-5-2-best-practices | S14 の各節を Claude Code の設定箇所に対応づけた解説。数値と所有の文例が現行の S14 と違う（C8） |
-| K2 | How to Prompt Claude Fable 5.2（promptessor） | https://promptessor.com/blog/claude-fable-5-2-prompting-guide | S14 の要約とテンプレート集。新しい事実は含まない |
+| K1 | Fable 5.2 Best Practices: Tell It the Codebase Is Yours (claudefa.st) | https://claudefa.st/blog/guide/development/fable-5-2-best-practices | Maps each section of S14 to Claude Code settings. Its numbers and ownership wording differ from the current S14 (C8). |
+| K2 | How to Prompt Claude Fable 5.2 (promptessor) | https://promptessor.com/blog/claude-fable-5-2-prompting-guide | A summary of S14 with templates. No new facts. |
 
-補足：S3 は本文の日付が 2025-11-10 の記事で、S2（継続更新）より古い。2026-12-03 時点で題名が「Best practices for prompt engineering for 2026」に変わり、Claude 5 世代ではプロンプトがコンテキストエンジニアリングに近づく（足場を減らし、中身を選ぶ）という一文が加わった。本文は Claude 4.x 前提のまま（プリフィル、手動 CoT、XML タグを「以前ほど要らない」とする扱い）なので、C1〜C4・C7 の解決は変えない。S13 は Sonnet 4.6 と `budget_tokens` を前提にした古いコード例を含む。2026-12-03 の照合で、S4〜S11 の既存記述と矛盾したのは Sonnet 5.5 の「頼まれていない追加」の条件だけ（旧：高 effort のとき、現行：どの effort でも）。S4〜S11 のページ本文に Fable 5.2 への言及はない。
+Notes: S3 is dated 2025-11-10 and is older than S2, which is updated continuously. As of 2026-12-03 its title had changed to "Best practices for prompt engineering for 2026", with one added sentence saying that with the Claude 5 generation prompting moves closer to context engineering (less scaffolding, more care in choosing content). The body still assumes Claude 4.x (prefill, manual chain of thought, XML tags described as "less necessary than before"), so the resolutions of C1–C4 and C7 stand. S13 contains old code examples that assume Sonnet 4.6 and `budget_tokens`. In the 2026-12-03 check, the only conflict between S4–S11 and the existing text was the condition for Sonnet 5.5's unrequested additions (old: at high effort; current: at any effort). None of S4–S11 mentions Fable 5.2.
 
-## 資料間の矛盾と、本スキルでの解決
+## Conflicts between sources and how this skill resolves them
 
-| ID | 矛盾 | 採用 | 理由 |
+| ID | Conflict | Adopted | Why |
 |---|---|---|---|
-| C1 | S3 は XML タグを「以前ほど必要ない」技法に分類。S2 は混在コンテンツで XML タグを推奨。S12 は書式の重要性が下がりつつあると述べる | 種類の違う内容が混ざる・境界が重要な場合だけタグ。それ以外は見出しと段落 | 3資料とも「混在時に有効」は一致。差は既定の扱いだけ |
-| C2 | S3 はプリフィル（アシスタント応答の書き出し指定）を高度な技法として紹介。S2 は Claude 4.6 以降の API でプリフィル非対応（400）と明記 | プリフィルを使わない。書き出しは明示指示で代替（S3 自身がチャットではその代替を挙げている） | S2 のほうが新しく、チャットではそもそもプリフィル不可 |
-| C3 | S2 は例を3〜5個推奨。S3 はまず1つ、合わなければ追加を推奨 | 1つから始め、不揃いなら多様な例を最大5まで | 両方の条件を満たし、トークンを抑えられる（S12 の原則とも一致） |
-| C4 | S3 は「段階的に考えて」と、推論をタグで分ける手動 CoT を紹介。S2・S4〜S7・S9 は、思考が常時オンのモデルでは思考に任せ、推論の書き出しは `reasoning_extraction` 拒否を招くと述べる | 推論の書き出しを求めない。理由の短い説明や実施内容の要約は可 | 新しい一次資料を優先。拒否は実害 |
-| C5 | S2 の一般原則は「最後に自己チェックを求める」。S7 は Opus 5 では検証指示を削除せよと言う | 既定は「完了条件」を書く。自己確認の指示は Opus 5 では入れない。Sonnet 5.5・Haiku 5.5 のコード変更では実行確認を明示 | モデル固有の測定を優先（S2 自身がモデル名付き記述はそのモデルでの測定と注記） |
-| C6 | S13 のコード例は `thinking: {"type": "enabled", "budget_tokens": ...}`。S2 は Claude 4.7 以降で `budget_tokens` は 400 と明記 | 記憶の原則（入れるもの・入れないもの・注入リスク）だけを採用し、API 設定例は使わない | S13 は古いモデル前提 |
-| C7 | S3 はロールプロンプティングを控えめに推奨（狭すぎる役割は有用性を下げる）。S2 はシステムプロンプトでの役割設定を有効とする | 役割は一文で十分なときだけ、視点や評価軸の明示を優先 | 両者とも「一文の役割は有効、過剰は不要」で両立 |
+| C1 | S3 lists XML tags among techniques that are "less necessary than before". S2 recommends XML tags for mixed content. S12 says formatting matters less than it used to. | Use tags only when different kinds of content are mixed or boundaries matter; otherwise headings and paragraphs. | All three agree tags help with mixed content; they differ only on the default. |
+| C2 | S3 presents prefill (setting the start of the assistant's reply) as an advanced technique. S2 states that prefill is unsupported on the API from Claude 4.6 on (400). | Don't use prefill. Ask for the opening explicitly (S3 itself gives this as the chat alternative). | S2 is newer, and chat never supported prefill. |
+| C3 | S2 recommends three to five examples. S3 recommends starting with one and adding more if needed. | Start with one; if results vary, use up to five varied examples. | Satisfies both and saves tokens (consistent with S12). |
+| C4 | S3 teaches manual chain of thought ("think step by step", reasoning in tags). S2, S4–S7 and S9 say that models with always-on thinking should be left to think, and that writing out reasoning invites `reasoning_extraction` refusals. | Don't ask for written-out reasoning. A short statement of reasons or a summary of what was done is fine. | Newer primary sources win, and refusals are a real cost. |
+| C5 | S2's general advice is to ask for a self-check at the end. S7 says to remove verification instructions on Opus 5. | By default, state the definition of done. Don't add self-check instructions for Opus 5. For code changes on Sonnet 5.5 and Haiku 5.5, ask explicitly for the checks to be run. | Model-specific measurements win (S2 itself notes that model-named advice was measured on that model). |
+| C6 | S13's code uses `thinking: {"type": "enabled", "budget_tokens": ...}`. S2 states that `budget_tokens` returns 400 from Claude 4.7 on. | Take only the memory principles (what to store, what not to, injection risk); don't use its API settings. | S13 assumes older models. |
+| C7 | S3 recommends role prompting with restraint (narrow roles reduce usefulness). S2 treats a role in the system prompt as effective. | Use a one-sentence role only when it suffices; prefer stating the perspective and evaluation criteria. | Both agree a one-sentence role helps and more is unnecessary. |
+| C8 | K1 says the ownership sentence led to consolidating duplicates in "about half" of runs with about 1.5× output tokens, and "about a third" when combined with "no drive-by refactoring". The current S14 says about 75%, 70–80% more output, and "more than half", with different wording. | S14's numbers and wording. | The primary source was most likely revised; the community article copies it at the time of writing. |
+| C9 | S6 gives two sentences for Opus 5.5 chat that treat earlier answers as final. S14 reports that the same sentences made Fable 5.2 flag far fewer of its own mistakes. | Use them only on Opus 5.5, and only where analysis does not build up over turns. Don't carry them to Fable 5.2. | Model-named advice was measured on that model (S2). |
+| C10 | S6 says "answer directly without deliberating" can reduce thinking on Opus 5.5. S14 and S15 say such lines don't work on Fable 5.2 at medium effort and above. | For Fable 5.2, recommend lowering Effort and leave the line out. | Same as C9. |
+| C11 | Default effort for Fable 5.2: high on the API (S14, S15, S21); medium in the Claude apps and Claude Code (S16). | Say whether you mean the API or the apps. In the apps, trust the "Default" label in the menu (S18). | Both are primary sources; they describe different products. |
+| C12 | S17 (the claude.ai system prompt) lists "encourage step-by-step reasoning" as an example of prompting advice. S4–S7, S9 and S14 say written-out reasoning can be refused. | "Think it through" is fine; instructions to write the reasoning into the reply are not. | The first is about how to think, the second about putting reasoning in the reply, so they are compatible. |
 
-| C8 | K1 は所有の一文で重複統合が「約半数」、出力トークン約1.5倍、「ついでのリファクタ禁止」併記で「約3分の1」と書く。現行の S14 は約75%、7〜8割増、「半数超」で、文例も違う | S14 の数値と文例 | 一次資料が改訂された可能性が高い。コミュニティ記事は公開時点の写し |
-| C9 | S6 は Opus 5.5 のチャット用に「以前の回答を確定扱いにする」2文を示す。S14 は同じ文が Fable 5.2 で誤りの自己指摘を大きく減らしたと報告 | Opus 5.5 でだけ、分析を積み重ねない用途に限って使う。Fable 5.2 には持ち込まない | モデル名付きの記述はそのモデルでの測定（S2） |
-| C10 | S6 は Opus 5.5 で「熟考せず直接答えて」が思考を減らしうるとする。S14・S15 は Fable 5.2 では medium 以上で効かないとする | Fable 5.2 では effort を下げるよう案内し、その一文は入れない | 同上 |
-| C11 | Fable 5.2 の既定 effort：API は high（S14, S15, S21）、Claude アプリと Claude Code は medium（S16） | API の話かアプリの話かで分けて書く。アプリではメニューの「Default」表示を正とする（S18） | どちらも一次資料で、対象が違うだけ |
-| C12 | S17（claude.ai のシステムプロンプト）は、プロンプトの助言の例に「段階的な推論を促す」を挙げる。S4〜S7, S9, S14 は推論の書き出しが拒否されうるとする | 「よく考えて」程度は可、推論を本文に書き出させる指示は不可 | 前者は思考のさせ方、後者は本文への書き出しの話で、両立する |
+## Keeping this current
 
-## 鮮度の扱い
-
-モデル別ページは更新頻度が高い。本スキルの記述と現行ページが食い違う場合は現行ページを優先し、`models.md` を更新する。索引は https://platform.claude.com/llms.txt から辿れる（2026-12-13 再確認。モデル別プロンプトページ、What's new、移行ガイドが並ぶ）。各ページは URL 末尾に `.md` を付けると Markdown で取れる。claude.ai の UI の事実は support.claude.com のヘルプ記事、アプリ側の既定挙動は release-notes/system-prompts で確認する。
+The model pages change often. When the current page disagrees with this skill, the page wins; update `models.md`. The index is https://platform.claude.com/llms.txt (rechecked 2026-12-13; it lists the per-model prompting pages, What's new pages and migration guides). Append `.md` to any page URL to get Markdown. Check claude.ai UI facts in the support.claude.com help articles, and the apps' default behavior in release-notes/system-prompts.

@@ -1,0 +1,31 @@
+# Contributing
+
+Thanks for your interest. This project is maintained by one person, and every change is reviewed and merged by the maintainer (@sdn0303). Please read this before you open a pull request.
+
+## Start with an issue
+
+Open an issue before you write code or text, unless the change is a typo or a broken link. Describe the problem, and for changes to the references, link the official page that supports the change. Pull requests for changes that were not discussed first may be closed.
+
+## What a good change looks like
+
+- **References** (`skills/prompt-optimizer/references/`): every claim cites a source ID from `sources.md`. Cite Anthropic's official docs, blog, help center or Academy. Community guides can be noted, but they never override an official source. When a source disagrees with the current text, follow the source and record the retrieval date in `sources.md`.
+- **The skill** (`SKILL.md`): keep it short. Details belong in the references.
+- **The linter** (`scripts/lint_prompt.sh`): bash 3.2 or later, grep, awk, sed, sort, tr and wc only. No Python, Node or other runtimes. Add a test for every rule change.
+- Write in plain English. The Japanese files in `docs/` are an archive and are not updated.
+
+## Before you open the pull request
+
+```bash
+bash skills/prompt-optimizer/scripts/test_lint_prompt.sh
+shellcheck skills/prompt-optimizer/scripts/*.sh
+```
+
+CI runs the same checks. Pull requests from forks wait for the maintainer's approval before CI runs.
+
+## Review
+
+The maintainer reviews every pull request. Changes are merged only with the maintainer's approval, and the maintainer may edit, reshape or decline a contribution. By contributing, you agree that your contribution is licensed under the MIT License.
+
+## Security
+
+Do not report vulnerabilities in issues. See [SECURITY.md](SECURITY.md).

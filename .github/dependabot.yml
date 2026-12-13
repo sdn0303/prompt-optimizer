@@ -1,0 +1,9 @@
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    # Wait before proposing a newly published version, in case it is compromised or broken.
+    cooldown:
+      default-days: 7

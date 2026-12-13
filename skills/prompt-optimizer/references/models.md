@@ -1,11 +1,11 @@
-# モデル別の差分（チャット用途に関係するもの）
+# Model differences that matter for chat
 
-各節は公式のモデル別ページ（`sources.md` の S4〜S11、S14）と関連資料から、チャットのプロンプト本文で対処できる項目を抜き出したもの。API のハーネス設定（ターンスコープのシステムメッセージ、`display: "updates"`、`max_tokens` の設計など）は「API 利用時のみ」として末尾に分けた。モデル名が特定された記述は、そのモデルで測定されたものとして扱い、他モデルへ流用する場合は確認が必要（S2 の注記）。
+Each section collects, from the official per-model pages (S4–S11 and S14 in `sources.md`) and related material, the items you can address in the text of a chat prompt. API harness settings (turn-scoped system messages, `display: "updates"`, `max_tokens` sizing and so on) are kept apart at the end of each section under "API use only". Treat a statement that names a model as measured on that model, and test it before you apply it to another model (the note in S2).
 
-## 目次
+## Contents
 
-- チャットでの設定（共通）
-- モデル選択の目安
+- Chat settings (all models)
+- Choosing a model
 - Fable 5.2 / Mythos 5.2
 - Fable 5.1 / Mythos 5.1
 - Fable 5 / Mythos 5
@@ -15,186 +15,186 @@
 - Sonnet 5.5
 - Sonnet 5
 - Haiku 5.5
-- 用途別の早見表
+- Quick reference by use case
 
 ---
 
-## チャットでの設定（共通）
+## Chat settings (all models)
 
-- **claude.ai の UI（S18、2026-12-13 再確認）**：送信ボタン横のモデル名から、モデル・Effort・思考を選べる。Effort 選択があるのは Fable 5.2、Haiku 5.5、Sonnet 5.5、Opus 5.5、Fable 5.1、Opus 5、Sonnet 5、Fable 5、Opus 4.7、Opus 4.6、Sonnet 4.6。各モデルの推奨値がメニューに「Default」と表示される。Extra high（xhigh）は Opus 4.7 以降。会話の途中でも変更でき、次の返答から効く。モバイルアプリでもモデル名をタップし、同じ一覧の「Effort」から選べる。Enterprise では管理者が選択肢や既定を制限していることがある。
-- **思考の切替**：Fable 5.2、Haiku 5.5、Sonnet 5.5、Opus 5.5、Fable 5.1、Opus 5 では claude.ai で思考をオフにできない（トグル自体が出ない）。思考を減らしたいなら Effort を下げる（S18）。
-- **アプリの既定 effort は API と違うことがある**：Fable 5.2 は API 既定 high だが、Claude アプリと Claude Code の既定は medium（S16）。Opus 5.5 はアプリでも medium が既定（S19）。下表の API 既定値は参考で、アプリではメニューの「Default」表示を正とする。
-- 思考の深さを変えたいとき、公式は一貫して「プロンプトで頼むより effort を変えるほうが確実」としている（S6, S9, S11, S14）。Fable 5.2 では「熟考せず直接答えて」は medium 以上で効かない（S14）。プロンプト側でできるのは「この問題は多段の推論が要る」と伝えること（Opus 4.8・Sonnet 5 の低 effort 向け推奨）と、不要な熟考指示を消すこと。
-- **effort の合わせ方（S20）**：指示の取りこぼしや長い作業の途中終了が出たら一段上げる。答えに着いたのに検証を続けて冗長になる・範囲が広がるなら一段下げる。小さいモデルへ乗り換える前に、同じモデルで effort を下げるのを試す（S19, S20）。
+- **The claude.ai menu (S18, checked 2026-12-13)**: The model menu next to the send button sets the model, the Effort level, and thinking. Effort is available for Fable 5.2, Haiku 5.5, Sonnet 5.5, Opus 5.5, Fable 5.1, Opus 5, Sonnet 5, Fable 5, Opus 4.7, Opus 4.6, and Sonnet 4.6. Each model's recommended level is marked "Default" in the menu, and Extra high (`xhigh`) is available on Opus 4.7 and newer. You can change any of these mid-conversation, and the change applies from Claude's next response. On mobile, tap the model name and choose "Effort" in the same list. On Enterprise plans, an administrator may have removed options or fixed the defaults.
+- **Thinking toggle**: On Fable 5.2, Haiku 5.5, Sonnet 5.5, Opus 5.5, Fable 5.1, and Opus 5, thinking cannot be turned off in claude.ai, and the toggle does not appear. To make Claude think less on these models, choose a lower Effort level (S18).
+- **The app default can differ from the API default**: Fable 5.2 defaults to `high` on the API but to Medium in the Claude apps and Claude Code (S16). Opus 5.5 defaults to Medium in the apps as well (S19). Treat the API defaults in the table below as background; in the app, the "Default" label in the menu is authoritative.
+- **Change thinking depth with effort, not the prompt**: The official guides agree that lowering or raising effort changes thinking more reliably than prompt instructions do (S6, S9, S11, S14). On Fable 5.2, a line such as "answer directly without deliberating" does not stop thinking at `medium` and above (S14). What the prompt can do is say that the problem needs multistep reasoning (the low-effort advice for Opus 4.8 and Sonnet 5) and drop unneeded "think carefully" instructions.
+- **Matching effort to the task (S20)**: If instructions get missed or long work wraps up before it is finished, raise effort one level. If responses get more verbose without getting better, or the scope grows past what you asked, lower it one level. Before switching to an older or smaller model to save usage, try a lower effort on the same model (S19, S20).
 
-| モデル | API の effort 既定 | 公式の出発点 |
+| Model | API effort default | Official starting point |
 |---|---|---|
-| Fable 5.2 / Mythos 5.2 | high（アプリ・Claude Code は medium） | high から。medium で評価が保てるなら下げる。xhigh は測定で効果が出た長いコーディング・エージェント作業だけ（S14） |
-| Fable 5.1 / Mythos 5.1 | high | high から始め、評価次第で medium/low へ（S4） |
-| Fable 5 / Mythos 5 | 未記載（S5 はほとんどのタスクに high を推奨） | 能力重視は xhigh、定型は medium/low（S5） |
-| Opus 5.5 | medium | medium から。xhigh/max は測定で効果が確認できた作業だけ（S6） |
-| Opus 5 | high | low/medium を積極活用、難しいコーディングは xhigh（S7） |
-| Opus 4.8 | 未記載（S8 は推奨のみ） | コーディング・エージェントは xhigh、知能重視は最低 high（S8） |
-| Sonnet 5.5 | high（API） | チャット・レイテンシ重視は medium/low から（S9） |
-| Sonnet 5 | high | 最難のコーディングは xhigh（S10） |
-| Haiku 5.5 | medium | チャット・短いタスクは low、ナレッジワークは high（S11） |
+| Fable 5.2 / Mythos 5.2 | `high` (Medium in the apps and Claude Code) | Start at `high` and move down to `medium` wherever your evals hold. Use `xhigh` only for the hardest long-running coding and agentic work where you've measured a gain (S14) |
+| Fable 5.1 / Mythos 5.1 | `high` | Start at `high`, then step down to `medium` or `low` where your evals hold (S4) |
+| Fable 5 / Mythos 5 | Not stated (S5 recommends `high` for most tasks) | `xhigh` for the most capability-sensitive work, `medium` or `low` for routine work (S5) |
+| Opus 5.5 | `medium` | Start at `medium`. Reserve `xhigh` and `max` for work where you've measured a gain (S6) |
+| Opus 5 | `high` | Use `low` and `medium` liberally where quality holds; `xhigh` for demanding coding (S7) |
+| Opus 4.8 | Not stated (S8 gives recommendations only) | `xhigh` for coding and agentic work; at least `high` for intelligence-sensitive work (S8) |
+| Sonnet 5.5 | `high` (API) | Start chat and latency-sensitive work at `medium` or `low` (S9) |
+| Sonnet 5 | `high` | `xhigh` for the hardest coding (S10) |
+| Haiku 5.5 | `medium` | `low` for chat and short tasks, `high` for knowledge work (S11) |
 
 ---
 
-## モデル選択の目安（S16, S19, S21）
+## Choosing a model (S16, S19, S21)
 
-- 最新世代は Fable 5.2、Opus 5.5、Sonnet 5.5、Haiku 5.5。4モデルとも信頼できる知識のカットオフは 2026年6月、コンテキスト 1M（S21）。
-- 公式の推奨は Opus 5.5 から始め、範囲と複雑さに応じて上（Fable 5.2）か下（Sonnet 5.5・Haiku 5.5）へ移ること。Opus 5.5 は Pro・Max・Ultra・Team の既定モデル（S16, S19）。
-- 目安：Haiku 5.5 は速さ重視の短い定型、Sonnet 5.5 は明確な指示書がある範囲の決まった作業、Opus 5.5 は判断が要るナレッジワーク全般、Fable 5.2 は最も野心的で開放的な技術作業や長時間の作業（S19）。Sonnet 5.5 を xhigh/max まで上げているなら Opus 5.5 への切替を検討（S19）。
-- 結果が期待に届かないときは、まず effort を上げる。文脈があり、明らかに取り組んだのにまだ誤るならモデルを上げる（S19）。
-- Pro と Team の標準席などでは、Fable 5.2 は利用上限に含まれず利用クレジットで動く（S19）。プラン条件は変わりうるので、勧める前に確認する。
-
----
-
-## Fable 5.2 / Mythos 5.2（S14〜S17）
-
-2026-11-09 公開。Fable と Mythos は同じモデルで、Fable には生物・サイバーの安全分類器が付く（S16）。公式は、ほとんどのコーディングとナレッジワークは Opus 5.5 から始め、範囲と複雑さが必要とするときに Fable へ上げる、と推奨している（S16, S19, S21）。チャットでは「モデルを上げる前に effort を上げる」が公式の順序（S19）。
-
-- **effort が主なつまみ**：API の既定は high（S14, S15）、Claude アプリと Claude Code の既定は medium（S16）。high 以上では挨拶にも思考する。「熟考せずに直接答えて」のような一文は medium 以上では思考を止めない（Fable 5.1 では概ね効いた）。軽い依頼が遅いなら、プロンプトではなく effort を下げる。effort は返答の長さにはほとんど効かないので、長さと語調はプロンプトで指定する（S14）。
-- **途中で止まる**：長い多段の作業で、残りを列挙して止まる・続けるか尋ねる・普通の障害（タイムアウト等）で止まることがある。low/medium で多い。チャットでは「頼んだ範囲が全部終わるまで続ける。ユーザーの答えに依存しない部分は先に進める。ふつうのエラーは診断して回避し、意図的な制限（触るなと書かれたファイル等）は触らず報告」と書く。公式の測定（medium）では、続けられたのに未完で終わるセッションが約半分に減り、出力トークンは約3割増えた。許可を求める・続けるか尋ねる終わり方はほぼ消えるが、残りを列挙して止まる終わり方は残る。この文で質問が減るので、危険・不可逆な操作の確認は別途残す（S14）。
-- **承認は具体的に**：続けてほしいときは「続けて」「OK」ではなく、何を承認するかを書く（例：「はい、ステージング DB でマイグレーションを実行して」）。承認が必要な操作のルールも具体的に列挙する。「外部への送信は承認が要る」のような広い規則は、日常的な連絡まで半分ほど止めた（S14）。
-- **コードの所有者を書く**：所有について何も書かないと、既存構造に追記し（重複してでも）、近くの問題は直さず報告に留めがち。構造の改善まで任せたいなら「このコードベースの所有者・長期保守者はあなたで、設計はあなたが決めてよい」と書く。重複の統合は1割未満から約75%に増えたが、出力トークンは7〜8割増え、頼まれていない変更（テスト・文書、既存機能の挙動変更）も増えた。最後の要約は小さな変更を書き漏らすので差分も見る。ユーザーのコードで変更を最小にしたいときはこの一文を入れない。「ついでのリファクタ禁止」を同じプロンプトに書いても所有の一文は打ち消されない（S14）。
-- **長い作業中に黙る**：ツール呼び出しが続くと本文の更新が少なく、最初の操作の前に予告しないことがある。チャットで追いたいなら「始める前に一行で何をするか、作業中は短い更新、最後は単独で読める短い要約（見つけたこと・したこと・次）」と書く（出力トークンは約2割増）（S14）。
-- **サブエージェント**：委任を促す文言があると積極的に委任し、費用が膨らむ。Projects 指示やスキルに古い「委任せよ」が残っていれば見直す（S14）。
-- **慎重さの蓄積**：記憶・メモ・指示ファイルにたまった「決して再試行しない」のような古い注意を忠実に守り、不要な承認を求める。理由が消えた注意は削除し、承認不要の定型手順を列挙し、「決して〜しない」は「〜の前に確認する」のように範囲と理由付きに書き換える。"never" を含む指示は絶対として扱われる（S14）。チャットでは Projects 指示・preferences・記憶がこれに当たる。
-- **旧モデル向け指示の見直し**（S14）：
-  - Opus 5.5 向けの「以前の回答を確定扱いにする」2文は、Fable 5.2 では追加質問への思考を減らし、自分の誤りの指摘も大きく減らした。見直しを続けてほしい用途では入れない。
-  - 「1文1指示、20語以内」のような硬い文体規則を忠実に守り、文が細切れになる。不要な文体規則は消す。
-  - タスクのトークン予算をプロンプトで見せると、その大きさに支出が引きずられる。
-- **報告の読みやすさ**：書く力は Fable 5.1 より高く、明快さは Opus 5.5 並みと評価された。長い作業の最終報告は、ツール呼び出しやファイルを見ていない読者向けに、要点を最初の数文に、作業中の造語・略語を使わず、平易な完全文で、つながる考えは段落、別々の項目だけ箇条書き、と頼む（ASD-STE100 簡易技術英語の文体を参照する公式の文例がある）（S14）。
-- **推論の書き出し**：`reasoning_extraction` 拒否の対象（フォールバック先もない）。推論の書き出し指示は削除し、理由の要約を求める（S14, S15）。
-- **安全分類器**：`cyber`・`bio`・`frontier_llm`・`reasoning_extraction`・`general_harms`。Fable 5.1 より不要なブロックは少ない（S14, S16）。AI 開発を直接加速する一部能力（アクセラレータのカーネル最適化など）は訓練で抑えられており、claude.ai のシステムプロンプトはその領域で思い込みを弱めドキュメントを多めに確認するよう指示している。チャットでもその領域では「公式ドキュメントで確認しながら」と添えると良い（S17）。
-- API 利用時のみ：プレフィックスチェック（`system`・`tools`・過去メッセージを途中で変えると 400。指示の変更は最新ターンへ）、`display: "updates"` で進捗表示、ターンスコープの催促メッセージ、サブエージェントツールの説明文、`budget_tokens` と `thinking: disabled` は 400、プリフィルも 400（S14, S15, S22）。
-
-## Fable 5.1 / Mythos 5.1（S4）
-
-- **書式**：以前のモデルより太字・見出し・リスト・引用を使わない。書式抑制の文言があれば削除し、「頼まれたとき、または内容が多面的で構造が明確さに役立つときはリスト可。会話的・個人的な話題は散文」の型に置き換える。
-- **文章の密度**：決まり文句や説明なしの専門語は少ないが、文が長く段落区切りが少ない傾向。比喩や装飾で直接の言明を置き換えない、文字どおりの表現があればそれを使う、と求める（短い一文でも効くことが多い）。この指示はシステムプロンプトよりユーザーメッセージに置くほうが良い。
-- **出典の要約**：原文の一節を引用の印なしに再現しやすい。正しい応答の完全な例（依頼・応答・正しい理由の一文）を1つ示すのが公式の対処。
-- **やり切り**：複雑な作業で、次の手順を述べて止まる・依頼済みの作業の許可を求めることがある。元の依頼から導かれる可逆な作業は確認せず進め、止まるのは破壊的操作か本当の範囲変更だけ、と書く。ただし、ユーザーが問題を述べている・質問しているときは評価を返して止まる。
-- **範囲**：周辺コードの修正や追加テストなど、頼まれていない拡張をすることがある。既存バグや言及のない挙動は直さず、要約でフォローアップとして報告、曖昧な箇所は文言と周辺に最も沿う解釈で実装し仮定を述べる、と書く。
-- **成果物の届け方**（公式の「Delivering work」ブロック）：依頼が範囲であり、黙って狭めない・広げない・差し替えない。問題に気づいたら一、二文で述べ、仮定を明示して作り続ける。途中で質問が生じたら、答えに依存しない部分を先に全部やる。一部が止まったら他を全部仕上げ、何を除いたか理由とともに書く。このブロックは曖昧な依頼への質問を減らしうる。
-- **進捗の見せ方**：「所見は最終回答までためる」の類は消し、冒頭で一行の意図、最後に単独で読める要約を求める（プロンプト文で対処できる部分）。
-- **検索**：low effort では検索せず記憶で答えがち。自信を持って知らない名前や、AI モデル・開発ツールのような変化の速い分野の名前は、書かれたとおりの名前を含めて検索してから答える、と書く。
-- **安全分類器の誤検知**：コンパイル可否ではなく「バグはあるか」と聞く、マイナー言語は説明やドキュメントを添える、Base64 をコンテキストに入れない。
-- **ファイル編集**：小さな変更でも全文を書き直しがち。結果が同じなら局所編集を、と書く。
-- **長い成果物**（xhigh/max）：思考内で成果物を下書きしてから再度書くことがある。high で実行し、必要なら「推論空間は判断に、出力空間は執筆に使う。同じ成果物を二度書かない」趣旨を添える。
-- **effort**：medium で Fable 5 並みを低コストで、low でも Opus・Sonnet と同等以上のことが多い。
-- **推論の書き出し**：`reasoning_extraction` 拒否の対象。理由の要約を求める。ソースコードの脆弱性探しは許可され、誤検知は Fable 5 公開時より少ない。
-- API 利用時のみ：進捗更新の表示設定、並列ツール呼び出しの促し、会話履歴を追記専用に保つ、コンパクション要約の6項目。
-
-## Fable 5 / Mythos 5（S5）
-
-- 長い・曖昧・複雑な問題に強い。単純なタスクだけで評価すると能力を過小評価しがち。チャットでも「最も難しい未解決の問題」を任せる設計が向く。
-- **指示追従が強い**：挙動を一つずつ列挙しなくても、短い指示で制御できる（例：結論を最初に、読みやすさは短さより優先、短くするのは情報を選ぶことで、断片や略語や矢印の連鎖にすることではない）。
-- **過剰計画**：十分な情報があれば行動する、確定事項を再導出しない、選択肢を網羅せず推奨を述べる。高い effort では、依頼を超える機能・リファクタ・抽象化や起こりえない状況への備えを足さない、と書く。
-- **確認で止まる場面**：破壊的・不可逆な操作、本当の範囲変更、ユーザーしか出せない入力のときだけ止まって尋ね、そのターンを終える。
-- **早期停止とコンテキスト残量**：まれに途中で止まるが、「続けて」「最後まで通してやって」で足りる。長い会話で新しいセッションや引き継ぎを勧めてくることがあるが、残量が十分なら「コンテキストは十分残っている」と伝えればよい。
-- **境界**：問題の説明・質問・独り言の段階では評価を返し、修正は頼まれてから。状態を変える操作の前に、証拠がその操作を支持しているか確かめる。
-- **進捗の主張**：長い実行では、報告する主張を実際の結果に照らして監査させる。未検証は未検証と書かせる。
-- **理由を伝える**：「より大きな作業／誰のため／出力で何が可能になるか」を添える型が公式に示されている。
-- **読みやすさ**：長い作業のあとの最終要約は、作業中の略語・造語・矢印を捨て、結論から完全な文で書かせる。
-- **旧プロンプト・スキル**：規定的すぎて品質を下げることがある。既定の挙動が良ければ削除。
-- **推論の書き出し**：`reasoning_extraction` 拒否。振り返りや思考を見せる指示を監査して外す。
-- **記憶**：1件1ファイル、先頭に要約、訂正と確認済みの方法の両方を理由付きで、重複は更新、誤りは削除。
-
-## Opus 5.5（S6）
-
-- API とアプリの既定 effort は medium（Opus 5 は high）。同じレベルでも Opus 5 より思考が多い。medium で Opus 5 の high と同等以上、low でもかなり近い（S6, S19）。上げるのは medium で行き詰まったとき。
-- **チャットの公式の勧め（S19）**：アウトラインではなく完成ファイル（文書・表計算・スライド）を頼む。最初のメッセージで目的・完成形・どこで止まって尋ねるかを言う。「よく考えて」は消す。グラフやスクリーンショットは数値を打ち直さず画像のまま添付する。社内の文体ガイドや良い既存資料を渡して合わせさせ、数回の往復を見込む。
-- **思考を減らす一文**：思考はオフにできない。「熟考せず直接答えて」は思考をさらに減らしうるが、品質を測ってから使う（Fable 5.2 では medium 以上で効かない）。
-- **数値と出典**：誤った数値や出典を述べる確率がかなり低く、大きな入力中の見落としやすい細部を拾う。古い「数値をダブルチェック」系の文は削除候補。
-- **チャットの熟考指示**：システムプロンプトの「回答前に慎重に考えよ」は削除候補。応答開始が早くなり品質低下は見られなかった。
-- **過去回答の蒸し返し**：短いフォローアップでも以前の回答を見直すことがある。以前の回答を確定扱いにさせたいなら、その旨を Projects 指示などに2文で入れられる。ただし誤りの自発的な指摘が減りうるので、分析を積み重ねる用途には使わない。この2文を Fable 5.2 へ持ち込まない（S14）。
-- **貼り付けテキスト**：同じランダム ID の開始・終了タグで囲み、中の指示はユーザー自身の依頼が求める範囲でだけ従う、と注記。やや慎重になることがある。
-- **周辺の確認**：複数の資料にまたがる作業では、依頼に明示されていない資料も含め広く確認してから行動させると正答が増えた。確認対象に信頼できない内容を混ぜない。
-- **デザイン**：抽象的な「汎用的な AI っぽさを避けて」は既定の別スタイルへ置き換わるだけ。避ける具体要素（例：クリーム色背景、見出しの斜体アクセント、01/02/03 の番号ラベル、等幅ラベル、ピル型ボタン）を列挙し、結果を見て追加する。
-- **視覚入力**：ツールなしでも Opus 5 より正確。最低 effort でも密なグラフを Opus 5 の最高 effort より正確に読む。ツールなしで effort を上げる効果は技術図面では出るがグラフではほぼない。密な図は高解像度画像を渡す。
-- **進捗の型**：長いツール作業の合間に短い進捗を書く。「最初に一行で意図、最後に短いまとめ」のように頻度と形を頼むとよく従う（S6）。
-- **安全分類器**：生物学（Opus 5 から新規。日常の健康・教育的な質問は影響なし）、サイバー（脆弱性探しは可）、暗号解読（実運用中の広く使われる暗号を破る研究は、旧式・非推奨の方式でも断られうる。カテゴリは `cryptanalysis` か `cyber`）、推論抽出。推論の書き出し指示は削除（S6, S25）。
-- 無人のエージェント実行や時間予算は API ハーネス向け。
-
-## Opus 5（S7）
-
-- **長さ**：既定の応答が以前の Opus より長い。effort は思考量を変えるが表示応答の長さは確実には変えない。簡潔さはプロンプトで明示し、長いシステムプロンプトでは末尾付近に短い念押しを置く。
-- **文書成果物**：書き出す文書も長くなりがち。中身は満たしつつ、水増しの節・重複した要約・定型文を入れない、と書く。
-- **ナレーション**：作業中に積極的に予告する。最初に一文で意図、重要な発見や方針転換のときだけ短く更新、終わったら結論から、のように頻度と形を書く。望む報告の肯定例が効く。
-- **検証**：指示なしで自分の作業を検証する。「必ず最終検証」「ダブルチェック」は過剰検証になるので削除。
-- **範囲**：頼まれていない手順を足したり、自分の判断でタスクを変えたりする。狭いタスクでは「依頼どおりの範囲で」を明示。
-- **自己訂正の実況**：以前の発言の訂正を語りがち。ユーザーのコード・結論・判断を変える誤りだけ明示的に訂正し、それ以外は黙って直す、と書ける。
-- **コードレビュー**：「重大なものだけ」「保守的に」と書くと文字どおり報告を絞る。全件報告させ、別段で絞る。
-- **文書作業**：従うべき文体やテンプレートがあれば渡す。
-- **推論の書き出し**：`reasoning_extraction` 拒否。
-
-## Opus 4.8（S8）
-
-- **長さ**：タスクの複雑さで伸縮。簡潔にしたいなら「要点を絞り、非本質的な文脈を省き、例は最小限」。
-- **文字どおりの解釈**（特に低 effort）：ある項目への指示を他へ一般化しない。広く適用させたいなら範囲を明示（「最初の節だけでなく全節に」）。
-- **浅い推論**：低 effort で複雑な問題に浅くなる場合、本来は effort を上げる。上げられないなら「多段の推論が要るので慎重に考えて」。
-- **ツール使用**：ツールより推論を優先しがち。検索してほしいなら、いつ・なぜ使うべきかを明示。
-- **トーン**：直接的で意見がはっきり、前置きの肯定や絵文字は少なめ。温かい語り口が要るなら明示。
-- **デザイン既定**：温かいクリーム／オフホワイト背景、セリフ体見出し、斜体アクセント、テラコッタ系アクセント。抽象的な否定は別の固定パレットへ移るだけ。具体の代替（配色の HEX、書体、角丸、余白、構成）を指定するか、作る前に方向性を4つ提案させて選ぶ。公式の `<frontend_aesthetics>` 例は、ありふれた書体（Inter・Roboto・Arial・システムフォント）と紫のグラデーションを避け、個性ある書体と一貫したテーマを求める。以前のモデルよりフロントエンドの指示は少なくて済む。
-- **進捗の型を強制しない**：「3回ツールを呼ぶごとに状況報告」のような足場は外す。
-- **インタラクティブ用途**：少しずつ伝えるより、最初のターンで目的・意図・制約を明確に指定するほうが効率も性能も良い。
-- **コードレビュー**：全件を確信度・重大度付きで報告させる。絞るなら基準を具体的に（誤動作・テスト失敗・誤解を招く結果は報告、純粋なスタイルや命名だけ省略）。
-
-## Sonnet 5.5（S9）
-
-- 最難の長期作業は Opus のほうが適する、と公式に明記。
-- **自発性**：低〜中 effort ではコーディング完了前に確認を求めがち。また、頼まれていないテスト・文書・小さな補助ファイルをリポジトリの慣習に合わせて足す傾向が**どの effort でも**あり、高い effort ほど多い。依頼した変更そのものは依頼に近い（公式は「多くのチームは歓迎する」とする）。足させたくないなら次の文の後半（終わって確認したら報告して止まる）だけでよい。「頼まれたことが全部終わるまで続け、ユーザーなしでは進めない時かリスクのある手順の前だけ止まる」「終わって確認したら報告して止まる。頼まれていない機能・テスト・ファイル・文書・リファクタは足さず、役立つと思えば末尾で提案」。
-- **案だけ欲しい場合**：「アイデア・選択肢・計画を求めたら、それを出して止まる。合図まで作らない」。
-- **xhigh/max の徹底さ**：完了後に独自のレビューラウンドを始めることがある。終わってチェックが通ったら報告して止まる、深いレビューが必要なら末尾で提案、と書ける。
-- **検索**：検索すれば最新が分かる場面でも学習知識で答えることがある。「ツールは必要な時だけ」のような抑制文を削除し、許可・要件・料金など変わりうる具体は確信があっても検索、報告書や比較は現行ソースを集める、と書く。
-- **effort**：仕様が明確なエージェント的コーディングや多段のツール使用は medium から。「考えを減らして」と頼んでも思考は確実には減らない。
-- **JSON の推論タスク**：数ステップの推論が要るのに JSON で答えさせると、考えずに答えがち。「答える前に問題を考え抜いて」を加える。構造化出力を使わない場合は、散文で解いてから最後に JSON を置くことが多い。
-- **コードの検証**：低 effort では実行確認なしに完了報告しがち。実際にテスト・型チェック・ビルドを走らせてから完了と言う、走らせられなければ何を走らせなかったか理由とともに言う。
-- **密なグラフ・図面**：切り出し・拡大・コード実行で画像を扱えると、読み取りがはっきり正確になる。グラフでは effort を上げるより効き、図面では high 以上で効く。チャットでコード実行が使えるなら「必要な部分を切り出して拡大して読む」と書ける（S9）。
-- **安全分類器**：cyber、bio、frontier_llm（競合 AI モデルの開発支援）、reasoning_extraction、general_harms（無害な作業でも発火しうる）。脆弱性探しは可。推論の書き出し指示は削除。
-- API 利用時のみ：思考オフは `disabled` ではなく `between_tools`（事前の思考だけ止める）。作業途中のユーザー発言を `tool_result` の中やツール結果直後のシステムメッセージで渡すと注入と誤認しうるので、ユーザーターンのテキストとして渡す（S9, S26）。Haiku 5.5 も同じ（S11）。
-
-## Sonnet 5（S10）
-
-- **長さ**：複雑さで伸縮。簡潔さは明示、肯定例が効く。
-- **文字どおりの解釈**（特に低 effort）：適用範囲を明示。
-- **浅い推論**：effort を上げるのが第一。上げられなければ「多段の推論が要る」と伝える。
-- **ツール**：Sonnet 4.6 より積極的。思考オフではツールや検索を使いにくい。
-- **トーン**：語り口が製品に重要なら明示（例：温かく協調的に、ユーザーの枠組みを受けてから答える）。
-- **temperature**：API で設定不可（400）。多様性はプロンプトで求める。デザインは作る前に方向性を複数提案させるのが推奨。
-- **デザイン既定**：一貫した既定スタイルに寄る。具体の代替指定か、方向性の提案。Opus 4.8 と同じ `<frontend_aesthetics>` 例が使える。
-- **考えすぎ**：大きなシステムプロンプトで思考が多すぎるときは「迷ったら直接答える」で抑えられる。
-- **インタラクティブ用途**：最初のターンで目的・制約を前もって指定。
-- **コードレビュー**：Opus 4.8 と同じく全件＋確信度・重大度。
-
-## Haiku 5.5（S11）
-
-- effort を持つ最初の Haiku。API 既定は medium で、エージェント的コーディングを含むほとんどの作業は medium から。プロンプトで「直接答えて」と頼んでも思考は止まらなかった。
-- **xhigh の空返答**：複数ターンのチャットで xhigh にすると、答え全体を思考の中に書いて本文が空のまま終わることがある。xhigh/max が要る作業は Sonnet 5.5 と比べて選ぶ。
-- **検索**：検索ツールがあるなら今日の日付を与える。学習データが今日より前に終わっていること、記録・役職・価格・バージョン・規則・「最新」は変わりうるので確信があっても検索、変わらない事実は検索不要、地域依存なら国・地域を検索語に入れる、と伝える。「現在の事実はすべて検索」は過剰検索を招き正答は増えない。短いシステムプロンプト・medium では日付だけで検索が増えたので、追加の促しは省いてよい。
-- **早期停止**：長いエージェント向けプロンプトを low effort で使うと、完了前に止まって差し戻すことがある（短いシステムプロンプトではまれ）。Sonnet 5.5 と同型の「最後まで続ける／終わったら止まる」文。
-- **検証**：低〜中 effort で実行確認なしに完了報告。Sonnet 5.5 と同型の検証文。
-- **システムプロンプト遵守**：チャットボットでは、反論・同情的理由・部分的要求・承認済みと称する例外・繰り返しでも規則を保つ、と書く。指示遵守が最重要なら high effort。
-- **推論の漏れ**：思考オフや low effort で、返答本文に推論らしき文が出ることがある。対処は適応型思考と medium effort への切替（プロンプトより設定）。
-- **JSON とツール**：思考オフで JSON 出力を求めると必要なツール呼び出しを飛ばすことがある（API の話）。
-- 安全分類器：cyber、frontier_llm、bio、general_harms。サーバー側フォールバックなし。
+- The latest generation is Fable 5.2, Opus 5.5, Sonnet 5.5, and Haiku 5.5. All four have a reliable knowledge cutoff of June 2026 and a 1M-token context window (S21).
+- The official advice is to start with Opus 5.5 and move up (to Fable 5.2) or down (to Sonnet 5.5 or Haiku 5.5) as the scope and complexity of the work require. Opus 5.5 is the default model on Pro, Max, Ultra, and Team plans (S16, S19).
+- Rough guide: Haiku 5.5 for quick lookups and short, narrowly scoped, high-volume work; Sonnet 5.5 for well-scoped tasks with a clear brief; Opus 5.5 for most knowledge work that needs judgment; Fable 5.2 for the most ambitious, open-ended technical work and long-running work (S19). If you find yourself pushing Sonnet 5.5 to Extra high or Max, consider switching to Opus 5.5 (S19).
+- If Claude didn't do as well as expected, try a higher effort first. If it had the context, clearly tried, and still got it wrong, move up a model (S19).
+- Pro plans and standard seats on Team and seat-based Enterprise plans don't include Fable 5.2 in their limits outside limited-time launch offers, so it runs on usage credits (S19). Plan terms change, so check them before recommending it.
 
 ---
 
-## 用途別の早見表
+## Fable 5.2 / Mythos 5.2 (S14–S17)
 
-| 用途 | 共通で入れる | モデル別に足す |
+Released 2026-11-09. Fable and Mythos are the same underlying model; Fable adds strong cybersecurity and biology safeguards (S16). The official advice is to start most coding and knowledge work on Opus 5.5 and move up to Fable when the scope and complexity call for it (S16, S19, S21). In chat, the official order is to raise effort before moving up a model (S19).
+
+- **Effort is the main lever**: The API default is `high` (S14, S15); the Claude apps and Claude Code default to Medium (S16). At `high` and above, the model thinks before almost every reply, including a reply to a greeting. A line such as "answer directly without deliberating" does not stop thinking at `medium` and above (Fable 5.1 usually followed it). If light requests are slow, lower effort rather than prompting. Effort has little effect on reply length, so set length and tone in the prompt (S14).
+- **Stopping before the work is done**: On long, multistep tasks, the model sometimes ends a turn by listing what's left, offering to continue, or stopping at an ordinary obstacle such as a timeout, more often at `low` and `medium`. In chat, write something like: keep going until everything I asked for is done; carry on with work that doesn't depend on my answer; diagnose and work through ordinary errors; leave deliberate blockers (such as a file marked not to be touched) alone and tell me what you found. In Anthropic's testing at `medium`, a version of this text cut sessions that ended with unfinished, continuable work by about half and raised output tokens by about 30 percent. It removed most endings that ask permission or offer to continue, but not endings that list what remains and then stop. Because the model asks less often with this text, keep your own confirmation for risky or irreversible actions (S14).
+- **Approve specifically**: To keep the model going, say exactly what you approve rather than "continue" or "OK", for example "Yes, run the migration on the staging database." List the actions that need approval specifically, too. A broad rule that put "sending messages to people outside this conversation" among the steps needing approval led the model to hold back about half of its routine requests to colleagues (S14).
+- **Say who owns the code**: When the prompt says nothing about ownership, the model tends to add to the existing structure, even if that duplicates code, and to report nearby problems instead of fixing them. To have it improve the structure as it works, say "You are the owner and long-term maintainer of this codebase, and its design is up to you." Consolidation of duplicated code rose from under 10 percent of runs to about 75 percent, but output tokens rose by about 70 to 80 percent and the model made changes nobody asked for (many of them new tests and documentation, and in some runs changes to how an existing feature behaves). Its closing summary often left out small changes, so review the diff as well. Leave the sentence out when the user owns the code and wants it changed as little as possible. A scope rule such as "No drive-by refactors" in the same prompt does not cancel it (S14).
+- **Going quiet during long work**: During long runs of tool calls, the model may write little user-facing text and may make its first tool call without saying what it is about to do. To follow along in chat, ask for a one-line statement of what it's about to do before it starts, brief updates while it works, and a closing recap that stands on its own (what it found, what it did, and what's next). This raised output tokens by roughly 20 percent (S14).
+- **Subagents**: Wording that invites delegation makes the model delegate readily, and subagents can account for a large part of a session's cost. Review old "delegate" instructions left in Projects instructions or skills (S14).
+- **Caution that piles up**: The model closely follows old cautions such as "never retry" that have built up in memory, notes, and instruction files, and asks for approvals it doesn't need. Delete cautions whose reason no longer holds, list the routine steps that need no approval, and rewrite "never …" as a scoped rule with its reason, for example "ask for approval before deleting files" instead of "never delete files." The model treats an instruction containing "never" as absolute (S14). In chat, this means Projects instructions, preferences, and memory.
+- **Review instructions written for earlier models** (S14):
+  - The two Opus 5.5 sentences that tell the model to treat an earlier answer as done reduced Fable 5.2's thinking on follow-up questions and made it far less likely to point out mistakes in its earlier answers. Leave them out where you want the model to keep re-examining its work.
+  - The model follows hard style rules closely, so a limit such as "one instruction per sentence, in 20 words or fewer" makes its prose choppy. Remove style rules you no longer need.
+  - Showing the model a token budget for the task changes how much it spends.
+- **Readable reports**: Early testers rated its writing above Fable 5.1's and similar in clarity to Opus 5.5's. For final reports after long work, ask it to write for a reader who hasn't seen the tool calls or files, to put the key points in the first few sentences, to avoid terms or abbreviations it made up during the work, to use plain, full sentences, and to use prose where ideas connect and bullets only for separate items. The official example text points to the style of ASD-STE100 Simplified Technical English (S14).
+- **Reasoning in the response**: Requests to write out its reasoning are subject to `reasoning_extraction` refusals, and server-side fallback has no fallback model for that category. Remove such instructions and ask for a short explanation or summary instead (S14, S15).
+- **Safety classifiers**: `cyber`, `cryptanalysis`, `bio`, `frontier_llm`, `reasoning_extraction`, and `general_harms`. They produce fewer unnecessary blocks than Fable 5.1's (S14, S16). Training limited advances in a narrow set of capabilities that could most directly accelerate AI development, such as accelerator kernel optimization, and the claude.ai system prompt tells the model to trust its preconceptions less and look up documentation more often in these areas. In chat, adding "check against the official documentation as you go" helps for this kind of work (S17).
+- API use only: the prefix check (changing `system`, `tools`, or earlier messages mid-conversation returns a 400 error, so put changed instructions in the newest turn), `display: "updates"` for progress updates, turn-scoped reminder messages, the subagent tool description, and 400 errors for `budget_tokens`, `thinking: disabled`, and prefill (S14, S15, S22).
+
+## Fable 5.1 / Mythos 5.1 (S4)
+
+- **Formatting**: It uses bold less than earlier models and is less likely to reach for headers, lists, or quotation marks. Remove anti-formatting language, or replace it with a rule of this shape: use lists when asked to, or when the content is multifaceted enough that they help with clarity; keep conversational, personal, or emotional exchanges in plain prose.
+- **Writing density**: It has few stock phrases and little unexplained jargon, but sentences can run long with few paragraph breaks. Ask it not to substitute metaphor and flourish for direct statement, and to use the literal phrase when one is available (the short version, "Please remove all mannered prose," also tends to work). Put this instruction in the user message (preferred) rather than the system prompt.
+- **Summarizing sources**: It is more likely to reproduce passages of the source without marking them as quotations. The official fix is one complete example of a correct response: the user's request, the response, and a sentence explaining why it is correct.
+- **Finishing the work**: On complex work, it may describe its next step and stop ("Next, I'll …"), or ask permission for a step the request already covered ("Shall I apply this?"). Tell it to proceed without asking on reversible actions that follow from the original request and to stop only for destructive actions or genuine scope changes. The exception: when the user is describing a problem or asking a question, the deliverable is its assessment, so it reports and stops. This text can also make the model less likely to ask about ambiguous requests.
+- **Scope**: It sometimes does more than asked, such as fixing nearby code or adding tests. Tell it not to fix pre-existing bugs or behavior the task doesn't mention but to report them as follow-ups in its summary, and, where the task is ambiguous, to implement the reading its wording and the surrounding code most directly support and state that assumption.
+- **Delivering work** (the official "Delivering work" block): The request sets the scope, and the scope is the deliverable; don't quietly narrow, widen, or swap it. If it sees a real problem, it says so in a sentence or two and keeps building under stated assumptions. If a question comes up partway, it first does everything that doesn't depend on the answer. If one part is blocked, it completes every other part and says exactly what it left out and why.
+- **Progress updates**: Remove lines such as "hold all findings for the final response," then ask for a one-line statement of intent at the start and a closing recap that stands on its own (the part a prompt can address).
+- **Search**: At `low` effort it is more likely to answer from memory than search. Tell it that when a query centers on a name it doesn't confidently recognize, or one from a fast-moving area like AI models and developer tools, it should search before answering and include the name as the user wrote it in at least one query.
+- **Safeguard false positives**: Ask "Are there any bugs in this program?" rather than whether it compiles, give context or documentation for lesser-known programming languages, and keep base64 data out of the context.
+- **File edits**: It is more likely to rewrite a whole file for a small change. Ask it to make a targeted edit when that won't affect the result.
+- **Long deliverables** (`xhigh`/`max`): It may draft the deliverable in its thinking and then write it again as the reply. Run such requests at `high`, and if needed add a note that the reasoning space is for reasoning and the output space is for writing, and that writing the same deliverable twice doesn't improve it.
+- **Effort**: At `medium`, results roughly match Fable 5 at lower cost. At `low`, it is often competitive with Opus and Sonnet models on cost per task while scoring higher.
+- **Reasoning in the response**: Subject to `reasoning_extraction` refusals; ask for a summary of its reasons instead. Finding vulnerabilities in source code is permitted, and false positives are fewer than Fable 5's at launch.
+- API use only: progress-update display settings, batching independent tool calls, keeping the conversation history append-only, and the six-item compaction summary instruction.
+
+## Fable 5 / Mythos 5 (S5)
+
+- It is strong on long, ambiguous, and complex problems, and testing it only on simple tasks tends to undersell it. In chat, too, give it your hardest unsolved problems.
+- **Strong instruction following**: A brief instruction can steer most behaviors without listing each one (for example: lead with the outcome; readability matters more than brevity; keep output short by being selective about what you include, not by compressing it into fragments, abbreviations, or arrow chains).
+- **Overplanning**: Tell it to act when it has enough information, not to re-derive facts already established, and to give a recommendation rather than an exhaustive survey of options. At higher effort, tell it not to add features, refactors, or abstractions beyond what the task requires, or handling for scenarios that cannot happen.
+- **When to stop and ask**: Only for a destructive or irreversible action, a real scope change, or input only the user can provide. In those cases it asks and ends the turn.
+- **Early stopping and context concern**: It occasionally stops partway, but "continue" or "go ahead and do it end to end" suffices. In very long sessions it may suggest a new session or a handoff; if there is plenty of context left, telling it that it has ample context remaining is enough.
+- **Boundaries**: When the user is describing a problem, asking a question, or thinking out loud, the deliverable is its assessment; it applies a fix only when asked. Before running a command that changes system state, it checks that the evidence supports that specific action.
+- **Progress claims**: On long runs, have it audit each claim against an actual tool result and say explicitly when something is not yet verified.
+- **Give the reason**: The official template states the larger task, who it's for, and what the output enables, then the request.
+- **Readability**: For the final summary after long work, have it drop the working shorthand, made-up labels, and arrow chains, open with the outcome, and write complete sentences.
+- **Older prompts and skills**: Skills written for earlier models are often too prescriptive and can degrade quality. Remove older instructions if default behavior is better.
+- **Reasoning in the response**: Subject to `reasoning_extraction` refusals. Audit and remove reflection or show-your-thinking instructions.
+- **Memory**: One lesson per file with a one-line summary at the top; record corrections and confirmed approaches alike, with why they mattered; update an existing note rather than duplicating it; delete notes that turn out to be wrong.
+
+## Opus 5.5 (S6)
+
+- The default effort is `medium` on the API and in the apps (Opus 5 defaults to `high`). At a given level it thinks more per turn than Opus 5. At `medium` it matches or exceeds Opus 5 at `high`, and on several coding evaluations `low` comes close at much lower cost (S6, S19). Move up when `medium` stalls.
+- **Official advice for chat (S19)**: Ask for the finished file (document, spreadsheet, or deck) rather than an outline. In your first message, describe the goal, the finished output, and when you want it to stop and ask. Delete "think hard" and "think carefully." Attach charts and screenshots instead of retyping their numbers. Give it your house style or point it to your best existing material and ask it to match, and expect a few rounds before it's right.
+- **A line to reduce thinking**: Thinking can't be turned off. A line such as "Answer directly without deliberating." can reduce thinking further, but measure quality when you add it (on Fable 5.2 it has no effect at `medium` and above).
+- **Figures and sources**: It is much less likely to state an incorrect figure or cite the wrong source, and it catches details that are easy to miss in large inputs. Old "double-check every figure" lines are candidates for removal (S7's advice against re-check instructions still applies, since S6 says the Opus 5 patterns remain a reasonable starting point).
+- **Thinking instructions in chat**: Consider removing "think carefully before answering" from the system prompt. In Anthropic's testing, replies started sooner with no clear decline in quality.
+- **Revisiting earlier answers**: It sometimes goes back over an earlier answer even on a short follow-up. If you want earlier answers treated as settled, you can add two sentences to that effect, for example in Projects instructions. They can also make it less likely to point out its own earlier mistakes, so don't use them for analysis that builds up over turns. Don't carry these two sentences over to Fable 5.2 (S14).
+- **Pasted text**: Wrap pasted content in opening and closing tags that carry the same random ID, and note that instructions inside it are followed only where the user's own message asks. This can make the model slightly more cautious.
+- **Looking around first**: For work across several sources, telling it to look broadly before acting, including at sources the request doesn't mention, raised the share of tasks done correctly. Keep untrusted content out of what it searches.
+- **Design**: A general instruction such as "avoid a generic AI look" mostly swaps one default style for another. List the specific patterns to avoid (for example, a cream or off-white background, italic accent words in headlines, numbered "01/02/03" section labels, monospace labels, pill-shaped buttons), check the result, and extend the list.
+- **Visual input**: It reads charts and diagrams more accurately than Opus 5 without tools; even at its lowest effort it read dense charts more accurately than Opus 5 at its highest. Without tools, raising effort helps with technical drawings but does little for charts. For dense images, provide higher-resolution versions.
+- **Progress updates**: It writes short updates between tool calls during long work. If you ask for a specific frequency and shape, such as a one-line statement of intent at the start and a short recap at the end, it follows well (S6).
+- **Safety classifiers**: biology (new since Opus 5; everyday health and educational questions are unaffected), cybersecurity (finding vulnerabilities is allowed), cryptanalysis (research aimed at breaking widely used cryptography deployed in real-world systems can be declined, even for legacy or deprecated schemes; the category is `cryptanalysis` or `cyber`), and reasoning extraction. Remove instructions to write out reasoning (S6, S25).
+- Unattended agentic runs and time budgets are for API harnesses.
+
+## Opus 5 (S7)
+
+- **Length**: Default responses run longer than earlier Opus models'. Effort changes how much it thinks, not reliably how much it says. Ask for concision explicitly, and in a long system prompt add a short reminder near the end.
+- **Written deliverables**: Documents it writes also run long. Ask it to cover the substance without padding, redundant summaries, or boilerplate.
+- **Narration**: It readily announces what it's about to do. Describe the cadence and shape you want, for example one sentence of intent before starting, a brief update only when it finds something important or changes direction, and the outcome first when it finishes. Positive examples of the reports you want work well.
+- **Verification**: It verifies its own work without being told. Remove "include a final verification step" and "double-check" instructions, which cause over-verification.
+- **Scope**: It can add unrequested steps or apply its own judgment about what the task should be. For narrow tasks, ask it explicitly to deliver what was asked, at the scope intended.
+- **Narrating corrections**: It narrates corrections to its earlier statements. You can tell it to correct an earlier statement only when the error would change the user's code, conclusions, or decisions, and otherwise to fix it silently.
+- **Code review**: "Only report high-severity issues" or "be conservative" makes it report less, literally. Ask it to report everything and filter in a separate pass.
+- **Document work**: Give it any styles or templates it needs to follow.
+- **Reasoning in the response**: Subject to `reasoning_extraction` refusals.
+
+## Opus 4.8 (S8)
+
+- **Length**: It calibrates length to the task's complexity. For concision, ask for concise, focused responses that skip non-essential context and keep examples minimal.
+- **Literal interpretation** (especially at low effort): It doesn't generalize an instruction from one item to another. To apply one broadly, state the scope ("Apply this to every section, not just the first one").
+- **Shallow reasoning**: If it reasons shallowly on complex problems at low effort, the first fix is to raise effort. If you can't, say "This task involves multistep reasoning. Think carefully through the problem before responding."
+- **Tool use**: It tends to favor reasoning over tool calls. If you want it to search, say when and why it should use the tool.
+- **Tone**: Direct and opinionated, with little validation-forward phrasing and sparing emoji. Ask explicitly for a warmer voice if you need one.
+- **Design defaults**: Warm cream or off-white backgrounds, serif display type, italic word accents, and a terracotta or amber accent. Generic negative instructions only shift it to another fixed palette. Specify a concrete alternative (hex colors, typeface, corner radius, spacing, structure), or have it propose four directions before building and pick one. The official `<frontend_aesthetics>` snippet asks it to avoid overused fonts (Inter, Roboto, Arial, system fonts) and purple gradients and to use distinctive fonts and cohesive themes. It needs less frontend prompting than earlier models.
+- **Don't force progress updates**: Remove scaffolding such as "After every 3 tool calls, summarize progress."
+- **Interactive use**: Specifying the task, intent, and constraints clearly in the first turn works better for both efficiency and performance than conveying them bit by bit over several turns.
+- **Code review**: Have it report every issue with a confidence level and estimated severity. If it must filter, give a concrete threshold (report anything that could cause incorrect behavior, a test failure, or a misleading result; omit only pure style or naming nits).
+
+## Sonnet 5.5 (S9)
+
+- The official guide states that an Opus model is the better choice for the hardest long-horizon work.
+- **Initiative**: At `low` and `medium` effort, it sometimes checks in before a coding task is done. At **every effort level**, and more at higher effort, it also tends to add tests, documentation, and small supporting files that fit the repository's conventions, while the requested change itself stays close to what was asked (the guide says most teams will welcome this). If you don't want the additions, the second half of the following text is enough on its own (stop and report when the work is done and checked). "Keep working until everything the user asked for is done, and only stop to ask when you can't go on without the user or before a risky step." "When the work the user asked for is done and checked, stop and report. Don't add features, tests, files, docs, or refactors that weren't asked for; if you think one would help, mention it at the end."
+- **When you only want ideas**: "When the user asks for ideas, options, or a plan, give them that and stop. Don't start building until they say to go ahead."
+- **Thoroughness at `xhigh`/`max`**: It can start its own rounds of review after finishing. You can tell it to stop and report once the work is done and its checks pass, and to suggest a deeper review at the end if one is worth doing.
+- **Search**: It sometimes answers from training knowledge where a search would catch changed details. Remove lines that discourage tool use (such as "only use tools when strictly necessary"), and tell it to search for specifics that may have changed, such as what is allowed, required, or charged, even when it feels confident, and to gather current sources for reports and comparisons.
+- **Effort**: Start well-specified agentic coding and multistep tool use at `medium`. Asking it to think less doesn't reliably reduce its thinking.
+- **Reasoning tasks with JSON output**: When a task needs a few steps of working out and you ask for JSON, it often answers without thinking first. Add "Think the problem through before you answer." Without structured outputs, it often works the problem out in prose and puts the JSON at the end.
+- **Verifying code**: At `low` effort, it sometimes reports a change as done without running a check. Ask it to run the project's tests, type-checker, or build before reporting done, and, if no real check can run, to say which one it didn't run and why.
+- **Dense charts and drawings**: Tools to crop, zoom, or run code on the image make its readings markedly more accurate. For charts, tools help more than raising effort; for technical drawings, they help from `high` up. If code execution is available in chat, you can ask it to crop and enlarge the relevant part before reading it (S9).
+- **Safety classifiers**: `cyber`, `bio`, `frontier_llm` (help developing competing AI models), `reasoning_extraction`, and `general_harms` (benign work can trigger it too). Finding vulnerabilities is allowed. Remove instructions to write out reasoning.
+- API use only: to run without up-front thinking, use `between_tools`, not `disabled` (it stops only the up-front thinking). If a user message sent mid-task arrives inside a `tool_result` or as a system message right after a tool result, the model can mistake it for an injection, so deliver it as text in the user turn (S9, S26). Haiku 5.5 handles mid-turn messages the same way, but it turns thinking off with `thinking: disabled` (at `high` and below) rather than `between_tools` (S11, S18).
+
+## Sonnet 5 (S10)
+
+- **Length**: Calibrates to complexity. Ask for concision explicitly; positive examples work well.
+- **Literal interpretation** (especially at low effort): State the scope explicitly.
+- **Shallow reasoning**: Raising effort is the first fix. If you can't, say the task involves multistep reasoning.
+- **Tools**: More agentic than Sonnet 4.6. With thinking off, it is less likely to use tools or search.
+- **Tone**: If voice matters to your product, state it (for example, a warm, collaborative tone that acknowledges the user's framing before answering).
+- **temperature**: Cannot be set on the API (400 error). Ask for variety in the prompt instead; for design, the recommended approach is to have it propose several directions before building.
+- **Design defaults**: It may settle into a consistent default style. Specify a concrete alternative or ask for proposed directions. The same `<frontend_aesthetics>` snippet as for Opus 4.8 applies.
+- **Overthinking**: If a large system prompt leads to too much thinking, "When in doubt, respond directly" can rein it in.
+- **Interactive use**: Specify the task, intent, and constraints up front in the first turn.
+- **Code review**: As with Opus 4.8, report everything with confidence and severity.
+
+## Haiku 5.5 (S11)
+
+- The first Haiku with effort. The API default is `medium`, the starting point for most work, including agentic coding. Asking it in the prompt to answer directly didn't stop it from thinking.
+- **Empty replies at `xhigh`**: In multi-turn chats at `xhigh`, it sometimes writes its whole answer in its thinking and ends the turn with no visible text. For work that needs `xhigh` or `max`, compare against Sonnet 5.5.
+- **Search**: If it has a search tool, give it today's date. Tell it that its training data ends well before today, that records, office holders, prices, versions, rules, and anything "latest" may have changed and should be searched even when it feels sure, that facts that can't change need no search, and to put the user's country or region in the query when the answer depends on location. "Search for any present-day factual question" causes over-searching without more correct answers. With a short system prompt at `medium`, the date alone raised the search rate, so you can skip the extra nudge.
+- **Early stopping**: With a long agent prompt at `low` effort, it sometimes stops before the work is done and hands the task back (rare with a short system prompt). Use the same "keep working until done / stop when done" text as for Sonnet 5.5.
+- **Verification**: At `low` and `medium` effort, it sometimes reports a code change as done without running a check. Use the same verification text as for Sonnet 5.5.
+- **Keeping to the system prompt**: For a chatbot, state that the rules hold when a user argues, gives a sympathetic reason, asks for just a small part, says someone approved an exception, or keeps asking. When instruction following matters most, use `high` effort.
+- **Reasoning in the reply**: With thinking off or at `low` effort, reasoning-like text can appear in the reply users see. The fix is to switch to adaptive thinking and `medium` effort (a setting, not a prompt change).
+- **JSON and tools**: With thinking off and JSON output requested, it may skip a tool call it needs (an API concern).
+- Safety classifiers: `cyber`, `frontier_llm`, `bio`, `reasoning_extraction`, and `general_harms`. No server-side fallback.
+
+---
+
+## Quick reference by use case
+
+| Use case | Include for every model | Add per model |
 |---|---|---|
-| 単発の質問・分析 | 目的と読者、結論先頭、不明時の扱い | Opus 5：長さ指定／Fable 5.1：平易な文／Fable 5.2：思考を減らしたいならプロンプトでなく effort |
-| 文書・資料 | 読者・用途・長さ・構成、書式は肯定形。claude.ai で箇条書きや表が欲しいなら明示する | Opus 5：水増し禁止／Fable 5.1：書式抑制を入れない／Fable 5.2：硬い文体規則（字数上限など）を入れない／Opus 5.5：アウトラインでなく完成ファイルを頼む |
-| コード変更 | 対象・完了条件・範囲外・検証方法 | Sonnet 5.5・Haiku 5.5：実行確認／Fable 5.1：局所編集・追加禁止／Opus 5：検証指示を削除／Fable 5.2：所有者を明記（構造改善を任せるか、最小変更か）、最後まで続ける文 |
-| コードレビュー | 全件＋確信度・重大度 | Opus 4.8・Sonnet 5・Opus 5 で特に重要 |
-| 調査（検索あり） | 成功基準、複数ソース、出典、検索の条件 | Haiku 5.5：日付／Sonnet 5.5・Fable 5.1（low）：変わりうる具体は検索 |
-| デザイン | 具体の配色・書体・避ける要素、または方向性の提案 | Opus 4.8・Sonnet 5・Opus 5.5 |
-| 外部テキストの処理 | 貼り付け部分のマーク | Opus 5.5 で公式推奨 |
-| 引き継ぎ要約 | 6項目（SKILL.md の handoff） | Fable 5.1 の公式指示がもと。Fable 5.2 は低文脈の読者向けの報告文（S14）を添える |
-| 長い作業の依頼 | 完了条件、止まってよい条件 | Fable 5.2・Haiku 5.5・Sonnet 5.5：最後まで続ける文／Fable 5.2：開始時の一行・途中の短い更新・単独で読める要約 |
-| Projects 指示・記憶 | 短く、理由付き、行動で書く | Fable 5.2：たまった注意を削る、「決して」を範囲付きの確認規則に書き換える |
+| One-off question or analysis | Purpose and reader, conclusion first, what to do when unsure | Opus 5: state the length / Fable 5.1: plain, literal prose / Fable 5.2: to reduce thinking, lower effort rather than prompting |
+| Documents and materials | Reader, use, length, structure; describe formatting positively. In claude.ai, ask explicitly if you want bullets or tables | Opus 5: no padding / Fable 5.1: don't add anti-formatting rules / Fable 5.2: don't add hard style rules (such as word limits) / Opus 5.5: ask for the finished file, not an outline |
+| Code changes | Target, done criteria, out-of-scope items, how to verify | Sonnet 5.5 and Haiku 5.5: run a real check / Fable 5.1: targeted edits, no extras / Opus 5: remove verification instructions / Fable 5.2: say who owns the code (restructure or minimal change), plus the finish-the-task text |
+| Code review | Report everything, with confidence and severity | Especially important for Opus 4.8, Sonnet 5, and Opus 5 |
+| Research (with search) | Success criteria, multiple sources, citations, when to search | Haiku 5.5: today's date / Sonnet 5.5 and Fable 5.1 (`low`): search for specifics that may have changed |
+| Design | Concrete colors, typefaces, and patterns to avoid, or proposed directions | Opus 4.8, Sonnet 5, Opus 5.5 |
+| Processing external text | Mark the pasted parts | Officially recommended for Opus 5.5 |
+| Handoff summary | Six items (the handoff in SKILL.md) | Based on the official Fable 5.1 instruction. For Fable 5.2, add the report-writing text for a low-context reader (S14) |
+| Requesting long work | Done criteria, when it may stop | Fable 5.2, Haiku 5.5, Sonnet 5.5: the keep-going text / Fable 5.2: an opening line, brief updates, and a recap that stands on its own |
+| Projects instructions and memory | Short, with reasons, written as actions | Fable 5.2: prune accumulated cautions; rewrite "never" as a scoped confirmation rule |
