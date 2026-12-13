@@ -1,4 +1,4 @@
-> この文書は 2026-12-13 時点の日本語版で、参考として残しています。以後は更新しません。正本は英語版（リポジトリ直下の README.md と skills/prompt-optimizer/ 以下）です。英語化の際に一次資料と照合し、Haiku 5.5 も `reasoning_extraction` 拒否の対象であること、Fable 5.2 の拒否カテゴリに `cryptanalysis` があることなど、いくつかの点を直しています。lint は Python から bash に置き換えました。
+> この文書は 2026-12-13 時点の日本語版で、参考として残しています。以後は更新しません。正本は英語版（リポジトリ直下の README.md と skills/prompt-optimizer/ 以下）です。
 
 # モデル別の差分（チャット用途に関係するもの）
 
