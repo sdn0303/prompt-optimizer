@@ -2,6 +2,7 @@
 
 初版の取得日：2026-10-23（JST、S1〜S13 は日本語版を参照）。
 更新：2026-12-03。S1・S2・S4〜S11 は英語版（`.md`）を取り直して現行の記述と照合し、S14〜S24 を追加した。S12・S13 は取り直していない（初版の記述のまま）。
+更新：2026-12-13。S14・S21 と S6・S9・S11 を英語版で取り直し、節見出しを全部確認したうえで、Fable 5.2 の「最後まで続ける」、Opus 5.5 の「Prompts written for thinking disabled」「User-facing progress updates」、Sonnet 5.5 の「Mid-turn user messages」「Tools for complex visual inputs」、Haiku 5.5 の「Mid-turn user messages」の各節を全文で読んだ。S25・S26 は「Behavior differences」の節だけ読み、S18 は本文を全文読んだ。API のリリースノート（12-03〜12-11）にモデル・プロンプトに関わる変更はなく、新しいモデルもない。S17・S22 は取得したが照合していない。S12・S13・S15・S16・S19・S20・S23・S24 と K1・K2 は取り直していない。
 2026-12-03 の読み方は資料ごとに違うので記録しておく。全文を読んだのは S14・S18・S1・S2・S4〜S11（S1・S2・S4〜S11 は旧記述との照合として）。部分的に読んだのは、S15（モデル仕様・挙動の違い・拒否・料金・提供先の節）、S17 と S24（製品情報・語調と書式・知識カットオフの節）、S22（Fable 5.1 と Opus 5.5 からの移行の節と、プリフィル・サンプリングの行）。S16・S19・S20・S23 は本文テキストの前半から関係する段落を読んだ。K1・K2 は冒頭の一画面分だけ。S3 はページを取り直し、題名と記述の変化を確認した。
 
 | ID | 資料 | URL | 主な寄与 |
@@ -30,6 +31,8 @@
 | S22 | Claude Fable 5.2 and Claude Mythos 5.2 migration guide | https://platform.claude.com/docs/en/models/fable-5-2/migration-guide | Fable 5.1・Opus 5.5 からの移行。プリフィル 400、`temperature` 等は省く、既定 effort の差 |
 | S23 | The components of agent memory（Anthropic Engineering、2026-11-06） | https://www.anthropic.com/research/components-of-agent-memory | 良い記憶の中身（規則と根拠、落とし穴）、モデル世代ごとの記憶の使い方 |
 | S24 | Claude Opus 5.5 system prompts（claude.ai、2026-11-09 版） | https://platform.claude.com/docs/en/release-notes/system-prompts/claude-opus-5-5 | 書式の既定（報告・文書は箇条書きなしの散文）が S17 と同じであることの確認 |
+| S25 | What's new in Claude Opus 5.5 | https://platform.claude.com/docs/en/models/opus-5-5/whats-new-opus-5-5 | Opus 5 からの挙動の違い（既定 effort、思考量、`cryptanalysis` 拒否、図表の読み取り） |
+| S26 | What's new in Claude Sonnet 5.5 | https://platform.claude.com/docs/en/models/sonnet-5-5/whats-new-sonnet-5-5 | Sonnet 5 からの挙動の違い（effort の再較正、`between_tools`、拒否カテゴリ） |
 
 ### コミュニティ資料（参考扱い）
 
@@ -62,4 +65,4 @@
 
 ## 鮮度の扱い
 
-モデル別ページは更新頻度が高い。本スキルの記述と現行ページが食い違う場合は現行ページを優先し、`models.md` を更新する。索引は https://platform.claude.com/llms.txt から辿れる（2026-12-03 確認。モデル別プロンプトページ、What's new、移行ガイドが並ぶ）。各ページは URL 末尾に `.md` を付けると Markdown で取れる。claude.ai の UI の事実は support.claude.com のヘルプ記事、アプリ側の既定挙動は release-notes/system-prompts で確認する。
+モデル別ページは更新頻度が高い。本スキルの記述と現行ページが食い違う場合は現行ページを優先し、`models.md` を更新する。索引は https://platform.claude.com/llms.txt から辿れる（2026-12-13 再確認。モデル別プロンプトページ、What's new、移行ガイドが並ぶ）。各ページは URL 末尾に `.md` を付けると Markdown で取れる。claude.ai の UI の事実は support.claude.com のヘルプ記事、アプリ側の既定挙動は release-notes/system-prompts で確認する。

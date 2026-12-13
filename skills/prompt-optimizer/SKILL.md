@@ -5,7 +5,7 @@ description: Rewrite a human's rough chat request into a prompt that gets the mo
 
 # prompt-optimizer
 
-人間がチャットに打ち込む粗い依頼を、指定された Claude モデルが一度で意図どおりに動ける**チャット用プロンプト**に書き直す。根拠は Anthropic 公式ドキュメント・ブログ・ヘルプ記事（`references/sources.md`、2026-10-23 初版取得、2026-12-03 更新）。
+人間がチャットに打ち込む粗い依頼を、指定された Claude モデルが一度で意図どおりに動ける**チャット用プロンプト**に書き直す。根拠は Anthropic 公式ドキュメント・ブログ・ヘルプ記事（`references/sources.md`、2026-10-23 初版取得、2026-12-13 更新）。
 
 最適化の目標は「長く立派なプロンプト」ではない。公式の要約は一貫して、**意図を達成する最小の高信号トークン**（context engineering 記事）と、**最小の同僚テスト**（文脈を知らない同僚が読んで迷わないか）である。足すより削る判断を同じ重さで行う。
 
@@ -15,7 +15,7 @@ description: Rewrite a human's rough chat request into a prompt that gets the mo
 
 - プリフィルはチャットでは使えず、公式ドキュメントでは Claude 4.6 以降の API でも非対応（400）。出力の書き出しを固定したいときは「前置きなしで `{` から始める」のような明示指示で代替する。
 - Projects の指示欄・ユーザー設定（preferences）・スタイルはシステムプロンプト相当として使える場合がある。常設したいルールはそちらへ、今回の依頼に固有の内容はメッセージへ分ける。
-- claude.ai では Fable 5.2・Opus 5.5・Sonnet 5.5・Haiku 5.5 などで Effort を選べ、これらの新しいモデルでは思考をオフにできない（2026-12-03 にヘルプ記事で確認）。思考量・速さを変えたい要望は、プロンプトの「よく考えて」「考えずに」ではなく Effort の推奨値として返す。詳細は `references/models.md` の「チャットでの設定」。
+- claude.ai では Fable 5.2・Opus 5.5・Sonnet 5.5・Haiku 5.5 などで Effort を選べ、これらの新しいモデルでは思考をオフにできない（2026-12-13 にヘルプ記事で再確認）。思考量・速さを変えたい要望は、プロンプトの「よく考えて」「考えずに」ではなく Effort の推奨値として返す。詳細は `references/models.md` の「チャットでの設定」。
 - claude.ai のシステムプロンプトは、書式を最小限にし、報告・文書は箇条書きなしの散文で書くよう指示している（Fable 5.2 版と Opus 5.5 版で確認）。箇条書きや表が欲しいときはプロンプトで明示する（`references/principles.md` §1）。
 
 ## 1. ワークフロー
