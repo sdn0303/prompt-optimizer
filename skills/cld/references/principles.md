@@ -95,7 +95,7 @@ Source IDs refer to `sources.md` (S1–S24). Everything here is summarized, not 
 - Manual chain of thought (asking Claude to write out its reasoning in tags) is a fallback for when thinking is off (S2). On Fable 5.2, Fable 5.1, Fable 5, Opus 5.5, Opus 5, and Sonnet 5.5, rely on thinking and don't ask for the reasoning to be written out; such requests can be declined under `reasoning_extraction` (model pages S4–S7, S9, S14; current S2 names no models and points to the refusals page). You can still ask for a short explanation of the answer or a summary of what was done.
 - For Opus 5.5, consider removing "think carefully before answering" from chat system prompts; in testing, replies started sooner with no clear drop in quality (S6).
 - Telling Claude to pick an approach and not revisit it unless new information contradicts it helps against overthinking (S2; measured on Opus 4.6). On Fable 5.2, prompt lines asking it to think less don't work at `medium` and above; lower the effort instead (S2, S14).
-- Asking Claude to check its work against criteria before finishing generally helps (S2). Opus 5 already verifies without being told, so remove verification instructions for it (S2, S7).
+- Asking Claude to check its work against criteria before finishing generally helps (S2). Opus 5 verifies without prompting, so trim only redundant reminders and preserve required verification (S2, S7).
 - When a task needs a few steps of reasoning but you want only JSON back, adding "think the problem through before you answer" improves accuracy on Sonnet 5.5 (S9).
 
 ## 10. Accuracy, uncertainty, and search
@@ -116,7 +116,7 @@ Source IDs refer to `sources.md` (S1–S24). Everything here is summarized, not 
 - Handle long work with compaction (summarize and continue in a fresh context), external notes, or subagents. When tuning a compaction prompt, first make sure nothing relevant is lost, then cut what is redundant (S12).
 - Store task-relevant patterns in memory, not the conversation history itself. Don't store secrets (passwords, API keys, personal information). Memory is read back into context, so it can carry prompt injection (memory poisoning) (S13).
 - One lesson per file, a one-line summary at the top, update existing notes instead of duplicating them, and delete notes that turn out to be wrong (S5). Good memory notes record a rule, how it was confirmed, and known traps (S23).
-- Memory, notes, and instruction files accumulate cautions, some written by the model itself. Delete cautions whose reason no longer holds, rewrite absolute rules with their scope and reason, and list the routine steps that need no approval (S14). In chat, this applies to Project instructions, preferences, and memory.
+- Memory, notes, and instruction files accumulate cautions, some written by the model itself. Delete cautions whose reason no longer holds, preserve explicit prohibitions and list only those routine steps already authorized (S14). In chat, this applies to Project instructions, preferences, and memory.
 - What this means for chat: references that depend on earlier conversations or memory ("the one from before", "my usual format") should be replaced by writing the needed facts into the prompt so it stands on its own.
 
 ## 12. Safety: pasted text and injection
@@ -151,6 +151,6 @@ For each item answered "no", apply the matching section. Not every item has to b
 - [ ] Out-of-scope handling and actions that need confirmation are stated (§8)
 - [ ] No overly forceful wording or reinforcement written for older models (§13)
 - [ ] The user was told to adjust thinking with effort, not with the prompt (§1, §9)
-- [ ] Approval rules are specific, and any "never" is scoped (§8)
+- [ ] Approval rules are specific and hard prohibitions are intact (§8)
 - [ ] If formatting different from claude.ai's default (prose, concise) is wanted, it is requested explicitly (§1, §7)
 - [ ] Model-specific adjustments from `models.md` have been applied

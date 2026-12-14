@@ -8,16 +8,25 @@ Open an issue before you write code or text, unless the change is a typo or a br
 
 ## What a good change looks like
 
-- **References** (`skills/prompt-optimizer/references/`): every claim cites a source ID from `sources.md`. Cite Anthropic's official docs, blog, help center or Academy. Community guides can be noted, but they never override an official source. When a source disagrees with the current text, follow the source and record the retrieval date in `sources.md`.
-- **The skill** (`SKILL.md`): keep it short. Details belong in the references.
-- **The linter** (`scripts/lint_prompt.sh`): bash 3.2 or later, grep, awk, sed, sort, tr and wc only. No Python, Node or other runtimes. Add a test for every rule change.
+- **References** (`skills/cld/references/` and `skills/gpt/references/`): every claim cites a source ID from `sources.md`. Use the target provider’s official docs, blog, help center or release notes. Keep source IDs local to each skill. Community guides can be noted, but they never override an official source. When a source disagrees with the current text, follow the source and record the retrieval date in `sources.md`.
+- **Each skill** (`SKILL.md`): keep it short. Details belong in the references.
+- **Each linter** (`scripts/lint_prompt.sh`): bash 3.2 or later, grep, awk, sed, sort, tr and wc only. No Python, Node or other runtimes. Add a test for every rule change.
 - Write in plain English. The Japanese files in `docs/` are an archive and are not updated.
+
+## Keep the two skills independent
+
+The skill name selects the target model family. Use `cld` for Claude and `gpt` for GPT. Keep the directory, frontmatter name and command in `agents/openai.yaml` aligned. Use the full product name in display text. Users can run either skill in either client. Keep all required resources inside that skill directory. Preserve explicit review limits, execution boundaries and checks when updating examples.
+
+Start a Claude reference refresh at [Anthropic’s documentation index](https://platform.claude.com/llms.txt). Check settings against the corresponding Help Center page. For GPT, start with [OpenAI model selection](https://developers.openai.com/api/docs/guides/model-selection) and verify each product or API claim in its own guide. Record what you checked and when in the relevant `sources.md`. Keep earlier source IDs stable.
+
+Keep the plugin name and version aligned in `plugin.json` and `.claude-plugin/plugin.json`. Both marketplace entries must resolve to the plugin root. When changing packaging, check both skill names in both clients using the README examples.
 
 ## Before you open the pull request
 
 ```bash
-bash skills/prompt-optimizer/scripts/test_lint_prompt.sh
-shellcheck skills/prompt-optimizer/scripts/*.sh
+bash skills/cld/scripts/test_lint_prompt.sh
+bash skills/gpt/scripts/test_lint_prompt.sh
+shellcheck skills/*/scripts/*.sh
 ```
 
 CI runs the same checks. Pull requests from forks wait for the maintainer's approval before CI runs.

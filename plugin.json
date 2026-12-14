@@ -1,0 +1,20 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "prompt-optimizer",
+  "version": "3.0.0",
+  "description": "Write, improve and review prompts for Claude or GPT. Prepare handoffs and reusable instructions with guidance from each model provider.",
+  "author": {
+    "name": "sdn0303"
+  },
+  "homepage": "https://github.com/sdn0303/prompt-optimizer",
+  "repository": "https://github.com/sdn0303/prompt-optimizer",
+  "license": "MIT",
+  "keywords": [
+    "prompt-engineering",
+    "prompts",
+    "claude",
+    "codex",
+    "gpt",
+    "skills"
+  ]
+}

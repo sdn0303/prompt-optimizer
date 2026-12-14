@@ -1,0 +1,4 @@
+interface:
+  display_name: "Prompt Optimizer for GPT"
+  short_description: "Draft and refine prompts for GPT and Codex"
+  default_prompt: "Use $prompt-optimizer:gpt to improve my prompt for GPT and Codex while preserving its scope and constraints."

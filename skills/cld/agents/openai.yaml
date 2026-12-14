@@ -1,0 +1,4 @@
+interface:
+  display_name: "Prompt Optimizer for Claude"
+  short_description: "Draft and refine prompts for Claude"
+  default_prompt: "Use $prompt-optimizer:cld to improve my prompt for Claude while preserving its scope and constraints."

@@ -10,10 +10,10 @@ If the report is confirmed, the fix is released first and the details are disclo
 
 ## Scope
 
-This project is a Claude plugin: Markdown instructions and a bash prompt linter. Relevant reports include, for example:
+This plugin packages Markdown instructions and Bash linters for Claude and GPT. We welcome reports about
 
-- the linter executing, reading or writing anything other than the prompt file and its own temporary directory;
-- instructions in the skill that would lead Claude to follow text injected through pasted content;
+- a linter executing prompt text, exposing its contents or accessing unrelated files,
+- instructions in either skill that would lead the assistant to follow text injected through pasted content, or
 - anything in the repository's CI configuration that exposes credentials or lets a pull request run with write access.
 
-Problems in Claude itself or in Anthropic's products should go to Anthropic: https://www.anthropic.com/responsible-disclosure-policy
+For issues in a host or model, follow the relevant provider’s security reporting process at [Anthropic](https://www.anthropic.com/responsible-disclosure-policy) or [OpenAI](https://openai.com/security/).
