@@ -1,7 +1,7 @@
 {
   "name": "prompt-optimizer",
-  "version": "2.0.0",
-  "description": "Rewrite a rough chat request into a prompt tuned for a specific Claude model (Fable 5.2 / Mythos 5.2, Fable 5.1 / Mythos 5.1, Fable 5 / Mythos 5, Opus 5.5, Opus 5, Opus 4.8, Sonnet 5.5, Sonnet 5, Haiku 5.5), grounded in Anthropic's official prompting docs. Also reviews draft prompts, explains why a prompt gives poor results, and writes handoff summaries for a new chat.",
+  "version": "3.0.0",
+  "description": "Write, improve and review prompts for Claude or GPT. Prepare handoffs and reusable instructions with guidance from each model provider.",
   "author": {
     "name": "sdn0303"
   },
@@ -12,6 +12,8 @@
     "prompt-engineering",
     "prompts",
     "claude",
-    "skill"
+    "codex",
+    "gpt",
+    "skills"
   ]
 }

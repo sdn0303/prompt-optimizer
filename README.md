@@ -1,45 +1,42 @@
-# prompt-optimizer
+# Prompt Optimizer
 
 [![test](https://github.com/sdn0303/prompt-optimizer/actions/workflows/test.yml/badge.svg)](https://github.com/sdn0303/prompt-optimizer/actions/workflows/test.yml)
 
-A Claude plugin that turns the rough request you would type into a chat box into a prompt that a specific Claude model can act on correctly the first time. Every rule it applies traces back to Anthropic's official prompting docs, with sources and retrieval dates recorded in the repository.
+Turn a rough request into a prompt you can paste into Claude or GPT. Install one plugin in Claude Code or Codex and choose the skill for the **model that will receive the prompt**.
 
-It is not a template generator. It asks what you are trying to achieve, keeps what matters, cuts what doesn't, adjusts for the target model, and tells you what it assumed and what is still missing.
+| Target | In Claude Code | In Codex CLI |
+|---|---|---|
+| GPT, ChatGPT Work, Codex or the OpenAI API | `/prompt-optimizer:gpt` | `$prompt-optimizer:gpt` |
+| Claude, including Fable, Mythos, Opus, Sonnet and Haiku | `/prompt-optimizer:cld` | `$prompt-optimizer:cld` |
 
-## What it does
+Choose `cld` for Claude or `gpt` for GPT, regardless of which client you use. Your current assistant writes the prompt. Choosing a skill does not switch the running model or send the draft to the other provider. Both skills answer in your language unless you ask for another. They can also review a draft, diagnose a poor response, write a handoff for a new conversation or refine standing instructions.
 
-- **Optimizes a request** for a named model, or for the model you are chatting with.
-- **Reviews a prompt** you already wrote and explains why it gives poor results, most important problem first.
-- **Writes a handoff summary** so a long conversation can continue in a new chat without losing decisions and details.
-- **Drafts standing rules** for project instructions or preferences.
-- **Lints prompts** for known anti-patterns with a small shell script that needs no Python or Node.
+**Upgrading from 2.x?** Replace `/prompt-optimizer:prompt-optimizer` with `/prompt-optimizer:cld` for the Claude workflow. The plugin and marketplace still use the name `prompt-optimizer`. The old command has no alias. If you copied a standalone skill in the past, it remains a separate installation. Check your shortcuts before removing it.
 
-Supported models: Fable 5.2 / Mythos 5.2, Fable 5.1 / Mythos 5.1, Fable 5 / Mythos 5, Opus 5.5, Opus 5, Opus 4.8, Sonnet 5.5, Sonnet 5, Haiku 5.5.
+The Claude workflow now keeps explicit reporting limits and required checks. A review-only request returns findings alone. When the current Claude model is unknown, the skill uses general Claude guidance. The requested response format takes precedence over suggested sections and lint advice.
 
-### Example
+## Try it
 
-You type:
-
-```text
-/prompt-optimizer:prompt-optimizer
-Optimize this for Opus 5.5: "look at the attached sales report and tell me what's going on, keep it short"
-```
-
-The skill replies with the target model and its assumptions, then a prompt like:
+In Claude Code, prepare a request for Codex.
 
 ```text
-I need to understand what changed in the attached sales report so that I can {{what you'll do with it}}.
-
-<document source="sales report (attached)">
-{{attached report}}
-</document>
-
-Summarize the {{number}} changes in the report that matter most, each with the figure from the report
-that supports it. If the report doesn't explain a change, say so rather than guessing.
-Keep it under {{length}} words, as short paragraphs, starting with the most important change.
+/prompt-optimizer:gpt Rewrite this for GPT-6.2 Sol. Return only the prompt.
+"Check the diff for major regressions in saving files. Don't edit anything."
 ```
 
-It follows with a short list of what changed and why (with sources), and the open questions behind each `{{placeholder}}`: here, what the summary is for decides which changes count as important. When useful, it also suggests the Effort level to pick in the model menu.
+An example result follows.
+
+> Review this diff for major regressions in file saving. For each one, cite the affected lines, the conditions that trigger it and the impact on users. Report only major regressions. Leave all files unchanged.
+
+In Codex, prepare a handoff for Claude.
+
+```text
+$prompt-optimizer:cld Write a handoff for Fable 5.2.
+We fixed the save button. The unit tests pass. Reopening the file after
+restarting the app is still untested. Keep the release on hold.
+```
+
+Name a specific target when it matters. For a review without a rewrite, say “findings only”. For a prompt ready to paste, say “return only the prompt”. Check any `{{placeholders}}` before sending it.
 
 ## Install
 
@@ -49,111 +46,83 @@ It follows with a short list of what changed and why (with sources), and the ope
 /plugin install prompt-optimizer --marketplace sdn0303/prompt-optimizer
 ```
 
-On Claude Code versions before 2.1.275, add the marketplace first:
+If your version requires adding the marketplace first, use these commands.
 
 ```text
 /plugin marketplace add sdn0303/prompt-optimizer
 /plugin install prompt-optimizer@prompt-optimizer
 ```
 
-### Claude desktop app and claude.ai
+To try an unreleased checkout, run `claude --plugin-dir "$PWD"` from the repository root. Start a fresh session and look for the two commands in the table above.
 
-Build the plugin archive and import it in the Claude desktop app:
+### Codex
 
-```bash
-git clone https://github.com/sdn0303/prompt-optimizer.git
-cd prompt-optimizer
-zip -r -X prompt-optimizer.plugin .claude-plugin skills -x "*.DS_Store" -x "*/.claude/*"
-```
-
-To update, rebuild the archive from the latest `main` and import it again. Plugins installed in the app are managed by the app, so edit this repository rather than the installed copy.
-
-### As a plain skill
-
-If your client loads skills from a directory, copy `skills/prompt-optimizer` into it, for example `~/.claude/skills/prompt-optimizer`.
-
-## Usage
-
-Invoke the skill by name, or just ask in your own words. Requests such as "optimize this prompt", "make this work better with Sonnet", "why does this prompt give bad answers?" or "write a summary so I can continue in a new chat" trigger it. Japanese requests work too.
-
-```text
-/prompt-optimizer:prompt-optimizer Rewrite this for Haiku 5.5: find the newest Node.js LTS and tell me if we should upgrade
-```
-
-Tips:
-
-- **Name the target model** if it differs from the one you are chatting with. Advice differs between models, and the skill says which model it assumed.
-- **Say why you need the result and who will use it.** The skill will not invent goals, numbers or requirements. It leaves gaps as `{{placeholders}}` and lists them under "Open questions".
-- **Paste your existing prompt** to get a review. Problems come first, then the revised prompt.
-- **Expect chat-level advice.** In chat you control the message text and the model menu (model and Effort), not API parameters. The skill recommends an Effort level instead of "think harder" lines.
-
-The optimized prompt comes back in the language you write in.
-
-## Prompt linter
-
-`skills/prompt-optimizer/scripts/lint_prompt.sh` flags patterns that the docs say hurt results, such as asking for written-out reasoning (which several models refuse), shouting in capitals, formatting rules phrased only as prohibitions, or long material placed after the request. Some rules apply only to certain models.
+On a Codex CLI with marketplace support, run these commands once the dual-skill version is on the default branch.
 
 ```bash
-bash skills/prompt-optimizer/scripts/lint_prompt.sh --model fable-5-2 prompt.txt
-pbpaste | bash skills/prompt-optimizer/scripts/lint_prompt.sh --model opus-5-5 -
-bash skills/prompt-optimizer/scripts/lint_prompt.sh --json --model sonnet-5-5 prompt.txt
+codex plugin marketplace add sdn0303/prompt-optimizer
+codex plugin add prompt-optimizer@prompt-optimizer
 ```
 
-Models: `fable-5-2`, `fable-5-1`, `fable-5`, `opus-5-5`, `opus-5`, `opus-4-8`, `sonnet-5-5`, `sonnet-5`, `haiku-5-5`, `unknown`.
+For a local checkout, replace the first command with `codex plugin marketplace add "$PWD"` from the repository root. Open a new session and check `/skills` or type `$` to select a skill. In the desktop app, use the Plugins directory to install from the configured marketplace.
 
-Each finding has a severity (`error`, `warn` or `info`), a line number, a short explanation and the source ID it is based on. The exit status is 1 when there is an error, 2 on a usage error, and 0 otherwise, so you can use it in scripts or CI. It needs only bash 3.2 or later and standard tools (grep, awk, sed, sort, tr, wc), and it understands English and Japanese prompts. The rules are heuristics: a clean result does not mean the prompt is good.
+### Optional archive
 
-## How it works
+To build a Claude plugin archive from a clean checkout, include just the Claude manifest and both skills. The extracted archive passes Claude Code validation. Import into the Claude desktop app has not been verified.
 
-```
-.claude-plugin/
-  plugin.json             Plugin manifest
-  marketplace.json        Marketplace entry for Claude Code
-skills/prompt-optimizer/
-  SKILL.md                The workflow the skill follows
-  references/
-    principles.md         Principles and checklist shared by all models
-    models.md             Differences by model, claude.ai Effort settings, choosing a model
-    sources.md            Primary sources, retrieval dates, and how conflicts were resolved
-  scripts/
-    lint_prompt.sh        Prompt linter
-    test_lint_prompt.sh   Linter tests
-docs/                     Japanese edition (reference)
+```bash
+zip -r -X -FS prompt-optimizer.plugin .claude-plugin/plugin.json skills -x "*.DS_Store" "*/.claude/*"
 ```
 
-`SKILL.md` keeps the workflow short. The model reads `principles.md`, plus only the section of `models.md` for the target model, when it needs them. Every claim in the references carries a source ID (S1, S2, …) pointing into `sources.md`. Where sources disagree, `sources.md` records the conflict and the resolution.
+### Standalone skills
+
+For clients that support [Agent Skills](https://agentskills.io/specification), use either [skills/cld](skills/cld/) or [skills/gpt](skills/gpt/) independently. Copy the entire chosen directory, including its references and scripts, to the client's skills directory. Check for an existing `cld` or `gpt` directory first. Standalone installs use the short skill name. Install the plugin for the namespaced commands above.
+
+**Compatibility.** We tested the namespaced commands in Claude Code 2.1.332 and Codex CLI 0.177.4. The short name `cld` stands for Claude and avoids the [reserved words in Anthropic’s skill names](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview). Uploads of standalone skills to Claude.ai and the Anthropic API remain unverified.
+
+## What the skills use
+
+Each directory has its own `SKILL.md`, vendor guidance, source IDs, Bash linter and tests. Read the model guide for the recipient and the sources for the retrieval dates and limits. Model availability varies by account and client.
+
+| Skill | Workflow | Guidance | Primary sources |
+|---|---|---|---|
+| Claude | [Instructions](skills/cld/SKILL.md) | [Principles](skills/cld/references/principles.md) · [Models and effort](skills/cld/references/models.md) | [Anthropic](skills/cld/references/sources.md) |
+| GPT and Codex | [Instructions](skills/gpt/SKILL.md) | [Principles](skills/gpt/references/principles.md) · [Models and effort](skills/gpt/references/models.md) · [Use cases](skills/gpt/references/contexts.md) | [OpenAI](skills/gpt/references/sources.md) |
+
+Claude Code uses [its plugin manifest](.claude-plugin/plugin.json) and [marketplace](.claude-plugin/marketplace.json). Codex uses the [Agent Plugins manifest](plugin.json) and [Codex marketplace](.agents/plugins/marketplace.json). Both discover the same two directories. Each skill's `agents/openai.yaml` supplies its Codex display text.
+
+## Check a prompt locally
+
+Use Bash 3.2 or later and standard shell tools. No Python or Node installation is required. The scripts accept English and Japanese. They flag patterns and cannot assess whether the revised prompt still matches the user's intent.
+
+```bash
+bash skills/cld/scripts/lint_prompt.sh --model fable-5-2 prompt.txt
+bash skills/cld/scripts/lint_prompt.sh --json --model sonnet-5-5 prompt.txt
+bash skills/gpt/scripts/lint_prompt.sh --model gpt-6.2-sol prompt.txt
+bash skills/gpt/scripts/lint_prompt.sh --handoff --json handoff.txt
+```
+
+Both accept `-` for stdin. Use `--help` for options. Check the exit status according to the selected script.
+
+| Script | What it checks | Exit status |
+|---|---|---|
+| Claude | Model-specific patterns, including reasoning requests, literal review filters and overemphasis. Use a supported label or `unknown`. | 0 for no errors, 1 for an error finding, 2 for usage or input errors |
+| Codex | Private reasoning requests, malformed closing tags, unclosed blocks, unfilled fields and optional handoff checks. The model label is informational. | 0 for nonempty input, including warnings, 1 for empty input, 2 for usage or input errors |
 
 ## Development
 
-Run the linter tests:
-
 ```bash
-bash skills/prompt-optimizer/scripts/test_lint_prompt.sh
+bash skills/cld/scripts/test_lint_prompt.sh
+bash skills/gpt/scripts/test_lint_prompt.sh
+shellcheck skills/*/scripts/*.sh
+claude plugin validate . --strict
+claude plugin validate .claude-plugin/plugin.json --strict
 ```
 
-CI runs the tests on Ubuntu and macOS and runs [ShellCheck](https://www.shellcheck.net/) on the scripts.
+CI checks packaging and runs both test suites on Ubuntu and macOS. It also runs ShellCheck on Ubuntu. For packaging changes, test each command in both clients using a sample prompt. Check the target, response language, reporting limits and prohibited actions. See [Contributing](CONTRIBUTING.md) for the documentation and review process and [Security](SECURITY.md) for private reporting.
 
-### Keeping the references current
+## Japanese archive and license
 
-Anthropic updates the per-model pages often. When a page says something newer than the retrieval date in `sources.md`, follow the page and update `models.md`.
+[docs/](docs/) preserves the original Japanese Claude materials as of 2026-12-13. The English files are canonical. Use this README for current commands and installation paths.
 
-1. Start from the docs index, https://platform.claude.com/llms.txt. Appending `.md` to any docs URL returns Markdown.
-2. Check claude.ai UI facts (Effort, the thinking toggle) in the help article listed as S18, and the apps' default behavior in the release notes for system prompts.
-3. Record what you reread, and how fully, in the retrieval history in `sources.md`. Add new sources as new S IDs, and conflicts as new C IDs.
-4. If a change affects the linter, update `lint_prompt.sh` and add a test.
-
-## Contributing
-
-Contributions are reviewed and merged by the maintainer. Please open an issue before a pull request, and read [CONTRIBUTING.md](CONTRIBUTING.md). Report security problems privately as described in [SECURITY.md](SECURITY.md).
-
-## Japanese edition
-
-The Japanese text this project started from is kept in [`docs/`](docs/) for reference: [README](docs/README_ja.md), [SKILL](docs/SKILL_ja.md), [principles](docs/principles_ja.md), [models](docs/models_ja.md), [sources](docs/sources_ja.md). It reflects the state of 2026-12-13 and is not kept in sync. The English files are the canonical version.
-
-## License
-
-[MIT](LICENSE)
-
-## Disclaimer
-
-This is an independent project. It is not made, endorsed or maintained by Anthropic. "Claude" and the model names belong to Anthropic. The guidance summarizes Anthropic's public documentation as of the retrieval dates in `sources.md`, which may since have changed.
+[MIT](LICENSE). This independent project is maintained by sdn0303. Anthropic and OpenAI own their respective product and model names.

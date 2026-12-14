@@ -29,9 +29,8 @@ while [ $# -gt 0 ]; do
     --model=*) MODEL=${1#--model=}; shift ;;
     --json) JSON=1; shift ;;
     -h|--help) usage; exit 0 ;;
-    -) INPUT=-; shift ;;
-    -*) echo "error: unknown option: $1" >&2; exit 2 ;;
-    *) INPUT=$1; shift ;;
+    -?*) echo "error: unknown option: $1" >&2; exit 2 ;;
+    *) [ -z "$INPUT" ] || { usage >&2; exit 2; }; INPUT=$1; shift ;;
   esac
 done
 [ -n "$INPUT" ] || { usage >&2; exit 2; }
@@ -47,9 +46,9 @@ trap 'rm -rf "$WORK"' EXIT
 FILE=$WORK/prompt.txt
 FINDINGS=$WORK/findings.tsv
 : > "$FINDINGS"
-if [ "$INPUT" = - ]; then cat > "$FILE"; else
-  [ -r "$INPUT" ] || { echo "error: cannot read $INPUT" >&2; exit 2; }
-  cat "$INPUT" > "$FILE"
+if [ "$INPUT" = - ]; then cat > "$FILE" || exit 2; else
+  [ -f "$INPUT" ] && [ -r "$INPUT" ] || { echo "error: cannot read $INPUT" >&2; exit 2; }
+  cat < "$INPUT" > "$FILE" || exit 2
 fi
 
 in_set() { case " $2 " in *" $1 "*) return 0 ;; esac; return 1; }
@@ -68,21 +67,33 @@ add() {
 # scan RULE SEVERITY SOURCE MESSAGE PATTERN: one finding per match, case-insensitive.
 scan() {
   local hit
-  grep -n -o -i -E ".{0,15}($5).{0,15}" "$FILE" 2>/dev/null | while IFS= read -r hit; do
+  grep -n -o -i -E ".{0,15}($5).{0,15}" "${6:-$FILE}" 2>/dev/null | while IFS= read -r hit; do
     add "$1" "$2" "${hit%%:*}" "${hit#*:}" "$4" "$3"
   done
 }
 
 has() { grep -q -i -E "$1" "$FILE"; }
 
+# Suppress directly negated requests only for R1. Keep line numbers for findings.
+awk '
+  {
+    line=$0
+    while (match(tolower(line), /(do not|don\047t|never|avoid|without)[[:space:]]+(show|write|reveal|print|expose)/)) {
+      line=substr(line,1,RSTART-1) " " substr(line,RSTART+RLENGTH)
+    }
+    gsub(/(出力|書き出|記述|表示|見せ|示)(しない|さない|ない|なく|ず|禁止)/, " ", line)
+    print line
+  }
+' "$FILE" > "$WORK/reasoning" || exit 2
+
 # R1: asking the model to write out its reasoning.
 R1='(思考過程|推論過程|考えた過程|思考の過程|内部の?推論)を?(すべて|全部|そのまま|詳しく)?(出力|書き出|記述|表示|見せ|示)|<thinking>|show (me )?your (full |internal )?(reasoning|thinking|chain of thought)|write (out )?your (reasoning|thinking)|think step[- ]by[- ]step and (show|write)|段階的に考え(て|、)?(その|それを)?(過程|ステップ)を(書|出|示)'
 if in_set "$MODEL" "$REASONING_EXTRACTION_MODELS"; then
   scan R1-reasoning-extraction error "S2, S4, S5, S6, S7, S9, S11, S14" \
-    "Asking for written-out reasoning can be refused (reasoning_extraction). Ask for the reasons in two or three sentences, or a summary of what was done." "$R1"
+    "Asking for written-out reasoning can be refused (reasoning_extraction). Ask for the reasons in two or three sentences, or a summary of what was done." "$R1" "$WORK/reasoning"
 else
   scan R1-reasoning-extraction warn "S2" \
-    "Written-out reasoning is rarely needed. A short statement of the reasons usually suffices, and models with always-on thinking can refuse it." "$R1"
+    "Written-out reasoning is rarely needed. A short statement of the reasons usually suffices, and models with always-on thinking can refuse it." "$R1" "$WORK/reasoning"
 fi
 
 # R2: shouting and over-emphasis (English words are case-sensitive here).
@@ -108,13 +119,13 @@ fi
 R4='(重大な|重要な|致命的な)(問題|バグ|指摘)(だけ|のみ)|only (report )?(high[- ]severity|critical|important) (issues|bugs)|保守的に|be conservative|細かい指摘はしない|no nits'
 sev=info; in_set "$MODEL" "$LITERAL_REVIEW_MODELS" && sev=warn
 scan R4-review-filter "$sev" "S7, S8, S10" \
-  "The model may filter literally and miss real issues. Ask for every finding with confidence and severity, and filter with concrete criteria if needed." "$R4"
+  "The model may filter literally and miss real issues. Keep requested reporting limits. For full coverage, ask for findings with confidence and severity." "$R4"
 
 # R5: verification instructions.
 R5='ダブルチェック|再確認して|再検証|見直してから(回答|提出)|double[- ]check|verify your (answer|work) (again|twice)|re-?verify'
 if [ "$MODEL" = opus-5 ]; then
   scan R5-redundant-verify warn "S2, S7" \
-    "Opus 5 verifies its work without being told. Verification instructions lead to over-checking; remove them." "$R5"
+    "Opus 5 checks its work. Remove only redundant reminders and preserve required verification." "$R5"
 else
   scan R5-redundant-verify info "S2" \
     "Self-checks can help, but name what to check against." "$R5"
@@ -220,7 +231,7 @@ fi
 if [ "$MODEL" = fable-5-2 ]; then
   # R16: absolute "never" rules are followed literally.
   scan R16-absolute-never info "S14" \
-    "Fable 5.2 treats \"never\" as absolute. Where judgment should apply, write a scoped check with its reason (\"confirm before ...\")." \
+    "Fable 5.2 treats \"never\" as absolute. Preserve hard prohibitions. Use a scoped approval check only when the user allows exceptions." \
     '決して|絶対に[^。]{0,20}(しない|するな|禁止)|\bnever\b'
   # R17: hard sentence-level style limits.
   scan R17-hard-style-limit warn "S14" \
@@ -248,7 +259,7 @@ fi
 sort -t "$(printf '\t')" -k1,1n -k2,2 "$FINDINGS" -o "$FINDINGS"
 if [ "$JSON" = 1 ]; then
   awk -F '\t' '
-    function q(s) { gsub(/\\/, "\\\\", s); gsub(/"/, "\\\"", s); return "\"" s "\"" }
+    function q(s) { gsub(/[[:cntrl:]]/, " ", s); gsub(/\\/, "\\\\", s); gsub(/"/, "\\\"", s); return "\"" s "\"" }
     BEGIN { printf "[" }
     { printf "%s\n  {\"rule\": %s, \"severity\": %s, \"line\": %d, \"excerpt\": %s, \"message\": %s, \"source\": %s}",
         (NR > 1 ? "," : ""), q($2), q($3), $1, q($6), q($5), q($4) }

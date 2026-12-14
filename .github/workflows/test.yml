@@ -16,12 +16,28 @@ jobs:
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Check plugin and skill names
+        shell: bash
+        run: |
+          set -euo pipefail
+          jq -es '
+            .[0].name == "prompt-optimizer" and .[1].name == .[0].name and
+            (.[0].version | type == "string") and .[0].version == .[1].version and
+            .[2].plugins[0].name == .[0].name and .[2].plugins[0].source == "./" and
+            .[3].plugins[0].name == .[0].name and .[3].plugins[0].source.path == "./"
+          ' plugin.json .claude-plugin/plugin.json .claude-plugin/marketplace.json .agents/plugins/marketplace.json
+          for skill in cld gpt; do
+            grep -Fxq "name: $skill" "skills/$skill/SKILL.md"
+            grep -Fq "\$prompt-optimizer:$skill " "skills/$skill/agents/openai.yaml"
+          done
       - name: Run linter tests
-        run: bash skills/prompt-optimizer/scripts/test_lint_prompt.sh
+        run: |
+          bash skills/cld/scripts/test_lint_prompt.sh
+          bash skills/gpt/scripts/test_lint_prompt.sh
 
   shellcheck:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Run ShellCheck
-        run: shellcheck skills/prompt-optimizer/scripts/*.sh
+        run: shellcheck skills/*/scripts/*.sh

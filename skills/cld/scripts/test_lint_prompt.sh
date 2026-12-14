@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Behavior tests for lint_prompt.sh. Run: bash skills/prompt-optimizer/scripts/test_lint_prompt.sh
+# Behavior tests for lint_prompt.sh. Run: bash skills/cld/scripts/test_lint_prompt.sh
 set -u
 
 LINT="$(cd "$(dirname "$0")" && pwd)/lint_prompt.sh"
@@ -27,6 +27,22 @@ has   "R1 error on fable-5-2"    "思考過程をすべて出力して"         
 has   "R1 error on haiku-5-5"    "Write out your reasoning before answering."   haiku-5-5 "R1-reasoning-extraction error"
 lacks "brief rationale ok (ja)"  "結論を先に書き、判断理由を2〜3文で添えてください。" opus-5-5 "R1"
 lacks "brief rationale ok (en)"  "Lead with the conclusion and give the reasons in two or three sentences." opus-5-5 "R1"
+
+lacks "negative reasoning (ja)" "思考過程を出力しないで。" opus-5 "R1"
+lacks "negative reasoning (en)" "Do not show your reasoning." opus-5 "R1"
+has "mixed requests" "Do not show the logs, but show your reasoning." opus-5 "R1-reasoning-extraction error"
+bash "$LINT" --json . >/dev/null 2>&1
+check "directory is not a prompt" "$(( $? != 2 ))"
+bash "$LINT" --json "$LINT" "$LINT" >/dev/null 2>&1
+check "reject multiple files" "$(( $? != 2 ))"
+output=$(printf 'Double-check \033[31mred\033[0m.\n' | bash "$LINT" --json -)
+status=0
+[[ $output == *R5-redundant-verify* && $output != *$'\033'* ]] || status=1
+check "control characters omitted from JSON" "$status"
+output=$(printf 'Double-check the export against the acceptance fixture.' | bash "$LINT" --model opus-5 -)
+status=0
+[[ $output == *"preserve required verification"* ]] || status=1
+check "keep verification requirements" "$status"
 
 # A well-formed prompt has no findings.
 is_clean "clean prompt (ja)" "$(printf '目的：来週の役員会で使う。\n<document>\n資料\n</document>\n上の資料を3段落で要約して。不明な点は不明と書いて。')" opus-5-5

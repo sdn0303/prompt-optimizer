@@ -1,4 +1,4 @@
-> この文書は 2026-12-13 時点の日本語版で、参考として残しています。以後は更新しません。正本は英語版（リポジトリ直下の README.md と skills/prompt-optimizer/ 以下）です。
+> 2026-12-13 時点の Claude 版の記録です。本文の手順とパスは当時のものです。現行の英語版は [README](../README.md)、[Claude](../skills/cld/SKILL.md)、[GPT・Codex](../skills/gpt/SKILL.md) を参照してください。
 
 # 一次資料と矛盾の記録
 
