@@ -10,8 +10,8 @@ Open an issue before you write code or text, unless the change is a typo or a br
 
 - **References** (`skills/cld/references/` and `skills/gpt/references/`): every claim cites a source ID from `sources.md`. Use the target provider’s official docs, blog, help center or release notes. Keep source IDs local to each skill. Community guides can be noted, but they never override an official source. When a source disagrees with the current text, follow the source and record the retrieval date in `sources.md`.
 - **Each skill** (`SKILL.md`): keep it short. Details belong in the references.
-- **Each linter** (`scripts/lint_prompt.sh`): bash 3.2 or later, grep, awk, sed, sort, tr and wc only. No Python, Node or other runtimes. Add a test for every rule change.
-- Write in plain English. The Japanese files in `docs/` are an archive and are not updated.
+- **Linters and tests** use Bash 3.2 and portable awk. Handle arguments, input and exit status in `lint_prompt.sh`. Keep rules and formatting in `lint_prompt.awk`. Pass prompt text on stdin. Keep each skill usable on its own. Test rule changes against both matching and nonmatching inputs and check exit status.
+- Write in plain English. In the [documentation](docs/README.md), distinguish current behavior from proposed changes. Keep research notes separate from each provider's model guidance.
 
 ## Keep the two skills independent
 

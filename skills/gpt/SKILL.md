@@ -21,7 +21,9 @@ Keep the named model, version, product and effort. If the user says “Sol”, l
 
 ### Step 2. Recover the intent and boundaries
 
-Find the intended outcome, audience, inputs, deliverable, permitted actions and evidence of completion. Apply corrections to the affected parts and keep compatible constraints. Ask one question only when the answer would materially change the result and the context cannot settle it. Use specific placeholders such as `{{base commit}}` for inputs the user can supply later. State material assumptions. Never assume authorization.
+Find the intended outcome, audience, inputs, deliverable, permitted actions and evidence of completion. Distinguish decisions from examples, hypotheses and tentative preferences. Apply corrections to the affected parts and keep compatible constraints. Never assume authorization.
+
+Use the context first. Leave inspection and delegated choices to the recipient. Use placeholders such as `{{base commit}}` for required inputs the sender can supply later. Ask one focused question only if the user can resolve a material difference in the work now and a placeholder or safe assumption won't suffice. Ask about the situation or consequence that matters. Otherwise proceed, stating material assumptions. Honor requested interviews and comparisons at the requested stage, whether before drafting or in the recipient's task.
 
 ### Step 3. Diagnose the gap
 
@@ -30,6 +32,8 @@ Compare the expected and observed behavior when available. Check for vague actio
 ### Step 4. Rewrite only what matters
 
 Lead with the result. Name the action, such as comparing options, reporting a bug or fixing and testing it. Include a procedure only when order matters. Separate source material from instructions, including pasted email, logs and tool results. Ask for observations, sources or brief reasons when needed. See [examples by use case](references/contexts.md).
+
+When the user still needs to judge a consequential choice by seeing or using the work, keep it provisional. Only for authorized creation or changes, have the recipient show a reversible example early if feasible. Match the example to the decision (a working interaction for timing). Continue to the requested deliverable without adding a wait. Respect explicit stops and approvals. If the recipient cannot try it, make clear what remains unverified.
 
 ### Step 5. Adapt to the model
 
@@ -44,7 +48,7 @@ Read the relevant part of [models](references/models.md) when model choice, migr
 
 ### Step 6. Check the result against the request
 
-Compare what the recipient would do before and after the edit. Preserve review-only scope, severity filters, full coverage, actual device checks and holds on publication. Check that no example has silently become a requirement.
+Compare what the recipient would do before and after the edit. Preserve review-only scope, severity filters, full coverage, required checks and stopping points, including actual device checks and holds on publication. Check for examples or tentative choices turned into requirements, settled decisions reopened, or unnecessary questions, previews and approvals.
 
 Optionally run `bash scripts/lint_prompt.sh --handoff -` from this skill's directory with the final prompt on stdin. Omit `--handoff` for ordinary requests. Treat findings as advice. The [linter notes](references/contexts.md) explain its limits.
 
