@@ -40,6 +40,17 @@ Name a specific target when it matters. For a review without a rewrite, say “f
 
 ## Install
 
+### Ask your agent
+
+Paste this into the agent you want to use.
+
+```text
+Install https://github.com/sdn0303/prompt-optimizer for this client.
+Use its native plugin installer if available. Otherwise install both
+standalone skills without overwriting existing skills. Verify that cld
+and gpt are available and show me how to invoke each one.
+```
+
 ### Claude Code
 
 ```text
@@ -82,6 +93,8 @@ For clients that support [Agent Skills](https://agentskills.io/specification), u
 
 ## What the skills use
 
+The [documentation](docs/README.md) explains the [design principles](docs/design-principles.md), [workflow](docs/workflow.md) and [plugin architecture](docs/architecture.md). The [clarification guide](docs/clarification.md) shows when a working example helps more than another question.
+
 Each directory has its own `SKILL.md`, vendor guidance, source IDs, Bash linter and tests. Read the model guide for the recipient and the sources for the retrieval dates and limits. Model availability varies by account and client.
 
 | Skill | Workflow | Guidance | Primary sources |
@@ -93,7 +106,7 @@ Claude Code uses [its plugin manifest](.claude-plugin/plugin.json) and [marketpl
 
 ## Check a prompt locally
 
-Use Bash 3.2 or later and standard shell tools. No Python or Node installation is required. The scripts accept English and Japanese. They flag patterns and cannot assess whether the revised prompt still matches the user's intent.
+The linters and their tests need only Bash 3.2 or later and awk. Keep each `lint_prompt.sh` next to its `lint_prompt.awk`. They check English and Japanese text for common patterns. Review the result against the user's intent separately.
 
 ```bash
 bash skills/cld/scripts/lint_prompt.sh --model fable-5-2 prompt.txt
@@ -102,7 +115,7 @@ bash skills/gpt/scripts/lint_prompt.sh --model gpt-6.2-sol prompt.txt
 bash skills/gpt/scripts/lint_prompt.sh --handoff --json handoff.txt
 ```
 
-Both accept `-` for stdin. Use `--help` for options. Check the exit status according to the selected script.
+Both accept `-` for stdin and process input without temporary files. Use `--help` for options. Claude findings can include short excerpts in both text and JSON. Keep that output out of shared logs when checking sensitive prompts. GPT findings use fixed messages.
 
 | Script | What it checks | Exit status |
 |---|---|---|
@@ -121,8 +134,6 @@ claude plugin validate .claude-plugin/plugin.json --strict
 
 CI checks packaging and runs both test suites on Ubuntu and macOS. It also runs ShellCheck on Ubuntu. For packaging changes, test each command in both clients using a sample prompt. Check the target, response language, reporting limits and prohibited actions. See [Contributing](CONTRIBUTING.md) for the documentation and review process and [Security](SECURITY.md) for private reporting.
 
-## Japanese archive and license
-
-[docs/](docs/) preserves the original Japanese Claude materials as of 2026-12-13. The English files are canonical. Use this README for current commands and installation paths.
+## License
 
 [MIT](LICENSE). This independent project is maintained by sdn0303. Anthropic and OpenAI own their respective product and model names.

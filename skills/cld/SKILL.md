@@ -31,7 +31,7 @@ In chat you mainly control the **message text**, plus the **model and Effort** i
 
 ### Step 2: Extract the intent; do not invent it
 
-Pull these out of the original request. Leave anything important that is missing as a `{{placeholder}}` and list it under "Open questions" at the end. Do not fill gaps with guesses. Preserve reporting limits literally. Keep scope, severity and confidence separate. For “major issues only”, exclude lower-severity items even from appendices. Do not silently add a confidence threshold. Do not add recommendations or extra report sections unless requested. Never grant the recipient new permissions or waive an approval by adding examples of routine actions.
+Distinguish decisions from examples, hypotheses and tentative preferences. Apply corrections to the affected parts and keep compatible constraints. Identify what the user specified in each area.
 
 1. Goal: what they want to achieve, **why**, and who will use the result. Anthropic's docs repeatedly note that giving the reason improves results.
 2. Deliverable: format, length, language, structure, and what counts as done.
@@ -40,7 +40,9 @@ Pull these out of the original request. Leave anything important that is missing
 5. Delegation: which decisions Claude may make, and where it should stop and ask.
 6. Uncertainty: whether Claude should guess or say "unknown" when it does not know.
 
-Ask the user one question only when two readings would produce materially different results and the context cannot settle it. Otherwise make a reasonable assumption, state it, and continue.
+Preserve reporting limits literally. Keep scope, severity and confidence separate. For “major issues only”, exclude lower-severity items even from appendices. Do not silently add a confidence threshold. Do not add recommendations or extra report sections unless requested. Never grant the recipient new permissions or waive an approval by adding examples of routine actions.
+
+Use the context first. Leave inspection and delegated choices to the recipient. Use `{{placeholders}}` for required inputs the sender can supply later. Ask one focused question only if the user can resolve a material difference in the work now and a placeholder or safe assumption won't suffice. Ask about the situation or consequence that matters. Otherwise proceed, stating material assumptions. Honor requested interviews and comparisons at the requested stage, whether before drafting or in the recipient's task.
 
 ### Step 3: Diagnose
 
@@ -57,6 +59,8 @@ Check the original against the checklist in `references/principles.md` to find w
 If you have shell access, use `scripts/lint_prompt.sh` to catch the mechanical problems (Step 6).
 
 ### Step 4: Rewrite
+
+When the user still needs to judge a consequential choice by seeing or using the work, keep it provisional. Only for authorized creation or changes, have the recipient show a reversible example early if feasible. Match the example to the decision (a working interaction for timing). Continue to the requested deliverable without adding a wait. Respect explicit stops and approvals. If the recipient cannot try it, make clear what remains unverified.
 
 Default skeleton, in this order. **Leave out any part that does not apply.** Short requests often need only two to five lines.
 
@@ -110,7 +114,9 @@ Read the target model's section in `references/models.md` and apply only the adj
 | Falls back to a house design style | Opus 4.8, Sonnet 5, Opus 5.5 | Name concrete colors, fonts and elements to avoid instead of "don't make it look AI-generated", or ask for several directions first. |
 | Filters code review findings too hard | Opus 4.8, Sonnet 5, Opus 5 | Keep any explicit severity filter. Ask for confidence and severity only when requested. |
 
-### Step 6: Lint
+### Step 6: Check the result and lint
+
+Compare what the recipient would do before and after the edit. Check for examples or tentative choices turned into requirements, settled decisions reopened, or unnecessary questions, previews and approvals. Preserve required checks and stopping points.
 
 When a shell is available, lint the prompt from this skill’s directory. Use a matching model label or `unknown`, and pass `-` for stdin. For example, for a Fable 5.2 prompt in an existing file, run
 
@@ -150,7 +156,7 @@ When reviewing existing standing rules, delete cautions whose reason has gone, k
 
 ## 3. Don'ts
 
-- Don't add facts, numbers or requirements that were not in the original and call it optimization. Use placeholders for what is missing.
+- Don't invent facts, numbers or requirements to fill a gap.
 - Don't widen or narrow the request on your own. If you see a better approach, suggest it in one sentence under "Main changes".
 - Don't use every technique at once. Anthropic's blog explicitly warns against stacking advanced techniques.
 - Don't carry patterns for older models (`budget_tokens`, prefill, manual chain-of-thought tags) into prompts for newer ones.
@@ -160,4 +166,4 @@ When reviewing existing standing rules, delete cautions whose reason has gone, k
 - `references/principles.md`: principles and checklist for all models, with sources. Read in Steps 3 and 4.
 - `references/models.md`: differences by model, chat settings (Effort), and choosing a model. In Step 5, read only the target model's section.
 - `references/sources.md`: primary sources, retrieval dates, and how conflicts between sources were resolved. Read when asked for evidence or when checking freshness.
-- `scripts/lint_prompt.sh`: anti-pattern linter (bash, grep and awk only). Run `bash scripts/lint_prompt.sh --help`.
+- `scripts/lint_prompt.sh` runs the checks in `scripts/lint_prompt.awk`. Run `bash scripts/lint_prompt.sh --help`.
