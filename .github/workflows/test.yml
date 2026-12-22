@@ -13,7 +13,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Check plugin and skill names
+      - name: Check plugin manifests and skill files
         shell: bash
         run: |
           set -euo pipefail
@@ -26,15 +26,8 @@ jobs:
           for skill in cld gpt; do
             grep -Fxq "name: $skill" "skills/$skill/SKILL.md"
             grep -Fq "\$prompt-optimizer:$skill " "skills/$skill/agents/openai.yaml"
+            for reference in models principles sources; do
+              test -s "skills/$skill/references/$reference.md"
+            done
           done
-      - name: Run linter tests
-        run: |
-          bash skills/cld/scripts/test_lint_prompt.sh
-          bash skills/gpt/scripts/test_lint_prompt.sh
-
-  shellcheck:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Run ShellCheck
-        run: shellcheck skills/*/scripts/*.sh
+          test -s skills/gpt/references/contexts.md

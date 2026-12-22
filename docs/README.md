@@ -8,7 +8,7 @@ For installation and commands, start with the [project README](../README.md).
 |---|---|
 | What should a rewrite preserve, remove or leave open? | [Design principles](design-principles.md) |
 | How does a request become a draft, review or handoff? | [Current workflow](workflow.md) |
-| Which files control each skill, and what can the linter check? | [Plugin architecture](architecture.md) |
+| Which files control each skill, and what does CI verify? | [Plugin architecture](architecture.md) |
 | When should a recipient show work in progress instead of asking the user to imagine it? | [Clarifying requests](clarification.md) |
 | What evidence supports these choices, and what remains uncertain? | [Research reports](research/README.md) |
 

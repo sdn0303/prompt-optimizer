@@ -10,9 +10,27 @@ A rewrite can preserve the user's requirements yet fail to change what an assist
 - [OpenAI's harness engineering report](https://openai.com/index/harness-engineering/) describes making application behavior and diagnostic information accessible to the agent. A prompt asking for evidence only helps if the recipient can obtain it.
 - Simon Willison describes two complementary checks in practice. [Observe a test fail before the fix](https://x.com/simonw/status/2025992745299652906) to establish that it detects the problem. [Try the software through its normal interface](https://x.com/simonw/status/2029962824731275718) to find problems the tests may miss. Choose checks that can reveal a plausible failure in the requested work.
 
+### Evidence for model updates
+
+[OpenAI’s internal oversight study](https://openai.com/index/human-oversight-of-ai-research/) asked 94 researchers about choices made in recent Codex sessions. Even for decisions rated most important, only 51% of attempted answers were correct. This measures recall and understanding in a specific setting. It does not show that asking more questions would help. In a replay, check whether a consequential assumption and its effect are visible while the user can still respond.
+
+[Anthropic’s interviews with six teams](https://claude.com/resources/articles/how-teams-evaluate-new-models) describe testing new models on actual workloads and revisiting effort settings. To separate a prompt change from a model update, compare the two prompts on the same model and effort first. Then vary effort separately and check consistency, latency and usage alongside correctness.
+
+## Comparing the model guidance
+
+Two reviewers compared 12 pairs of generated prompts from synthetic requests. Each pair used the same model and effort setting for both versions. The order within each pair was randomized and version labels were hidden. Both reviewers preferred the revised guidance in five pairs and the original in two. They had no shared preference in the other five.
+
+The comparison took place before the workflow change below. Some requests shared a context, and revisions drew on feedback from the same cases. Focused reruns were excluded from the counts. These judgments cover prompt text only. They cannot establish a gain on unseen requests or downstream tasks.
+
+## Why the assistant compares the request and draft
+
+The former pattern checks flagged none of the 24 prompts. They also missed all five deliberate changes to the meaning of individual instructions. This small probe illustrates a limitation of matching phrases. It does not estimate an error rate.
+
+Both skills now compare the draft directly with the request and any corrections. The effect of removing the scripts has not been measured in a paired comparison.
+
 ## A proposed comparison
 
-The following are synthetic cases for maintainers. They illustrate the hypothesis and its failure conditions. They are separate from the plugin's lint tests.
+These synthetic cases illustrate what to look for when comparing versions.
 
 | Input to the optimizer | What to look for | What would count as a regression |
 |---|---|---|

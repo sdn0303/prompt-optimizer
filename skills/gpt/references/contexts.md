@@ -12,7 +12,9 @@ Use the relevant example as a starting point. The examples below are original ap
 | Review a change in Codex | Report only major regressions introduced between `{{base}}` and `{{head}}`. Give the location, trigger and impact. Leave all files unchanged. |
 | Implement and verify | Match `{{screen}}` to `{{mockup}}`. Preserve the save action. Check the layout and reopen a saved item. Identify any state you could not observe. |
 
-For interactive design work, name the first screen and state to preview. Keep any requested device or interaction checks in the final acceptance criteria. (S1, S7, S8)
+For authorized interactive work, make the first useful state easy to try while work continues. Give the user a way to reproduce the moment, such as a local preview and a specific drag gesture. Compare later feedback against the same state. Keep requested device checks. OpenAI's Astra walkthrough illustrates this feedback loop. (S1, S7, S8, S41)
+
+When the user sends feedback mid-task, distinguish a correction to apply now from a separate request to queue. State what changes and what stays fixed. Check the current client's controls before suggesting a shortcut. (S1, S28)
 
 ## Handoffs, long tasks and delegation
 
@@ -28,25 +30,29 @@ Start with {{next action}} and report {{evidence}} and any unresolved issues.
 ```
 
 - **Restart.** “Compare the current branch with the revision tested yesterday, `{{commit}}`. Resume at the unrun tests and report the results. Publication remains on hold.”
-- **Long work.** Include a measurable stopping point and decisions reserved for the user. On supported clients `/goal` can start Persistent mode. Other environments offer Goal mode. Drafting a goal does not start either mode. (S6)
+- **Long work.** Include a measurable stopping point and decisions reserved for the user. In supported Codex chats, `/persistent` toggles Persistent mode and `/goal` can start it. Elsewhere `/goal` may start Goal mode. Drafting a goal does not start either mode. (S6, S28)
 - **Delegation.** State the write boundary, accessible inputs, required checks and return channel. A read-only investigator can return findings in the conversation. (S5)
-- **Standing instructions.** Put recurring rules in the narrowest applicable scope. Keep a one-time PR filter in the current request. (S17–S19)
+- **Standing instructions.** Put recurring rules in the narrowest applicable scope. Keep a one-time PR filter in the current request. If a handoff requires a specific skill, name it explicitly. Codex CLI 0.176.0 began omitting descriptions from the initial skill list by default. (S17–S19)
 
 ## API prompts
 
 Check the roles, inputs, available tools and expected output before changing a prompt. For migrations, verify the target endpoint against [models.md](models.md) and compare representative requests.
 
 - **Responses API.** Starting with GPT-6.2, place reusable guidance in a developer message at the beginning of `input`. Top-level `instructions` follow `input` and apply to the current turn. When chaining with `previous_response_id`, resend any turn-specific instructions that still apply. (S8, S20, S24)
-- **Continuity.** Preserve previous messages and tool calls when reasoning continuity matters. Append corrections using the appropriate role. Editing the prefix or making certain model changes can drop prior reasoning items. Use compaction for model context and a readable summary for handoffs. (S24, S25)
+- **Continuity.** Preserve previous messages and tool calls. Append corrections in the appropriate role. Editing earlier messages can drop later reasoning items. For supported mid-conversation changes to effort or output schema, append a `configuration_update` item and keep the original request setting stable. Use compaction for model context and a readable summary for handoffs. (S24, S25)
+- **Agents API beta.** When asked for an automated outcome check, give the evaluator observable criteria and any reference images separately from the work instructions. The application sets the outcome and iteration limit. Keep user acceptance and permission to publish separate. (S29, S43)
 - **Prompt Objects.** The `/v1/prompts` endpoint and reusable Prompt Objects closed on 2026-11-30. For older integrations, rebuild the messages in application code and compare roles, variables, settings and outputs. The local skill is independent of that API. (S26)
 
-## Optional lint
+## Live API prompts
 
-From this skill's directory, check the prompt body without its outer copy-and-paste fence.
+For GPT-Live-1.2, put speaking behavior in `session.instructions`. Keep the three policy headings below and adapt the rules to the caller. If delegation is prohibited, say so under that heading. Keep tool procedures and confirmation checks in the backend. Stopping speech leaves backend work running. Configure video over WebRTC and adjust pause sensitivity with `session.speech_eagerness` outside the prompt. (S29, S34, S35)
 
-```bash
-bash scripts/lint_prompt.sh --handoff handoff.txt
-bash scripts/lint_prompt.sh --json --model gpt-6.2-sol prompt.txt
+Example for a read-only screen comparison with a build lookup service (S35)
+
+```text
+Compare the two previews as I switch tabs. When both have been visible,
+tell me which labels were cut off. Say if you could not read a label.
+Backchannel policy: Stay quiet while I switch tabs.
+Interruption policy: Stop talking if I interrupt and listen until I finish.
+Delegation policy: Look up a build number only if I ask. Make no changes.
 ```
-
-Pass `-` or omit the filename to read stdin. The model label is informational. The handoff option checks for references to missing conversations. The script skips common fenced blocks, quoted lines and tagged examples. An unclosed block triggers a warning at its opening line. Review skipped text manually. Negation and nested markup can cause both missed and spurious findings. Warnings and placeholders are advisory. Exit 1 means empty input and 2 means a usage or input error.

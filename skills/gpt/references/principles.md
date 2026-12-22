@@ -36,6 +36,8 @@ Distinguish reading, editing, creating a draft PR, marking it ready, merging, de
 
 “Report only major findings” limits what to return. “Inspect only the persistence layer” limits what to examine. If both are present, keep both.
 
+For delegated research, surface a choice that changes the conclusion alongside evidence the user can inspect. For example, show how excluding incomplete records affects the comparison. OpenAI's internal study found that researchers sometimes missed consequential choices their agents had made. Keep existing approval boundaries. (S42)
+
 ## 9. Ask for useful evidence
 
 Request observations, citations or a short rationale. Avoid asking for private reasoning. Consider available effort settings separately from response length. Check for missing inputs or contradictory instructions before recommending more effort. (S4, S15, S21)

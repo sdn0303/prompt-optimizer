@@ -44,7 +44,7 @@ Keep independent work moving. Tests, reviews and silence cannot establish the us
 
 ### Step 5. Adapt to the model
 
-Read the relevant part of [models](references/models.md) when model choice, migration or behavior is at issue. Check the current [official sources](references/sources.md) before making a claim about availability or settings. If you cannot verify it, say what remains uncertain and continue with the general improvements. Compare alternatives only when selection is in scope.
+Read the relevant part of [models](references/models.md) for a named target, migration or behavior issue. Keep product labels such as Pro, API settings and access programs distinct. Check the current [official sources](references/sources.md) before making a claim about availability or settings. If you cannot verify it, say what remains uncertain and continue with the general improvements. Compare alternatives only when selection is in scope.
 
 | Example task | What to clarify |
 |---|---|
@@ -52,14 +52,18 @@ Read the relevant part of [models](references/models.md) when model choice, migr
 | Changing a feature with Sol | The behavior to preserve and a way to verify it |
 | Comparing screens with Terra | Screen state, region and how to handle unreadable values |
 | Extracting records with Luna | Output fields and how missing data differs from “not applicable” |
+| Guiding a caller with GPT-Live | Apply the [Live API policies](references/contexts.md#live-api-prompts) to speech, interruptions and permitted handoffs |
 
-### Step 6. Check the result against the request
+### Step 6. Check the draft against the request
 
-Compare the first action and the next decision before and after the rewrite. Does the user have enough evidence at that point? Keep settled choices closed and examples provisional. Remove invented requirements, prohibitions and waits. Keep permissions specific to the item, action and environment. Preserve review-only scope, severity filters, full coverage, required checks and stopping points, including actual device checks and holds on publication.
+Compare the draft with the original request and later corrections. What would the recipient do first, what counts as finished, and what could the user see or try before the next decision? Correct any difference that changes the intended work.
+
+- Restore omitted deliverables, exact values, units, output format, reporting limits and required checks.
+- Remove invented permissions, prerequisites and waits. Keep each hold tied to the specified action and environment. A hold on publication alone says nothing about staging.
+- Keep examples provisional, settled choices closed and unverified outcomes unverified. A passing test cannot establish user approval.
+- Check that the recipient can use the inputs and tools named in the draft. Keep placeholders only for required information the sender must supply.
 
 For a planned resume, use available history first. Include essential facts already known and identify a fallback source for anything that may be missing. For a fresh chat, supply the context or an accessible reference. If a dependency is unavailable, name the gap and leave unrelated work unblocked.
-
-Optionally run `bash scripts/lint_prompt.sh --handoff -` from this skill's directory with the final prompt on stdin. Omit `--handoff` for ordinary requests. Treat findings as advice. The [linter notes](references/contexts.md) explain its limits.
 
 ### Step 7. Reply in the requested format
 
@@ -90,4 +94,4 @@ Keep recurring decisions and their scope in standing instructions. Leave one-off
 - [Principles](references/principles.md) covers diagnosis and the final checklist.
 - [Models](references/models.md) covers product settings, model differences, delegation and API compatibility.
 - [Sources](references/sources.md) records verification dates and how to resolve conflicting guidance.
-- [Contexts](references/contexts.md) gives examples, API notes and [linter](scripts/lint_prompt.sh) usage.
+- [Contexts](references/contexts.md) gives examples and API notes.
