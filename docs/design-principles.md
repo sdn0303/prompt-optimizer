@@ -29,22 +29,22 @@ flowchart TD
 
 ## How to read an ambiguous request
 
-Consider a product owner asking for help with a slow search screen.
+Consider a volunteer preparing a calendar of community events.
 
 | User's wording | What the rewrite should preserve |
 |---|---|
-| “People lose their place when they go back.” | The observed problem. Speed may be unrelated. |
-| “Maybe a cache would help.” | A possible explanation or approach, still open to investigation. |
-| “Use the existing cache.” | A chosen implementation constraint. |
-| “We can try the side panel for now.” | Consent to try that choice within the agreed scope. Its final disposition is still open. |
-| “Keep the panel on the right.” | A decision. A general preference for exploration cannot reopen it. |
-| “Actually, just tell me where it breaks.” | A narrower deliverable. Compatible earlier requirements still apply. |
+| “People keep missing the start time.” | The observed problem. Its cause is still open. |
+| “Maybe use a larger font.” | A suggestion to consider. |
+| “Use the existing typeface.” | A constraint on the design. |
+| “Try grouping events by week for now.” | Permission to try an arrangement and revise it later. |
+| “Keep the weekly groups.” | A decision that closes the question. |
+| “Actually, just tell me which times are hard to find.” | A narrower deliverable. Compatible earlier requirements still apply. |
 
 When two interpretations lead to substantially different actions, surface the distinction. Inferring a purpose can clarify a vague phrase. It cannot turn a request to investigate into permission to edit.
 
 ## Keep the person in control
 
-The user may want to decide the trade-off while leaving the implementation to the recipient. Explain the consequence they can evaluate. For example, “Should a draft started on a phone be available on a laptop?” can settle a requirement before anyone chooses a storage mechanism.
+The user may want to decide the trade-off while leaving the implementation to the recipient. Explain the consequence they can evaluate. For example, “Will visitors take a copy home or read it from across the room?” can clarify how large the text needs to be.
 
 Avoid prescribing an interview, a fixed number of alternatives or an approval after every step. Preserve an explicit request for any of those. Keep personal reporting preferences in the context where they belong.
 

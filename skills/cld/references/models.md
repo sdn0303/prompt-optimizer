@@ -1,6 +1,6 @@
 # Model differences that matter for chat
 
-Each section collects, from the official per-model pages (S4–S11 and S14 in `sources.md`) and related material, the items you can address in the text of a chat prompt. API harness settings (turn-scoped system messages, `display: "updates"`, `max_tokens` sizing and so on) are kept apart at the end of each section under "API use only". Treat a statement that names a model as measured on that model, and test it before you apply it to another model (the note in S2).
+The official guides (S4–S11, S14, S27, S28 in `sources.md`) often describe API tests. The examples below adapt those findings for chat. Apply a model-specific suggestion only where it fits the named model and the user's problem (S2). Keep API settings out of chat prompts.
 
 ## Contents
 
@@ -9,9 +9,12 @@ Each section collects, from the official per-model pages (S4–S11 and S14 in `s
 - Fable 5.2 / Mythos 5.2
 - Fable 5.1 / Mythos 5.1
 - Fable 5 / Mythos 5
+- Opus 5.6 and Sonnet 5.6 together
+- Opus 5.6
 - Opus 5.5
 - Opus 5
 - Opus 4.8
+- Sonnet 5.6
 - Sonnet 5.5
 - Sonnet 5
 - Haiku 5.5
@@ -21,8 +24,8 @@ Each section collects, from the official per-model pages (S4–S11 and S14 in `s
 
 ## Chat settings (all models)
 
-- **The claude.ai menu (S18, checked 2026-12-13)**: The model menu next to the send button sets the model, the Effort level, and thinking. Effort is available for Fable 5.2, Haiku 5.5, Sonnet 5.5, Opus 5.5, Fable 5.1, Opus 5, Sonnet 5, Fable 5, Opus 4.7, Opus 4.6, and Sonnet 4.6. Each model's recommended level is marked "Default" in the menu, and Extra high (`xhigh`) is available on Opus 4.7 and newer. You can change any of these mid-conversation, and the change applies from Claude's next response. On mobile, tap the model name and choose "Effort" in the same list. On Enterprise plans, an administrator may have removed options or fixed the defaults.
-- **Thinking toggle**: On Fable 5.2, Haiku 5.5, Sonnet 5.5, Opus 5.5, Fable 5.1, and Opus 5, thinking cannot be turned off in claude.ai, and the toggle does not appear. To make Claude think less on these models, choose a lower Effort level (S18).
+- **The claude.ai menu (S18, checked 2026-12-23)**. Choose the model and Effort next to the send button. Changes apply from the next reply. On mobile, tap the model name. Each model's recommended level is marked "Default". Enterprise administrators can restrict the options or set defaults.
+- **Thinking toggle**. Fable 5.2 and 5.1, Opus 5.6, 5.5 and 5, Sonnet 5.6 and 5.5, and Haiku 5.5 all offer Effort and hide the thinking toggle in claude.ai. Choose lower Effort to reduce thinking. Fable 5, Opus 4.8, 4.7 and 4.6, and Sonnet 5 and 4.6 also offer Effort (S18).
 - **The app default can differ from the API default**: Fable 5.2 defaults to `high` on the API but to Medium in the Claude apps and Claude Code (S16). Opus 5.5 defaults to Medium in the apps as well (S19). Treat the API defaults in the table below as background; in the app, the "Default" label in the menu is authoritative.
 - **Change thinking depth with effort, not the prompt**: The official guides agree that lowering or raising effort changes thinking more reliably than prompt instructions do (S6, S9, S11, S14). On Fable 5.2, a line such as "answer directly without deliberating" does not stop thinking at `medium` and above (S14). What the prompt can do is say that the problem needs multistep reasoning (the low-effort advice for Opus 4.8 and Sonnet 5) and drop unneeded "think carefully" instructions.
 - **Matching effort to the task (S20)**: If instructions get missed or long work wraps up before it is finished, raise effort one level. If responses get more verbose without getting better, or the scope grows past what you asked, lower it one level. Before switching to an older or smaller model to save usage, try a lower effort on the same model (S19, S20).
@@ -32,28 +35,28 @@ Each section collects, from the official per-model pages (S4–S11 and S14 in `s
 | Fable 5.2 / Mythos 5.2 | `high` (Medium in the apps and Claude Code) | Start at `high` and move down to `medium` wherever your evals hold. Use `xhigh` only for the hardest long-running coding and agentic work where you've measured a gain (S14) |
 | Fable 5.1 / Mythos 5.1 | `high` | Start at `high`, then step down to `medium` or `low` where your evals hold (S4) |
 | Fable 5 / Mythos 5 | Not stated (S5 recommends `high` for most tasks) | `xhigh` for the most capability-sensitive work, `medium` or `low` for routine work (S5) |
-| Opus 5.5 | `medium` | Start at `medium`. Reserve `xhigh` and `max` for work where you've measured a gain (S6) |
+| Opus 5.6 | `medium` | Start at `medium`. Try `low` on tasks that are easy to check (S21, S27, S37) |
+| Opus 5.5 | `medium` | Start at `medium`. Reserve `xhigh` and `max` for work where you've measured a gain (S6, S25) |
 | Opus 5 | `high` | Use `low` and `medium` liberally where quality holds; `xhigh` for demanding coding (S7) |
 | Opus 4.8 | Not stated (S8 gives recommendations only) | `xhigh` for coding and agentic work; at least `high` for intelligence-sensitive work (S8) |
-| Sonnet 5.5 | `high` (API) | Start chat and latency-sensitive work at `medium` or `low` (S9) |
+| Sonnet 5.6 | `medium` | Start at `medium`. Lower levels check less. Try `max` last (S21, S28) |
+| Sonnet 5.5 | `high` (API) | Start chat and latency-sensitive work at `medium` or `low` (S9, S26) |
 | Sonnet 5 | `high` | `xhigh` for the hardest coding (S10) |
 | Haiku 5.5 | `medium` | `low` for chat and short tasks, `high` for knowledge work (S11) |
 
 ---
 
-## Choosing a model (S16, S19, S21)
+## Choosing a model (S18, S21, S33, S39)
 
-- The latest generation is Fable 5.2, Opus 5.5, Sonnet 5.5, and Haiku 5.5. All four have a reliable knowledge cutoff of June 2026 and a 1M-token context window (S21).
-- The official advice is to start with Opus 5.5 and move up (to Fable 5.2) or down (to Sonnet 5.5 or Haiku 5.5) as the scope and complexity of the work require. Opus 5.5 is the default model on Pro, Max, Ultra, and Team plans (S16, S19).
-- Rough guide: Haiku 5.5 for quick lookups and short, narrowly scoped, high-volume work; Sonnet 5.5 for well-scoped tasks with a clear brief; Opus 5.5 for most knowledge work that needs judgment; Fable 5.2 for the most ambitious, open-ended technical work and long-running work (S19). If you find yourself pushing Sonnet 5.5 to Extra high or Max, consider switching to Opus 5.5 (S19).
-- If Claude didn't do as well as expected, try a higher effort first. If it had the context, clearly tried, and still got it wrong, move up a model (S19).
-- Pro plans and standard seats on Team and seat-based Enterprise plans don't include Fable 5.2 in their limits outside limited-time launch offers, so it runs on usage credits (S19). Plan terms change, so check them before recommending it.
+- If asked to recommend a model, start with Opus 5.6 for complex coding, visual analysis and most knowledge work. Consider Fable 5.2 for demanding reasoning or long autonomous work, especially when higher Effort on Opus still falls short. Sonnet 5.6 suits well-defined fixes and reports. Haiku 5.5 suits quick, high-volume extraction and classification (S21, S33, S37, S39).
+- Opus 5.6 and Sonnet 5.6 launched on 2026-12-21. Sonnet 5.6 became the Free plan default. Both are offered on paid plans, with Enterprise access subject to organization settings. Check the actual menu before naming a user's model (S18, S33, S39).
+- The Claude API lists 1M tokens of context and 128K maximum output for all four. Reliable knowledge ends in October 2026 for Opus 5.6 and Sonnet 5.6, June 2026 for Fable 5.2 and Haiku 5.5 (S21).
 
 ---
 
 ## Fable 5.2 / Mythos 5.2 (S14–S17)
 
-Released 2026-11-09. Fable and Mythos are the same underlying model; Fable adds strong cybersecurity and biology safeguards (S16). The official advice is to start most coding and knowledge work on Opus 5.5 and move up to Fable when the scope and complexity call for it (S16, S19, S21). In chat, the official order is to raise effort before moving up a model (S19).
+Released 2026-11-09. Fable and Mythos share an underlying model. Fable adds strong cybersecurity and biology safeguards (S16). For the current comparison with Opus 5.6, see “Choosing a model” (S21, S37).
 
 - **Effort is the main lever**: The API default is `high` (S14, S15); the Claude apps and Claude Code default to Medium (S16). At `high` and above, the model thinks before almost every reply, including a reply to a greeting. A line such as "answer directly without deliberating" does not stop thinking at `medium` and above (Fable 5.1 usually followed it). If light requests are slow, lower effort rather than prompting. Effort has little effect on reply length, so set length and tone in the prompt (S14).
 - **Stopping before the work is done**: On long, multistep tasks, the model sometimes ends a turn by listing what's left, offering to continue, or stopping at an ordinary obstacle such as a timeout, more often at `low` and `medium`. In chat, write something like: keep going until everything I asked for is done; carry on with work that doesn't depend on my answer; diagnose and work through ordinary errors; leave deliberate blockers (such as a file marked not to be touched) alone and tell me what you found. In Anthropic's testing at `medium`, a version of this text cut sessions that ended with unfinished, continuable work by about half and raised output tokens by about 30 percent. It removed most endings that ask permission or offer to continue, but not endings that list what remains and then stop. Because the model asks less often with this text, keep your own confirmation for risky or irreversible actions (S14).
@@ -103,6 +106,21 @@ Released 2026-11-09. Fable and Mythos are the same underlying model; Fable adds 
 - **Reasoning in the response**: Subject to `reasoning_extraction` refusals. Audit and remove reflection or show-your-thinking instructions.
 - **Memory**: One lesson per file with a one-line summary at the top; record corrections and confirmed approaches alike, with why they mattered; update an existing note rather than duplicating it; delete notes that turn out to be wrong.
 
+## Opus 5.6 and Sonnet 5.6 together (S27–S34)
+
+- **Moving from 5.5**. Keep the existing prompt as a baseline. Change only what failed on representative work. Recheck Effort because the same label can yield different results across versions. Compare quality, repeatability, time and usage (S27, S28, S38).
+- **Long work**. If the user needs visibility, ask for a brief plan before the first tool call and an update when the approach changes or a slow step starts. Skip this for simple questions. For estimates, specify who will do the work and whether to include waiting time. Otherwise the model may estimate its own time and omit delays (S27, S28, S31, S32).
+- **Extraction**. Specify how to represent missing evidence. Use `null` only if the requested format permits it. If a known missing value cannot be represented, flag the conflict to the prompt author before drafting (S29, S30). Preserve existing field types. If the schema is open, describe the fields or show valid JSON without turning an example into a required schema.
+- **API use only**. Both `claude-opus-5-6` and `claude-sonnet-5-6` use always-on adaptive thinking with default `medium` effort. Sonnet 5.5 defaulted to `high`. Both 5.6 models reject `between_tools`. Omit sampling parameters. Send corrections in the newest message because editing earlier turns can fail the prefix check. Structured output can end with `schema_enforcement_failed` and incomplete data. Validate the result (S21, S29, S30, S34).
+
+## Opus 5.6 (S27, S35, S37)
+
+- **Checks**. For a performance fix, name the slow operation, the baseline to capture before editing, the measurement on identical inputs and the behavior to preserve. Opus does more checking than 5.5. If it keeps going, give a stopping point after all required checks. Keep approval requirements explicit when another agent warns about a possible problem (S27, S37).
+- **Detail**. When the report is the only record, ask for a short overview and coverage of every in-scope finding. Keep explicit limits. For visual comparisons, identify the element, units and scale where relevant. For a small edit, ask for the whole revised document if needed, since claude.ai may return only the changed part (S27, S35, S37).
+- **Numbers**. At low or medium Effort, a number-only request can lead to skipped arithmetic. Ask for a checked calculation, using an available calculator where helpful, and only the final number (S27).
+- **Research**. For excessive reading on document tasks, suggest checking relevant sections first and widening for missing evidence. This can hurt research quality. Avoid adding it to coding tasks (S27).
+- **Visual work**. Attach available sketches or screenshots. If polish matters, say so. For animation, specify whether the result must run interactively on the target device or can be rendered offline. Claude uses code to produce these visuals (S27, S33, S37).
+
 ## Opus 5.5 (S6)
 
 - The default effort is `medium` on the API and in the apps (Opus 5 defaults to `high`). At a given level it thinks more per turn than Opus 5. At `medium` it matches or exceeds Opus 5 at `high`, and on several coding evaluations `low` comes close at much lower cost (S6, S19). Move up when `medium` stalls.
@@ -116,7 +134,7 @@ Released 2026-11-09. Fable and Mythos are the same underlying model; Fable adds 
 - **Design**: A general instruction such as "avoid a generic AI look" mostly swaps one default style for another. List the specific patterns to avoid (for example, a cream or off-white background, italic accent words in headlines, numbered "01/02/03" section labels, monospace labels, pill-shaped buttons), check the result, and extend the list.
 - **Visual input**: It reads charts and diagrams more accurately than Opus 5 without tools; even at its lowest effort it read dense charts more accurately than Opus 5 at its highest. Without tools, raising effort helps with technical drawings but does little for charts. For dense images, provide higher-resolution versions.
 - **Progress updates**: It writes short updates between tool calls during long work. If you ask for a specific frequency and shape, such as a one-line statement of intent at the start and a short recap at the end, it follows well (S6).
-- **Safety classifiers**: biology (new since Opus 5; everyday health and educational questions are unaffected), cybersecurity (finding vulnerabilities is allowed), cryptanalysis (research aimed at breaking widely used cryptography deployed in real-world systems can be declined, even for legacy or deprecated schemes; the category is `cryptanalysis` or `cyber`), and reasoning extraction. Remove instructions to write out reasoning (S6, S25).
+- **Safety classifiers** cover biology, cybersecurity, cryptography and reasoning extraction. Ask for a short explanation of the result (S6).
 - Unattended agentic runs and time budgets are for API harnesses.
 
 ## Opus 5 (S7)
@@ -141,7 +159,15 @@ Released 2026-11-09. Fable and Mythos are the same underlying model; Fable adds 
 - **Design defaults**: Warm cream or off-white backgrounds, serif display type, italic word accents, and a terracotta or amber accent. Generic negative instructions only shift it to another fixed palette. Specify a concrete alternative (hex colors, typeface, corner radius, spacing, structure), or have it propose four directions before building and pick one. The official `<frontend_aesthetics>` snippet asks it to avoid overused fonts (Inter, Roboto, Arial, system fonts) and purple gradients and to use distinctive fonts and cohesive themes. It needs less frontend prompting than earlier models.
 - **Don't force progress updates**: Remove scaffolding such as "After every 3 tool calls, summarize progress."
 - **Interactive use**: Specifying the task, intent, and constraints clearly in the first turn works better for both efficiency and performance than conveying them bit by bit over several turns.
-- **Code review**: When full coverage is requested, ask for confidence and severity on each issue. If it must filter, give a concrete threshold (report anything that could cause incorrect behavior, a test failure, or a misleading result; omit only pure style or naming nits).
+- **Code review**. Preserve the requested threshold and coverage. Include confidence and severity only if requested.
+
+## Sonnet 5.6 (S28, S36)
+
+- **Scope**. Telling Sonnet to decide everything can lead to guesses and unrequested changes. Name the decisions it may make. For a review, keep the requested reporting filter and make the boundary explicit, for example “Review only. Leave the files untouched and send no messages.” (S28)
+- **Research**. If searches repeat, stop when the requested evidence covers each question. Keep any required independent checks. If further searches repeat the same evidence, mark gaps and cite both sides of any unresolved conflict. If hard questions get too little investigation, try higher Effort and check for unintended time limits (S28).
+- **Citations and formatting**. When every claim needs a URL, place each source immediately after the claim and flag unsupported claims as unverified. Sonnet follows formatting restrictions closely. If an old ban on markup suppresses needed citations, scope it to the prose and ask for the required citations. The claude.ai prompt already allows short lists for distinct steps or evidence (S2, S28, S36).
+- **Reports and handoffs**. If the final report misses important facts, ask for the changes, failures, assumptions and unverified items relevant to the request. For coding handoffs, preserve exact paths and the decision or result for each (S28).
+- **Speed**. Try low Effort first. Anthropic's extra instructions for minimizing thinking can impair complex reasoning and exact formatting (S2, S28).
 
 ## Sonnet 5.5 (S9)
 
@@ -155,7 +181,7 @@ Released 2026-11-09. Fable and Mythos are the same underlying model; Fable adds 
 - **Verifying code**: At `low` effort, it sometimes reports a change as done without running a check. Ask it to run the project's tests, type-checker, or build before reporting done, and, if no real check can run, to say which one it didn't run and why.
 - **Dense charts and drawings**: Tools to crop, zoom, or run code on the image make its readings markedly more accurate. For charts, tools help more than raising effort; for technical drawings, they help from `high` up. If code execution is available in chat, you can ask it to crop and enlarge the relevant part before reading it (S9).
 - **Safety classifiers**: `cyber`, `bio`, `frontier_llm` (help developing competing AI models), `reasoning_extraction`, and `general_harms` (benign work can trigger it too). Finding vulnerabilities is allowed. Remove instructions to write out reasoning.
-- API use only: to run without up-front thinking, use `between_tools`, not `disabled` (it stops only the up-front thinking). If a user message sent mid-task arrives inside a `tool_result` or as a system message right after a tool result, the model can mistake it for an injection, so deliver it as text in the user turn (S9, S26). Haiku 5.5 handles mid-turn messages the same way, but it turns thinking off with `thinking: disabled` (at `high` and below) rather than `between_tools` (S11, S18).
+- API use only. Sonnet 5.5 accepts `between_tools` at `high` effort or below to skip up-front thinking. Neither 5.6 model accepts it (S9, S29, S30). Deliver mid-task messages as user text. Sonnet 5.5 and Haiku 5.5 may mistake them for an injection inside or immediately after a tool result (S9, S11). Haiku 5.5 accepts `thinking: disabled` at `high` and below (S18).
 
 ## Sonnet 5 (S10)
 
@@ -168,12 +194,12 @@ Released 2026-11-09. Fable and Mythos are the same underlying model; Fable adds 
 - **Design defaults**: It may settle into a consistent default style. Specify a concrete alternative or ask for proposed directions. The same `<frontend_aesthetics>` snippet as for Opus 4.8 applies.
 - **Overthinking**: If a large system prompt leads to too much thinking, "When in doubt, respond directly" can rein it in.
 - **Interactive use**: Specify the task, intent, and constraints up front in the first turn.
-- **Code review**: As with Opus 4.8, preserve the requested scope and include confidence and severity where useful.
+- **Code review**: As with Opus 4.8, preserve the requested scope and include confidence and severity only if requested.
 
 ## Haiku 5.5 (S11)
 
 - The first Haiku with effort. The API default is `medium`, the starting point for most work, including agentic coding. Asking it in the prompt to answer directly didn't stop it from thinking.
-- **Empty replies at `xhigh`**: In multi-turn chats at `xhigh`, it sometimes writes its whole answer in its thinking and ends the turn with no visible text. For work that needs `xhigh` or `max`, compare against Sonnet 5.5.
+- **Empty replies at `xhigh`**: In multi-turn chats at `xhigh`, it sometimes writes its whole answer in its thinking and ends the turn with no visible text. For work that needs `xhigh` or `max`, compare against Sonnet 5.6 (S11).
 - **Search**: If it has a search tool, give it today's date. Tell it that its training data ends well before today, that records, office holders, prices, versions, rules, and anything "latest" may have changed and should be searched even when it feels sure, that facts that can't change need no search, and to put the user's country or region in the query when the answer depends on location. "Search for any present-day factual question" causes over-searching without more correct answers. With a short system prompt at `medium`, the date alone raised the search rate, so you can skip the extra nudge.
 - **Early stopping**: With a long agent prompt at `low` effort, it sometimes stops before the work is done and hands the task back (rare with a short system prompt). Use the same "keep working until done / stop when done" text as for Sonnet 5.5.
 - **Verification**: At `low` and `medium` effort, it sometimes reports a code change as done without running a check. Use the same verification text as for Sonnet 5.5.
@@ -191,9 +217,9 @@ Released 2026-11-09. Fable and Mythos are the same underlying model; Fable adds 
 | One-off question or analysis | Purpose and reader, conclusion first, what to do when unsure | Opus 5: state the length / Fable 5.1: plain, literal prose / Fable 5.2: to reduce thinking, lower effort rather than prompting |
 | Documents and materials | Reader, use, length, structure; describe formatting positively. In claude.ai, ask explicitly if you want bullets or tables | Opus 5: no padding / Fable 5.1: don't add anti-formatting rules / Fable 5.2: don't add hard style rules (such as word limits) / Opus 5.5: ask for the finished file, not an outline |
 | Code changes | Target, done criteria, out-of-scope items, how to verify | Sonnet 5.5 and Haiku 5.5: run a real check / Fable 5.1: targeted edits, no extras / Opus 5: keep required checks and trim redundant reminders / Fable 5.2: say who owns the code (restructure or minimal change), plus the finish-the-task text |
-| Code review | Respect the requested filter and add confidence and severity where useful | Especially important for Opus 4.8, Sonnet 5, and Opus 5 |
-| Research (with search) | Success criteria, multiple sources, citations, when to search | Haiku 5.5: today's date / Sonnet 5.5 and Fable 5.1 (`low`): search for specifics that may have changed |
-| Design | Concrete colors, typefaces, and patterns to avoid, or proposed directions | Opus 4.8, Sonnet 5, Opus 5.5 |
+| Code review | Respect the requested filter and add confidence and severity only if requested | Especially important for Opus 4.8, Sonnet 5, and Opus 5 |
+| Research (with search) | Success criteria, multiple sources, citations, when to search | Sonnet 5.6: stop after covering the requested evidence (S28) / Haiku 5.5: today's date / Sonnet 5.5 and Fable 5.1 (`low`): search for specifics that may have changed |
+| Design | Concrete colors, typefaces, and patterns to avoid, or proposed directions | Opus 5.6: supply visual references and specify the desired finish (S27, S37) / Opus 4.8, Sonnet 5, Opus 5.5: name styles to avoid |
 | Processing external text | Mark the pasted parts | Officially recommended for Opus 5.5 |
 | Handoff summary | Six items (the handoff in SKILL.md) | Based on the official Fable 5.1 instruction. For Fable 5.2, add the report-writing text for a low-context reader (S14) |
 | Requesting long work | Done criteria, when it may stop | Fable 5.2, Haiku 5.5, Sonnet 5.5: the keep-going text / Fable 5.2: an opening line, brief updates, and a recap that stands on its own |

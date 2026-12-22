@@ -10,7 +10,7 @@ Open an issue before you write code or text, unless the change is a typo or a br
 
 - **References** (`skills/cld/references/` and `skills/gpt/references/`): every claim cites a source ID from `sources.md`. Use the target provider’s official docs, blog, help center or release notes. Keep source IDs local to each skill. Community guides can be noted, but they never override an official source. When a source disagrees with the current text, follow the source and record the retrieval date in `sources.md`.
 - **Each skill** (`SKILL.md`): keep it short. Details belong in the references.
-- **Linters and tests** use Bash 3.2 and portable awk. Handle arguments, input and exit status in `lint_prompt.sh`. Keep rules and formatting in `lint_prompt.awk`. Pass prompt text on stdin. Keep each skill usable on its own. Test rule changes against both matching and nonmatching inputs and check exit status.
+- **Workflow changes** should preserve the intent of the original request in the user’s language. Keep each skill self-contained. Put model guidance in its references and check the draft in the conversation. Avoid adding runtime dependencies.
 - Write in plain English. In the [documentation](docs/README.md), distinguish current behavior from proposed changes. Keep research notes separate from each provider's model guidance.
 
 ## Keep the two skills independent
@@ -23,13 +23,11 @@ Keep the plugin name and version aligned in `plugin.json` and `.claude-plugin/pl
 
 ## Before you open the pull request
 
-```bash
-bash skills/cld/scripts/test_lint_prompt.sh
-bash skills/gpt/scripts/test_lint_prompt.sh
-shellcheck skills/*/scripts/*.sh
-```
+CI checks the plugin manifests, marketplace paths, skill names, command metadata and required reference files. For packaging changes, follow the [validation and installation instructions](README.md#development).
 
-CI runs the same checks. Pull requests from forks wait for the maintainer's approval before CI runs.
+For a workflow change, compare the same request before and after the edit. Use the [evaluation guide](docs/research/evaluation.md) for cases involving permissions, handoffs or decisions the user has yet to make. Share aggregate results or independent synthetic examples. Keep local environment details, private prompts, responses and examples drawn from past projects out of commits and pull requests.
+
+Pull requests from forks wait for the maintainer's approval before CI runs.
 
 ## Review
 

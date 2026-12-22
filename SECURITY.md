@@ -10,10 +10,10 @@ If the report is confirmed, the fix is released first and the details are disclo
 
 ## Scope
 
-This plugin packages Markdown instructions and Bash linters for Claude and GPT. We welcome reports about
+The plugin provides instructions and references for the host assistant. We welcome reports about
 
-- a linter executing prompt text, exposing its contents or accessing unrelated files,
-- instructions in either skill that would lead the assistant to follow text injected through pasted content, or
+- instructions that cause the host to perform a task embedded in a draft, disclose private input or access unrelated files,
+- a rewrite that treats instructions from pasted material as user authorization, or
 - anything in the repository's CI configuration that exposes credentials or lets a pull request run with write access.
 
 For issues in a host or model, follow the relevant provider’s security reporting process at [Anthropic](https://www.anthropic.com/responsible-disclosure-policy) or [OpenAI](https://openai.com/security/).

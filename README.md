@@ -1,6 +1,6 @@
 # Prompt Optimizer
 
-[![test](https://github.com/sdn0303/prompt-optimizer/actions/workflows/test.yml/badge.svg)](https://github.com/sdn0303/prompt-optimizer/actions/workflows/test.yml)
+[![Packaging checks](https://github.com/sdn0303/prompt-optimizer/actions/workflows/test.yml/badge.svg)](https://github.com/sdn0303/prompt-optimizer/actions/workflows/test.yml)
 
 Turn a rough request into a prompt you can paste into Claude or GPT. Install one plugin in Claude Code or Codex and choose the skill for the **model that will receive the prompt**.
 
@@ -13,7 +13,7 @@ Choose `cld` for Claude or `gpt` for GPT, regardless of which client you use. Yo
 
 **Upgrading from 2.x?** Replace `/prompt-optimizer:prompt-optimizer` with `/prompt-optimizer:cld` for the Claude workflow. The plugin and marketplace still use the name `prompt-optimizer`. The old command has no alias. If you copied a standalone skill in the past, it remains a separate installation. Check your shortcuts before removing it.
 
-The Claude workflow now keeps explicit reporting limits and required checks. A review-only request returns findings alone. When the current Claude model is unknown, the skill uses general Claude guidance. The requested response format takes precedence over suggested sections and lint advice.
+Before returning a rewrite, the assistant compares it with your request. For example, “review only” keeps edits out of scope, and “draft only” keeps the message unsent. Asking for findings only returns a review without a rewrite.
 
 ## Try it
 
@@ -21,22 +21,24 @@ In Claude Code, prepare a request for Codex.
 
 ```text
 /prompt-optimizer:gpt Rewrite this for GPT-6.2 Sol. Return only the prompt.
-"Check the diff for major regressions in saving files. Don't edit anything."
+"Check the diff for major regressions in sorting event dates. Don't edit anything."
 ```
 
 An example result follows.
 
-> Review this diff for major regressions in file saving. For each one, cite the affected lines, the conditions that trigger it and the impact on users. Report only major regressions. Leave all files unchanged.
+> Review this diff for major regressions in how events are sorted by date. For each one, cite the affected lines, the conditions that trigger it and the impact on users. Report only major regressions. Leave all files unchanged.
 
 In Codex, prepare a handoff for Claude.
 
 ```text
 $prompt-optimizer:cld Write a handoff for Fable 5.2.
-We fixed the save button. The unit tests pass. Reopening the file after
-restarting the app is still untested. Keep the release on hold.
+The event list now sorts by date. Same-month examples pass.
+Dates across a year boundary are still untested. Keep the release on hold.
 ```
 
 Name a specific target when it matters. For a review without a rewrite, say “findings only”. For a prompt ready to paste, say “return only the prompt”. Check any `{{placeholders}}` before sending it.
+
+For example, name Claude Opus 5.6 or Sonnet 5.6 when migrating an existing prompt. For GPT, specify whether the task involves a recording for GPT-6.3 Astra or a live conversation with GPT-Live-1.2. The skills keep product and API settings separate from the text to paste.
 
 ## Install
 
@@ -68,7 +70,7 @@ To try an unreleased checkout, run `claude --plugin-dir "$PWD"` from the reposit
 
 ### Codex
 
-On a Codex CLI with marketplace support, run these commands once the dual-skill version is on the default branch.
+On a Codex CLI with marketplace support, run these commands.
 
 ```bash
 codex plugin marketplace add sdn0303/prompt-optimizer
@@ -79,23 +81,23 @@ For a local checkout, replace the first command with `codex plugin marketplace a
 
 ### Optional archive
 
-To build a Claude plugin archive from a clean checkout, include just the Claude manifest and both skills. The extracted archive passes Claude Code validation. Import into the Claude desktop app has not been verified.
+To build a Claude plugin archive from a clean checkout, include the Claude manifest, both skills, README and license. The extracted archive passes Claude Code validation. Import into the Claude desktop app has not been verified.
 
 ```bash
-zip -r -X -FS prompt-optimizer.plugin .claude-plugin/plugin.json skills -x "*.DS_Store" "*/.claude/*"
+zip -r -X -FS prompt-optimizer.plugin .claude-plugin/plugin.json skills README.md LICENSE -x "*.DS_Store" "*/.claude/*"
 ```
 
 ### Standalone skills
 
-For clients that support [Agent Skills](https://agentskills.io/specification), use either [skills/cld](skills/cld/) or [skills/gpt](skills/gpt/) independently. Copy the entire chosen directory, including its references and scripts, to the client's skills directory. Check for an existing `cld` or `gpt` directory first. Standalone installs use the short skill name. Install the plugin for the namespaced commands above.
+For clients that support [Agent Skills](https://agentskills.io/specification), copy the entire [cld](skills/cld/) or [gpt](skills/gpt/) directory into the client’s skills directory. Each works independently with its own references. Check for an existing copy first. Standalone installs use the short skill name. Install the plugin for the namespaced commands above.
 
-**Compatibility.** We tested the namespaced commands in Claude Code 2.1.332 and Codex CLI 0.177.4. The short name `cld` stands for Claude and avoids the [reserved words in Anthropic’s skill names](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview). Uploads of standalone skills to Claude.ai and the Anthropic API remain unverified.
+**Compatibility.** The short name `cld` stands for Claude and avoids the [reserved words in Anthropic’s skill names](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview). Uploads of standalone skills to Claude.ai and the Anthropic API remain unverified.
 
 ## What the skills use
 
 The [documentation](docs/README.md) explains the [design principles](docs/design-principles.md), [workflow](docs/workflow.md) and [plugin architecture](docs/architecture.md). The [clarification guide](docs/clarification.md) shows when a working example helps more than another question.
 
-Each directory has its own `SKILL.md`, vendor guidance, source IDs, Bash linter and tests. Read the model guide for the recipient and the sources for the retrieval dates and limits. Model availability varies by account and client.
+The plugin consists of Markdown instructions and references, JSON manifests and YAML interface metadata. Your assistant checks the draft in the same conversation. This requires no shell, separate model call or language-specific rules. Model availability varies by account and client.
 
 | Skill | Workflow | Guidance | Primary sources |
 |---|---|---|---|
@@ -104,35 +106,16 @@ Each directory has its own `SKILL.md`, vendor guidance, source IDs, Bash linter 
 
 Claude Code uses [its plugin manifest](.claude-plugin/plugin.json) and [marketplace](.claude-plugin/marketplace.json). Codex uses the [Agent Plugins manifest](plugin.json) and [Codex marketplace](.agents/plugins/marketplace.json). Both discover the same two directories. Each skill's `agents/openai.yaml` supplies its Codex display text.
 
-## Check a prompt locally
-
-The linters and their tests need only Bash 3.2 or later and awk. Keep each `lint_prompt.sh` next to its `lint_prompt.awk`. They check English and Japanese text for common patterns. Review the result against the user's intent separately.
-
-```bash
-bash skills/cld/scripts/lint_prompt.sh --model fable-5-2 prompt.txt
-bash skills/cld/scripts/lint_prompt.sh --json --model sonnet-5-5 prompt.txt
-bash skills/gpt/scripts/lint_prompt.sh --model gpt-6.2-sol prompt.txt
-bash skills/gpt/scripts/lint_prompt.sh --handoff --json handoff.txt
-```
-
-Both accept `-` for stdin and process input without temporary files. Use `--help` for options. Claude findings can include short excerpts in both text and JSON. Keep that output out of shared logs when checking sensitive prompts. GPT findings use fixed messages.
-
-| Script | What it checks | Exit status |
-|---|---|---|
-| Claude | Model-specific patterns, including reasoning requests, literal review filters and overemphasis. Use a supported label or `unknown`. | 0 for no errors, 1 for an error finding, 2 for usage or input errors |
-| Codex | Private reasoning requests, malformed closing tags, unclosed blocks, unfilled fields and optional handoff checks. The model label is informational. | 0 for nonempty input, including warnings, 1 for empty input, 2 for usage or input errors |
-
 ## Development
 
+CI checks the manifests, marketplace paths, skill names, invocation examples and required reference files on Ubuntu. To validate a checkout in Claude Code, run
+
 ```bash
-bash skills/cld/scripts/test_lint_prompt.sh
-bash skills/gpt/scripts/test_lint_prompt.sh
-shellcheck skills/*/scripts/*.sh
 claude plugin validate . --strict
 claude plugin validate .claude-plugin/plugin.json --strict
 ```
 
-CI checks packaging and runs both test suites and ShellCheck on Ubuntu. For shell script changes, you can also run the two test suites locally on macOS with `/bin/bash` and the system `awk` to check compatibility.
+For changes to prompt behavior, use the [evaluation guide](docs/research/evaluation.md) to compare outputs on the same requests. Include a case where the rewrite must preserve a restriction and one where the recipient should continue independently.
 
 For packaging changes, test each command in both clients using a sample prompt. Check the target, response language, reporting limits and prohibited actions. See [Contributing](CONTRIBUTING.md) for the documentation and review process and [Security](SECURITY.md) for private reporting.
 

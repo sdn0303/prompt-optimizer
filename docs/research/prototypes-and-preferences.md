@@ -1,6 +1,6 @@
 # When a preference emerges through use
 
-A person may know that a page should feel calm and still have no opinion about the toolbar position until it covers something they need. The next useful input is a view of that situation.
+A person may want a readable label but have no preference about lettering until they see the longest name at print size.
 
 ## What the evidence supports
 
@@ -27,9 +27,9 @@ If a direction is known, one reversible change may be enough. If the direction i
 
 ### Example for an authorized implementation
 
-> Keep the document visible while the reader checks a note. Preserve the existing navigation and try a reversible placement for the note panel. Show the narrow-screen view with a long note open early enough to adjust it. Keep the rest of the layout stable when revising the panel.
+> Design a set of seed exchange labels. Keep the packet size fixed. Show a proof of the longest name at print size while the lettering is still easy to change. Check all names for clipping before delivering the full set.
 
-This leaves room to change the placement without reopening the navigation decision. An early preview need not add a new approval step or replace the requested final delivery.
+The proof leaves room to adjust the type without reopening the decision about packet size. Showing it early preserves the full deliverable and requires no additional approval.
 
 ### Where this approach stops
 

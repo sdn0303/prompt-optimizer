@@ -30,17 +30,32 @@ These IDs belong to the GPT skill (`gpt`). The Claude skill (`cld`) has a separa
 | S24 | [Keep the prefix unchanged](https://developers.openai.com/api/docs/guides/keep-prefix-unchanged) | Instruction placement, history and prefix matching. |
 | S25 | [Compaction](https://developers.openai.com/api/docs/guides/compaction) | Continuing a conversation after compaction. |
 | S26 | [Migrate from prompt objects](https://developers.openai.com/api/docs/guides/prompting/migrate-from-prompt-object) | Retiring Prompt Objects and managing prompts in code. |
-| S27 | [GPT-6.2 Astra and Sol System Card](https://deploymentsafety.openai.com/gpt-6-2-astra-sol/internal-deployment-of-gpt-6.2-astra-and-gpt-6.2-sol) | Missing Requirements and Broken Search Tool evaluations. |
-| S28 | [ChatGPT & Codex changelog](https://learn.chatgpt.com/docs/changelog) | Bundled model catalog in CLI 0.177.3. |
-| S29 | [API changelog](https://developers.openai.com/api/docs/changelog) | GPT-6.3 and persistent reasoning beta. |
+| S27 | [GPT-6.2 Astra and Sol System Card](https://deploymentsafety.openai.com/gpt-6-2-astra-sol/blocker-deception) | Blocker Deception and Broken Search Tool evaluations. |
+| S28 | [ChatGPT & Codex changelog](https://learn.chatgpt.com/docs/changelog) | New chat defaults and Persistent mode in CLI 0.178.0. |
+| S29 | [API changelog](https://developers.openai.com/api/docs/changelog) | Model and endpoint releases, persistent reasoning and agent outcomes. |
 | S30 | [Introducing GPT-6.3 Astra](https://openai.com/index/introducing-gpt-6-3-astra/) | Launch context and example workloads. |
+| S31 | [Audio understanding](https://developers.openai.com/api/docs/guides/audio-understanding) | Timestamps relative to each recording. |
+| S32 | [Video understanding](https://developers.openai.com/api/docs/guides/tools-video-understanding) | Sampling intervals and the Responses API video_read tool. |
+| S33 | [Introducing GPT-Live-1.2 with full-duplex video](https://openai.com/index/introducing-gpt-live-1-2/) | Voice, camera and screen sharing by product. |
+| S34 | [GPT-Live-1.2](https://developers.openai.com/api/docs/models/gpt-live-1.2) | Live inputs, speech eagerness and delegation. |
+| S35 | [Prompting GPT-Live](https://developers.openai.com/api/docs/guides/live-prompting) | Conversation policies, visual triggers, interruptions and backend actions. |
+| S36 | [Introducing OpenAI Voyager](https://openai.com/index/voyager/) | Partner access to GPT-Ada and examples of evaluating designs. |
+| S37 | [GPT-Ada and physics research](https://openai.com/index/gpt-ada-physics/) | Research applications and preprint status. |
+| S38 | [Introducing GPT-6.2 Cyber](https://openai.com/index/introducing-gpt-6-2-cyber/) | Daybreak release scope. |
+| S39 | [GPT-6.2 Cyber](https://developers.openai.com/api/docs/models/gpt-6.2-cyber) | Model-specific API eligibility. |
+| S40 | [Model Release Notes](https://help.openai.com/en/articles/9624314-model-release-notes) | GPT-5.6 transition exceptions and Healthcare configurations. |
+| S41 | [Building a photorealistic browser game with GPT-6.3 Astra](https://developers.openai.com/blog/building-afterlight-with-astra) | Early playable preview and feedback during implementation. |
+| S42 | [Measuring human oversight of agent-mediated AI research](https://openai.com/index/human-oversight-of-ai-research/) | Internal study on visibility into agent decisions. |
+| S43 | [Create agent session input events](https://developers.openai.com/api/reference/resources/beta/subresources/agents/subresources/sessions/subresources/events/methods/create) | Outcome evaluation, criteria, reference images and iteration limits. |
 
 ## When sources appear to disagree
 
 | Question | How to resolve it |
 |---|---|
-| Which model is the default? | A workload recommendation, a particular CLI release's bundled catalog and an account's current selection can differ. Keep explicit choices and check the picker. (S2–S4, S28) |
-| Does Chat use the same labels as Work? | Chat's 6.2 is a conversational Sol variant. Selecting 6 Pro in Chat does not select 6.3 Astra in Work. (S3) |
+| Which model is the default? | A workload recommendation, a particular CLI release's default and an account's current selection can differ. Keep explicit choices and check the picker. (S2–S4, S28) |
+| What does Pro mean? | On the combined Default slider, Pro selects the highest Astra level. In separate Chat, 6 Pro refers to GPT-6 Pro. Neither label establishes API Pro support. (S3, S7) |
+| Does the model page guarantee max effort everywhere? | For GPT-6.3 Astra, check the endpoint. The reasoning guide covers Chat Completions rejections separately. (S10, S15) |
+| Is a launch a picker option? | Verify the product and account. A partner program, restricted model or API configuration may have separate access requirements. (S2, S3, S29, S36, S39, S40) |
 | What effort should Luna use? | Low is one extraction example. High is the starting suggestion for an explicitly selected Luna subagent. Medium is the API default. (S4, S5, S13) |
 | Does a subagent inherit effort? | Distinguish an inherited selection, an explicit model without effort and a custom agent file. (S5) |
 | Does a goal set an API deadline? | Client modes and API time budgets have different controls. Check the current client before assuming what `/goal` starts. (S6, S16) |
@@ -50,7 +65,8 @@ These IDs belong to the GPT skill (`gpt`). The Claude skill (`cld`) has a separa
 
 ## Retrieval history
 
-- 2026-12-13 JST. Reviewed the relevant sections of S1–S30 for product, API and prompting guidance. No comparative performance tests were run.
-- 2026-12-14 JST. Rechecked the model picker, selection examples and Astra migration guidance in S2, S4 and S7 while packaging the English edition.
+- 2026-12-13. Reviewed the relevant sections of S1–S30 for product, API and prompting guidance. No comparative performance tests were run.
+- 2026-12-14. Rechecked the model picker, selection examples and Astra migration guidance in S2, S4 and S7 while packaging the English edition.
+- 2026-12-23. Reopened S1–S30 and checked the sections used here. Updated the S27 section link, combined picker, CLI defaults, API effort and conversation state. Added S31–S43 for media, specialist access, release notes, oversight and evaluation. Dates in release notes follow the publisher. No account-specific availability or model performance was tested.
 
 For current availability, check the target account and product documentation. Use individual model pages and migration guides for API parameters, and changelogs for effective dates. Mark unsupported claims as unverified. Keep the requested target and improve the general wording when a source cannot be checked.

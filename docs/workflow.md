@@ -10,8 +10,10 @@ flowchart TD
     D -->|Findings only| E["Rank the relevant issues"]
     D -->|Draft or revision| F["4. Write the necessary instructions"]
     F --> G["5. Apply relevant model guidance"]
-    G --> H["6. Check meaning and lint as applicable"]
-    H --> I["7. Reply in the requested format"]
+    G --> H{"6. Does the draft preserve the request?"}
+    H -->|Yes| I["7. Reply in the requested format"]
+    H -->|No| J["Correct the affected instruction"]
+    J --> H
     E --> I
 ```
 
@@ -29,15 +31,22 @@ Name the action. Separate attached material from instructions, choose a structur
 
 If the user needs experience to judge an open choice, [match the evidence to the decision](clarification.md). In a conversation, use the latest answer to make one interpretation concrete enough to correct. If changes to that item are authorized, show a representative interaction early and continue unless the user requested a stop. Keep pending decisions separate from independent work.
 
-> **Input** — “For Codex, tighten this up. Just the prompt. Look at this diff, only major bugs with saving, no edits. Last time I got lots of style comments.”
+> **Input** — “For Codex, tighten this up. Just the prompt. Look at this diff, only major bugs in event ordering, no edits. Skip style comments.”
 >
-> **Possible output** — “Review this diff for major defects in saving files. For each finding, identify the affected code, the conditions that trigger the defect and its effect on saved data. Report only major defects. Leave all files unchanged.”
+> **Possible output** — “Review this diff for major defects in the order of calendar events. For each finding, identify the affected code, the conditions that trigger the defect and its effect on the event list. Report only major defects. Leave all files unchanged.”
 
-The earlier style comments explain the user's concern. The severity filter captures the desired behavior without an extra list of things to avoid.
+The severity filter excludes style comments while keeping the review focused on event ordering.
 
 ## 6–7. Check the effect and return the result
 
-Compare the recipient's first action and the evidence available at the next decision before and after the edit. Preserve the difference between what to inspect and what to report. Keep explicit checks, holds on publishing and limits on action. A [linter](architecture.md#what-the-linters-can-check) can flag patterns, but the original request determines whether an edit is correct.
+Read the draft as the recipient would. Compare the first action, the next decision and the evidence of completion with the original request and later corrections. Fix any mismatch before returning the prompt. Keep this check internal when the user asks for the prompt alone.
+
+| Original request | A change that would matter |
+|---|---|
+| Report only major regressions. Leave files unchanged. | The draft asks for fixes or adds a separate list of minor issues. |
+| Fit 12 events on one page. | The rewrite loses the event count or permits extra pages. |
+| Dates within a month passed. Year boundaries are untested. | A handoff claims that all dates sort correctly. |
+| Let me try the layout and keep working. | A preview becomes a mandatory approval step or replaces the full deliverable. |
 
 | User asks for | Return |
 |---|---|

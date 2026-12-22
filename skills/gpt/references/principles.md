@@ -34,7 +34,9 @@ State whether the deliverable is prose, a table, code or a file. For a message t
 
 Distinguish reading, editing, creating a draft PR, marking it ready, merging, deploying and sending. Preserve the user's stopping conditions. For implementation, name an observable success condition and ask for any gaps in verification. Continue independent work within scope if one part is blocked. (S1, S6, S7, S22)
 
-“Report only major findings” limits what to return. “Inspect only the persistence layer” limits what to examine. If both are present, keep both.
+“Report only major findings” limits what to return. “Inspect only the date parser” limits what to examine. If both are present, keep both.
+
+For delegated research, surface a choice that changes the conclusion alongside evidence the user can inspect. For example, show how excluding incomplete records affects the comparison. OpenAI's internal study found that researchers sometimes missed consequential choices their agents had made. Keep existing approval boundaries. (S42)
 
 ## 9. Ask for useful evidence
 
@@ -42,7 +44,7 @@ Request observations, citations or a short rationale. Avoid asking for private r
 
 ## 10. Qualify factual claims
 
-For changing facts, ask for a dated primary source. A screenshot of three underlined links on one page establishes nothing about other pages. Name the observed scope, environment and limitations. (S1, S7, S27)
+For changing facts, ask for a dated primary source. Checking a single month cannot establish that the full year is correct. Name the observed scope, environment and limitations. (S1, S7, S27)
 
 ## 11. Keep handoffs usable
 

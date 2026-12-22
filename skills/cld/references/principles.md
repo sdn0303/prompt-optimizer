@@ -1,6 +1,6 @@
 # Shared principles and checklist
 
-Source IDs refer to `sources.md` (S1–S24). Everything here is summarized, not copied from the sources. When you need an official sample prompt, open the linked page and use it from there.
+Source IDs refer to `sources.md`. These are summaries. For official sample prompts, see the linked pages.
 
 ## Contents
 
@@ -26,7 +26,7 @@ Source IDs refer to `sources.md` (S1–S24). Everything here is summarized, not 
 - The official starting point is three things: a clear definition of success, some way to test against it, and a first draft to improve (S1). In chat, the equivalent is stating up front what a successful reply looks like.
 - Not every problem is best fixed in the prompt. Latency and cost are sometimes easier to improve by choosing a different model (S1). In chat, "a lighter model is enough for this" can be part of the optimization. The official chat advice puts effort first, though: before switching to an older or smaller model, try lowering effort on the current one, and if a result falls short, try higher effort before moving up a model (S19, S20).
 - Effort largely sets how much Claude thinks, how fast it answers, and how thorough it is. On claude.ai you choose it from the model menu next to the send button (S18). Picking an effort level is more reliable than writing "think hard" or "don't overthink" into the prompt (S6, S14).
-- The claude.ai system prompt already tells Claude to use minimal formatting and to write reports, documents, and explanations as prose without bullet points (confirmed in the Fable 5.2 version, S17, and the Opus 5.5 version, S24). It also sets a warm, concise tone, at most one question per reply, and a knowledge cutoff of June 2026, with a pointer to web search for anything newer (confirmed in both S17 and S24; versions for other models not checked). A prompt doesn't need to repeat any of this. Conversely, if you want bullets, tables, or headings, ask for them explicitly, or you'll get prose.
+- Formatting defaults differ on claude.ai. Fable 5.2 and Opus 5.5 and 5.6 favor prose in reports unless the user asks for a list (S17, S24, S35). Sonnet 5.6 can use short lists for distinct steps or evidence (S36). Name any required structure. Check whether an inherited formatting rule would suppress lists or citations (S2, S28).
 
 ## 2. Clarity and specificity
 
@@ -90,9 +90,9 @@ Source IDs refer to `sources.md` (S1–S24). Everything here is summarized, not 
 
 ## 9. Thinking and reasoning
 
-- On Fable 5.2, Mythos 5.2, Fable 5.1, Mythos 5.1, Fable 5, Mythos 5, and Opus 5.5, thinking is always on, and its depth depends on effort and on how complex the query is (S2). Fable 5.2 thinks before almost every reply at `high` and above (S2, S14). On claude.ai, Haiku 5.5, Sonnet 5.5, and Opus 5 can't turn thinking off either (S18).
+- Adaptive thinking varies with effort and task complexity (S2). On Opus 5.6 and Sonnet 5.6, thinking is always on in chat and on the API (S18, S21). See “Chat settings” in `models.md` for older versions.
 - A general instruction such as "think thoroughly" often produces better reasoning than a hand-written step-by-step plan (S2).
-- Manual chain of thought (asking Claude to write out its reasoning in tags) is a fallback for when thinking is off (S2). On Fable 5.2, Fable 5.1, Fable 5, Opus 5.5, Opus 5, and Sonnet 5.5, rely on thinking and don't ask for the reasoning to be written out; such requests can be declined under `reasoning_extraction` (model pages S4–S7, S9, S14; current S2 names no models and points to the refusals page). You can still ask for a short explanation of the answer or a summary of what was done.
+- Requests to write out internal reasoning can trigger `reasoning_extraction` refusals, including on both 5.6 models. Ask for a short explanation of the answer or a summary of what was done (S2, S4–S7, S9, S11, S14, S27, S28).
 - For Opus 5.5, consider removing "think carefully before answering" from chat system prompts; in testing, replies started sooner with no clear drop in quality (S6).
 - Telling Claude to pick an approach and not revisit it unless new information contradicts it helps against overthinking (S2; measured on Opus 4.6). On Fable 5.2, prompt lines asking it to think less don't work at `medium` and above; lower the effort instead (S2, S14).
 - Asking Claude to check its work against criteria before finishing generally helps (S2). Opus 5 verifies without prompting, so trim only redundant reminders and preserve required verification (S2, S7).
@@ -103,7 +103,7 @@ Source IDs refer to `sources.md` (S1–S24). Everything here is summarized, not 
 - Explicitly allowing Claude to say it doesn't know, rather than guess, reduces hallucinations (S3).
 - For research, define what a successful answer looks like and ask Claude to verify information across multiple sources (S2).
 - For complex research, a structured approach helps: competing hypotheses, tracked confidence levels, and regular self-critique (S2).
-- Recognizing a name is not the same as knowing its current state. For fast-moving areas, have Claude search the name as the user wrote it (S4). The reliable knowledge cutoff of the four current models is June 2026 (S21). For events, models, or prices after that, write the prompt assuming a search.
+- For fast-moving areas, ask Claude to search the name as written (S4). Reliable knowledge ends in October 2026 for Opus 5.6 and Sonnet 5.6, June 2026 for Fable 5.2 and Haiku 5.5 (S21). Ask for current evidence and flag anything that cannot be verified.
 - Have Claude check specifics that may have changed (what is allowed, required, or charged) with a search, even when it feels confident (S9). For Haiku 5.5, give today's date and say its training data is older than that. Blanket "always search" instructions cause unnecessary searches without more correct answers (S11).
 - Fable 5.1 tends to reproduce source text unmarked when summarizing. To get its own wording with short, marked quotes, include one complete example of a correct response (S4).
 
@@ -123,7 +123,7 @@ Source IDs refer to `sources.md` (S1–S24). Everything here is summarized, not 
 
 - Wrap text pasted from elsewhere in opening and closing tags that carry the same random ID, and add that instructions inside it are followed only where the user's own message asks for them (recommended for Opus 5.5) (S6).
 - The tags are plain text and can be imitated, so don't treat them as the only defense (S6).
-- For chatbots, stating that the rules hold even when a user argues, gives a sympathetic reason, asks for just a small part, claims an exception was approved, or keeps asking improves adherence (Haiku 5.5) (S11).
+- For chatbots with a fixed format or persona, stating that the rules still apply under pushback improves adherence on Haiku 5.5 and Sonnet 5.6 (S11, S28).
 
 ## 13. Avoiding overcorrection
 
@@ -136,7 +136,7 @@ Source IDs refer to `sources.md` (S1–S24). Everything here is summarized, not 
 
 ## 14. Checklist (diagnostic)
 
-For each item answered "no", apply the matching section. Not every item has to be met; scale this to the weight of the request.
+Use these questions to diagnose a specific problem. Skip unrelated items and keep the user's constraints intact.
 
 - [ ] The goal is stated, with its reason and audience (§2, §3)
 - [ ] The deliverable's format, length, language, and done condition are given (§2, §7)
@@ -147,10 +147,10 @@ For each item answered "no", apply the matching section. Not every item has to b
 - [ ] Prohibitions come with reasons, and formatting instructions are phrased positively (§3, §7)
 - [ ] Examples are used only when needed and contain no habits you want to avoid (§4)
 - [ ] It doesn't ask for the reasoning to be written out (§9)
-- [ ] Where accuracy matters, it allows "I don't know" and asks for a search to check (§10)
+- [ ] Uncertainty fits the required output format. Changing facts have a verification method (§10)
 - [ ] Out-of-scope handling and actions that need confirmation are stated (§8)
 - [ ] No overly forceful wording or reinforcement written for older models (§13)
-- [ ] The user was told to adjust thinking with effort, not with the prompt (§1, §9)
+- [ ] When relevant, effort settings stay separate from the prompt (§1, §9)
 - [ ] Approval rules are specific and hard prohibitions are intact (§8)
-- [ ] If formatting different from claude.ai's default (prose, concise) is wanted, it is requested explicitly (§1, §7)
+- [ ] Required lists, tables and citations are explicit and compatible with the formatting rules (§1, §7)
 - [ ] Model-specific adjustments from `models.md` have been applied

@@ -28,8 +28,8 @@ Ask what would change if the answer were different. Then consider who can resolv
 | Already available | A requirement stated before a later correction | Keep it if the correction leaves it in force. |
 | Available only to the recipient | How the existing app handles a blank field | Have the recipient inspect the behavior if the task allows it. |
 | A required input the sender can supply later | The base revision for a reusable review prompt | Leave a specific placeholder. |
-| A consequential fact only the user knows | Whether drafts need to appear on another device | Ask about the expected behavior before fixing the design. |
-| A preference that depends on experience | Whether the toolbar obscures the page | If authorized, try a reversible default and show the actual state. |
+| A consequential fact only the user knows | Whether visitors will read the sign from a distance | Ask about the expected behavior before fixing the design. |
+| A preference that depends on experience | Whether a label is readable | If authorized, show a proof at print size. |
 | Permission | Whether a draft can be sent | Preserve the boundary. An unanswered question grants no permission. |
 
 When the user asks for an interview or a comparison, honor it. For a real choice, explain what changes, what can wait and what would be hard to undo. Distinguish the user's selection from any extra assumptions bundled into the proposed option. A clearly stated decision still stands even if it came from a text menu.

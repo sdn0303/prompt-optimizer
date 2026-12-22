@@ -16,6 +16,6 @@ These reports collect research and first-party guidance for that decision. Each 
 
 The optimizer writes a prompt. The recipient may be a different model in a different environment, with different tools and permissions. An instruction to show a working example belongs in the recipient's prompt only when the request allows that work and the example helps resolve a real uncertainty.
 
-For example, “make the toolbar less distracting” leaves its placement open. In a review, the recipient can identify what gets obscured. In an implementation task, the recipient can try a reversible placement and show it with the menu open. The same uncertainty leads to different work.
+For example, “make the event times easier to find” leaves the typography open. In a review, the recipient can identify which times are hard to spot. In a design task, the recipient can show a revised calendar with a busy week filled in.
 
 These notes are for maintainers. Neither standalone skill needs to load them. Provider-specific settings and model behavior remain documented in each skill's own references. The reports use published studies, identified preprints, official engineering reports and original statements from practitioners. They omit personal session logs and third-party summaries.
