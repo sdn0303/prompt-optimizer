@@ -19,7 +19,7 @@ flowchart TD
 
 Keep the named recipient, product, version and effort. If the named family conflicts with the selected skill, flag the mismatch. With no version, avoid inventing one. The Claude skill uses the current Claude model when known. Otherwise the skills use guidance for their respective families.
 
-Identify the expected outcome, available inputs, permitted changes and evidence the user needs. Use the context first and leave decisions within the recipient's discretion open. If the user can resolve a consequential ambiguity now, ask one focused question about the situation or outcome. A required input the sender can add later can be marked with a specific placeholder such as `{{base commit}}`.
+Identify the expected outcome, available inputs, permitted changes and evidence the user needs. Use the context first and leave decisions within the recipient's discretion open. Before asking a question or putting one in the draft, identify what the answer would change and how the user could know. If only the user can settle a consequential ambiguity now, ask one focused question about the situation or outcome. A required input the sender can add later can be marked with a specific placeholder such as `{{base commit}}`.
 
 For a failed prompt, compare an expected result with an actual result. A missing attachment, inaccessible tool or denied permission calls for a different remedy from an ambiguous verb. A rewrite cannot supply access.
 
@@ -27,7 +27,7 @@ For a failed prompt, compare an expected result with an actual result. A missing
 
 Name the action. Separate attached material from instructions, choose a structure that fits the task and include a sequence only where order matters. Apply the relevant provider guidance after the task is clear. Keep suggestions for product or API settings outside the text to paste.
 
-If the user needs to try the work to judge an open choice, check whether a reversible example fits the task. Where it does, ask the recipient to show it while changes are easy. Keep the requested final delivery and any approval boundaries.
+If the user needs experience to judge an open choice, [match the evidence to the decision](clarification.md). In a conversation, use the latest answer to make one interpretation concrete enough to correct. If changes to that item are authorized, show a representative interaction early and continue unless the user requested a stop. Keep pending decisions separate from independent work.
 
 > **Input** — “For Codex, tighten this up. Just the prompt. Look at this diff, only major bugs with saving, no edits. Last time I got lots of style comments.”
 >
@@ -37,14 +37,14 @@ The earlier style comments explain the user's concern. The severity filter captu
 
 ## 6–7. Check the effect and return the result
 
-Compare what the recipient could do before and after the edit. Preserve the difference between what to inspect and what to report. Keep explicit checks, holds on publishing and limits on action. A [linter](architecture.md#what-the-linters-can-check) can flag patterns, but the original request determines whether an edit is correct.
+Compare the recipient's first action and the evidence available at the next decision before and after the edit. Preserve the difference between what to inspect and what to report. Keep explicit checks, holds on publishing and limits on action. A [linter](architecture.md#what-the-linters-can-check) can flag patterns, but the original request determines whether an edit is correct.
 
 | User asks for | Return |
 |---|---|
-| A prompt only | One copyable prompt, without a change log or settings advice |
+| A prompt only | One copyable prompt in chat. Saving, sending or running it requires separate authorization. |
 | A review of the prompt | Findings within the requested scope, ordered by impact. Include a rewrite only if requested. |
 | A diagnosis | The likely reason for the gap, the supporting observation and the smallest useful remedy |
-| A handoff | Decisions, exclusions, current state, failed attempts, evidence, remaining work and references the next recipient can access |
+| A handoff | Decisions, exclusions, current state, failed attempts, evidence and remaining work. For a resume, reuse history and identify fallback sources. For a fresh chat, include the essential context or accessible references. |
 | Standing instructions | Recurring decisions and their scope. Keep temporary status and one-time approvals in the task. |
 
 When a prompt already does the job, say so. If the user specifies an output format, honor it.
