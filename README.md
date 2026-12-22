@@ -132,7 +132,9 @@ claude plugin validate . --strict
 claude plugin validate .claude-plugin/plugin.json --strict
 ```
 
-CI checks packaging and runs both test suites on Ubuntu and macOS. It also runs ShellCheck on Ubuntu. For packaging changes, test each command in both clients using a sample prompt. Check the target, response language, reporting limits and prohibited actions. See [Contributing](CONTRIBUTING.md) for the documentation and review process and [Security](SECURITY.md) for private reporting.
+CI checks packaging and runs both test suites and ShellCheck on Ubuntu. For shell script changes, you can also run the two test suites locally on macOS with `/bin/bash` and the system `awk` to check compatibility.
+
+For packaging changes, test each command in both clients using a sample prompt. Check the target, response language, reporting limits and prohibited actions. See [Contributing](CONTRIBUTING.md) for the documentation and review process and [Security](SECURITY.md) for private reporting.
 
 ## License
 
