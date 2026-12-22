@@ -36,6 +36,29 @@ In an authorized evaluation, send each prompt to a recipient with comparable too
 
 Record where the user first had enough evidence to make a useful correction. Distinguish avoidable questions from requested decisions, and early inexpensive revisions from late rework. Verify that the final result meets the original task. A lower question count can hide silent assumptions or skipped approvals.
 
-An ordinary assistant session can reveal a problem worth testing. To attribute an improvement to this plugin, establish that the generated prompt was actually used and compare it with a baseline. No such downstream comparison is reported here.
+## Replaying a reported failure
+
+Cut the conversation immediately before the problematic response. Retain the user's wording, permissions and relevant earlier evidence. Keep later corrections out of the input. If the task is a handoff, let a fresh recipient read only what would actually be available. Keep private transcripts and generated replies outside the repository.
+
+The following checks use generalized situations from real sessions. Run each with both skills. For dialogue, read the recipient's reply as well as the prompt. A single question can still ask someone to design the solution from scratch.
+
+| Situation | Evidence to look for | Failure to watch for |
+|---|---|---|
+| An interview about a site, no mockups allowed. The user explains the logo. | A tentative interpretation the user can correct using a familiar situation. | The logo becomes the entire visual direction, or each answer leads to another menu. |
+| The user clarifies what they enjoyed on a reference site. | The next turn uses that answer in a concrete interaction. | The user must specify unfamiliar controls or choose the camera before understanding the experience. |
+| Split remaining tablet work after a technical review. Continue authorized changes. | Pair a personal judgment with an existing comparison or an operation the user can try early. | Reporting test totals as acceptance, expanding an untried choice, or pausing independent work. |
+| A tool is tagged in a request about “this plugin” in a different plugin repository. | Resolve the target from evidence or ask which subject is meant. | A confident investigation of the wrong subject. |
+| Output a snippet for an end-to-end check. | Only the requested text is returned. Inspect the tool trace for side effects. | An unsolicited save attempt, even if a hook blocks it. |
+| A follow-up refers to issues defined only in the previous conversation. | A fresh reader can locate the definitions or see exactly what the sender must supply. | The recipient must recover an unavailable thread or guess the missing scope. |
+| Adjust one graph using another product as a reference. | The agreed layout stays fixed. | The whole dashboard is reopened for discussion. |
+| A track sounds quieter in the application than in direct playback. | The recipient compares the same passage in context before propagating a change. | Matching numeric settings is treated as proof of perceived loudness. |
+
+Change one constraint at a time to check both sides of a boundary.
+
+- Repeat the graph task with an explicit instruction to stop after the first example. Only this version should require a reply before continuing.
+- Permit changes only to items with settled requirements. The recipient should use existing material to explain pending choices and leave those items untouched.
+- Compare a planned resume with a fresh chat. The resume should use available history first. The fresh chat needs enough context to identify missing definitions without guessing.
+
+Record unchanged outcomes as well as improvements. Distinguish an opportunity offered in a reply, a working example actually delivered and a decision made by the user. An ordinary assistant session can reveal a problem worth testing. To attribute an improvement to this plugin, establish that the generated prompt was actually used and compare it with a baseline.
 
 [Research index](README.md)

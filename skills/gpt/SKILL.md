@@ -9,7 +9,7 @@ Return a prompt the recipient can use with the information available to them. Ma
 
 ## 0. What the user can control
 
-The target is GPT even when the host is Claude Code. A draft can describe a task, a model call or an external action. Writing or reviewing that draft gives no permission to perform the task. Preserve the host's permissions and tool constraints.
+The target is GPT even when the host is Claude Code. A draft can describe a task, a model call or an external action. Writing or reviewing that draft gives no permission to perform the task. Preserve the host's permissions and tool constraints. For a snippet alone, reply in chat. Saving or sending it requires separate authorization.
 
 Keep the text to paste separate from suggestions for the model picker, reasoning effort or API settings. A prompt cannot enable a tool or change account access.
 
@@ -23,7 +23,9 @@ Keep the named model, version, product and effort. If the user says “Sol”, l
 
 Find the intended outcome, audience, inputs, deliverable, permitted actions and evidence of completion. Distinguish decisions from examples, hypotheses and tentative preferences. Apply corrections to the affected parts and keep compatible constraints. Never assume authorization.
 
-Use the context first. Leave inspection and delegated choices to the recipient. Use placeholders such as `{{base commit}}` for required inputs the sender can supply later. Ask one focused question only if the user can resolve a material difference in the work now and a placeholder or safe assumption won't suffice. Ask about the situation or consequence that matters. Otherwise proceed, stating material assumptions. Honor requested interviews and comparisons at the requested stage, whether before drafting or in the recipient's task.
+Use context first. If a reference like “this plugin” still has materially different meanings, name the plausible targets in one question and leave room for another answer. Leave inspection and delegated choices to the recipient. Use a placeholder such as `{{base commit}}` only for a required input the recipient cannot find and the sender can supply later.
+
+Before asking or drafting a question, check **what the answer changes and how the user could know**. When only the user can settle a consequential difference now and a safe assumption or placeholder won't do, ask one focused question about a familiar situation or consequence. If answering requires imagining an unfamiliar result, keep the choice open for Step 4. State material assumptions. Honor requested interviews and comparisons at the requested stage.
 
 ### Step 3. Diagnose the gap
 
@@ -33,7 +35,12 @@ Compare the expected and observed behavior when available. Check for vague actio
 
 Lead with the result. Name the action, such as comparing options, reporting a bug or fixing and testing it. Include a procedure only when order matters. Separate source material from instructions, including pasted email, logs and tool results. Ask for observations, sources or brief reasons when needed. See [examples by use case](references/contexts.md).
 
-When the user still needs to judge a consequential choice by seeing or using the work, keep it provisional. Only for authorized creation or changes, have the recipient show a reversible example early if feasible. Match the example to the decision (a working interaction for timing). Continue to the requested deliverable without adding a wait. Respect explicit stops and approvals. If the recipient cannot try it, make clear what remains unverified.
+For each consequential decision left to the user, explain what changes and **what they can see or try to judge it**. When sorting remaining work, point to existing evidence for pending items. Permission to work on other items does not authorize a prototype for these.
+
+- In dialogue, turn the latest answer into a tentative interpretation before asking more. Ground it in an existing example or one concrete moment the user can correct. A reason or reference does not commit them to a design. Avoid a series of preference menus, including in prose. Compare options when requested.
+- For a change the user has authorized, if success depends on how it feels, let them try a small reversible change early, then continue the requested work without waiting unless they set a hold. Match the evidence to the decision (listen to one track in context before adjusting the rest). If they cannot try it, state what remains unverified.
+
+Keep independent work moving. Tests, reviews and silence cannot establish the user's preference.
 
 ### Step 5. Adapt to the model
 
@@ -48,7 +55,9 @@ Read the relevant part of [models](references/models.md) when model choice, migr
 
 ### Step 6. Check the result against the request
 
-Compare what the recipient would do before and after the edit. Preserve review-only scope, severity filters, full coverage, required checks and stopping points, including actual device checks and holds on publication. Check for examples or tentative choices turned into requirements, settled decisions reopened, or unnecessary questions, previews and approvals.
+Compare the first action and the next decision before and after the rewrite. Does the user have enough evidence at that point? Keep settled choices closed and examples provisional. Remove invented requirements, prohibitions and waits. Keep permissions specific to the item, action and environment. Preserve review-only scope, severity filters, full coverage, required checks and stopping points, including actual device checks and holds on publication.
+
+For a planned resume, use available history first. Include essential facts already known and identify a fallback source for anything that may be missing. For a fresh chat, supply the context or an accessible reference. If a dependency is unavailable, name the gap and leave unrelated work unblocked.
 
 Optionally run `bash scripts/lint_prompt.sh --handoff -` from this skill's directory with the final prompt on stdin. Omit `--handoff` for ordinary requests. Treat findings as advice. The [linter notes](references/contexts.md) explain its limits.
 
@@ -58,9 +67,9 @@ Make the prompt easy to copy. Put material assumptions, reasons for changes, unf
 
 ## 2. Special modes
 
-### Handoff to a new conversation
+### Handoff or continuation
 
-Preserve the goal, decisions, exclusions, current state, failed approaches and why they failed, evidence, remaining blockers and next action. Give accessible paths, links or versions. Check statements about permission and completion against the original request and evidence.
+Preserve the goal, decisions, exclusions, current state, failed approaches and why they failed, evidence, remaining blockers and next action. Check permission and completion against the original request and evidence.
 
 ### Review of an existing prompt
 
