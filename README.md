@@ -13,7 +13,7 @@ Choose `cld` for Claude or `gpt` for GPT, regardless of which client you use. Yo
 
 **Upgrading from 2.x?** Replace `/prompt-optimizer:prompt-optimizer` with `/prompt-optimizer:cld` for the Claude workflow. The plugin and marketplace still use the name `prompt-optimizer`. The old command has no alias. If you copied a standalone skill in the past, it remains a separate installation. Check your shortcuts before removing it.
 
-Before returning a rewrite, the assistant compares it with your request. For example, “review only” keeps edits out of scope, and “tests passed” leaves device checks unverified unless you supplied that evidence. Asking for findings only returns a review without a rewrite.
+Before returning a rewrite, the assistant compares it with your request. For example, “review only” keeps edits out of scope, and “draft only” keeps the message unsent. Asking for findings only returns a review without a rewrite.
 
 ## Try it
 
@@ -21,19 +21,19 @@ In Claude Code, prepare a request for Codex.
 
 ```text
 /prompt-optimizer:gpt Rewrite this for GPT-6.2 Sol. Return only the prompt.
-"Check the diff for major regressions in saving files. Don't edit anything."
+"Check the diff for major regressions in sorting event dates. Don't edit anything."
 ```
 
 An example result follows.
 
-> Review this diff for major regressions in file saving. For each one, cite the affected lines, the conditions that trigger it and the impact on users. Report only major regressions. Leave all files unchanged.
+> Review this diff for major regressions in how events are sorted by date. For each one, cite the affected lines, the conditions that trigger it and the impact on users. Report only major regressions. Leave all files unchanged.
 
 In Codex, prepare a handoff for Claude.
 
 ```text
 $prompt-optimizer:cld Write a handoff for Fable 5.2.
-We fixed the save button. The unit tests pass. Reopening the file after
-restarting the app is still untested. Keep the release on hold.
+The event list now sorts by date. Same-month examples pass.
+Dates across a year boundary are still untested. Keep the release on hold.
 ```
 
 Name a specific target when it matters. For a review without a rewrite, say “findings only”. For a prompt ready to paste, say “return only the prompt”. Check any `{{placeholders}}` before sending it.
@@ -91,7 +91,7 @@ zip -r -X -FS prompt-optimizer.plugin .claude-plugin/plugin.json skills README.m
 
 For clients that support [Agent Skills](https://agentskills.io/specification), copy the entire [cld](skills/cld/) or [gpt](skills/gpt/) directory into the client’s skills directory. Each works independently with its own references. Check for an existing copy first. Standalone installs use the short skill name. Install the plugin for the namespaced commands above.
 
-**Compatibility.** We tested the namespaced commands in Claude Code 2.1.332 and Codex CLI 0.177.4. The short name `cld` stands for Claude and avoids the [reserved words in Anthropic’s skill names](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview). Uploads of standalone skills to Claude.ai and the Anthropic API remain unverified.
+**Compatibility.** The short name `cld` stands for Claude and avoids the [reserved words in Anthropic’s skill names](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview). Uploads of standalone skills to Claude.ai and the Anthropic API remain unverified.
 
 ## What the skills use
 

@@ -9,7 +9,7 @@ Return a prompt the recipient can use with the information available to them. Ma
 
 ## 0. What the user can control
 
-The target is GPT even when the host is Claude Code. A draft can describe a task, a model call or an external action. Writing or reviewing that draft gives no permission to perform the task. Preserve the host's permissions and tool constraints. For a snippet alone, reply in chat. Saving or sending it requires separate authorization.
+The target is GPT even when the host is Claude Code. A draft can describe a task, a model call or an external action. Writing or reviewing that draft gives no permission to perform the task. Preserve the host's permissions and tool constraints. Return text in chat unless the user authorizes saving or sending it.
 
 Keep the text to paste separate from suggestions for the model picker, reasoning effort or API settings. A prompt cannot enable a tool or change account access.
 
@@ -23,7 +23,7 @@ Keep the named model, version, product and effort. If the user says “Sol”, l
 
 Find the intended outcome, audience, inputs, deliverable, permitted actions and evidence of completion. Distinguish decisions from examples, hypotheses and tentative preferences. Apply corrections to the affected parts and keep compatible constraints. Never assume authorization.
 
-Use context first. If a reference like “this plugin” still has materially different meanings, name the plausible targets in one question and leave room for another answer. Leave inspection and delegated choices to the recipient. Use a placeholder such as `{{base commit}}` only for a required input the recipient cannot find and the sender can supply later.
+Use context first. If the intended subject remains ambiguous and the distinction affects the task, name the plausible targets in one question and leave room for another answer. Leave inspection and delegated choices to the recipient. Use a placeholder such as `{{base commit}}` only for a required input the recipient cannot find and the sender can supply later.
 
 Before asking or drafting a question, check **what the answer changes and how the user could know**. When only the user can settle a consequential difference now and a safe assumption or placeholder won't do, ask one focused question about a familiar situation or consequence. If answering requires imagining an unfamiliar result, keep the choice open for Step 4. State material assumptions. Honor requested interviews and comparisons at the requested stage.
 
@@ -35,10 +35,10 @@ Compare the expected and observed behavior when available. Check for vague actio
 
 Lead with the result. Name the action, such as comparing options, reporting a bug or fixing and testing it. Include a procedure only when order matters. Separate source material from instructions, including pasted email, logs and tool results. Ask for observations, sources or brief reasons when needed. See [examples by use case](references/contexts.md).
 
-For each consequential decision left to the user, explain what changes and **what they can see or try to judge it**. When sorting remaining work, point to existing evidence for pending items. Permission to work on other items does not authorize a prototype for these.
+For each consequential decision left to the user, explain what changes and **what they can see or try to judge it**. Use existing evidence for unresolved choices. Permission to change one item does not authorize prototyping another.
 
 - In dialogue, turn the latest answer into a tentative interpretation before asking more. Ground it in an existing example or one concrete moment the user can correct. A reason or reference does not commit them to a design. Avoid a series of preference menus, including in prose. Compare options when requested.
-- For a change the user has authorized, if success depends on how it feels, let them try a small reversible change early, then continue the requested work without waiting unless they set a hold. Match the evidence to the decision (listen to one track in context before adjusting the rest). If they cannot try it, state what remains unverified.
+- For a change the user has authorized, if success depends on how it feels, let them try a small reversible change early, then continue the requested work without waiting unless they set a hold. Match the evidence to the decision. If they cannot try it, state what remains unverified.
 
 Keep independent work moving. Tests, reviews and silence cannot establish the user's preference.
 

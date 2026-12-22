@@ -1,6 +1,6 @@
 # Model differences and selection
 
-Checked 2026-12-23 JST. See [sources.md](sources.md) for the scope of each check. Use this guide when a model is named or choosing one is in scope. Examples illustrate how to adapt the request. They do not predict relative performance on the user's account.
+Checked 2026-12-23. See [sources.md](sources.md) for the scope of each check. Use this guide when a model is named or choosing one is in scope. Examples illustrate how to adapt the request. They do not predict relative performance on the user's account.
 
 ## Product controls
 
@@ -36,13 +36,13 @@ Consider Astra for work spanning services, visual design or conflicting evidence
 - For visual motion, specify what to observe between frames as well as the final state.
 - For a recording, identify the event, time origin and evidence to locate. In Responses, `video_read` can inspect both frames and embedded audio from the same video. Check which samples actually returned before claiming precise timing. A read may return only one modality. Direct audio input suits standalone recordings. (S7, S29, S31, S32)
 
-**Example** — “Reproduce and fix the annotation drift during a vertical drag. Check alignment during movement, the final position and Undo. Identify any state you could not observe.”
+**Example** — “Fix the flicker as the calendar switches months. Check the day headings during the transition and their alignment with dates when it ends. Identify any state you could not observe.”
 
 ## GPT-6.2 Sol
 
 For everyday coding, document work and planning across sources, supply the relevant inputs and a way to verify completion. Identify the authoritative source when inputs disagree. Separate Astra observations from family-wide advice in the 6.2 guide. (S1, S4, S8, S11)
 
-**Example** — “Review this diff for changes that would prevent reading the existing save format. Report only those regressions with the affected lines and triggering conditions. Leave files unchanged.”
+**Example** — “Review this diff for changes that would put events in the wrong order across year boundaries. Report only those regressions with the affected lines and triggering conditions. Leave files unchanged.”
 
 ## GPT-6.1 Terra
 

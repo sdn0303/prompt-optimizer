@@ -42,7 +42,7 @@ The [Claude marketplace entry](../.claude-plugin/marketplace.json) and [Codex ma
 
 - **A decision both skills make.** Check both workflows and test the same input against each. Keep the instructions each skill needs within its directory. A shared document under `docs/` would be missing from standalone installs.
 - **A provider-specific behavior.** Update that skill's reference and local source record. A source ID has meaning only within its own skill.
-- **A recurring failure.** Add a representative case to the evaluation guide and explain which action or decision should change. Check that the fix also preserves a nearby valid request.
+- **A recurring failure.** Add an independently written fictional case to the evaluation guide and explain which action or decision should change. Check that the fix also preserves a nearby valid request.
 - **A design hypothesis.** Record the rationale, limits and possible counterexamples in the [research notes](research/README.md) or a proposal. Measure the effect before claiming a benefit.
 
 [Contribution guide](../CONTRIBUTING.md) · [Current workflow](workflow.md) · [Documentation](README.md)

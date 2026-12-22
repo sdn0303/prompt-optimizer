@@ -33,9 +33,9 @@ For an open design problem, consider whether an existing feature would remove th
 
 Preserve the user's objective, concrete reasons, explicit constraints and what counts as completion. Resolve contradictions against the original decisions where available. Distinguish suggestions from commitments and apply a correction only to the part it changes. Keep the requested scope even when a simpler approach looks promising.
 
-> **Request** — “Maybe cache the results. The real problem is losing my place when I go back. Actually, skip the cache. Keep the URL format. Just review it.”
+> **Request** — “Maybe sort by title. The real problem is that some January events appear before December events from the previous year. Actually, skip the title idea. Keep the date format. Just review it.”
 >
-> **Rewrite** — “Review why going back loses the reader's place. Identify the conditions that trigger it and explain how to preserve the existing URL format. Leave the code unchanged.”
+> **Rewrite** — “Review why events appear out of order across a year boundary. Identify the conditions that trigger the problem and explain how to preserve the existing date format. Leave the code unchanged.”
 
 The discarded technique can matter in a handoff if someone might repeat an expensive failed experiment. Here the user only floated it, so it adds nothing to the review.
 

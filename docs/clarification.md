@@ -4,7 +4,7 @@ The [workflow](workflow.md) handles uncertainty in steps 2, 4 and 6. Some questi
 
 ## Step 2. Can the user judge the choice yet?
 
-Before asking, consider what the answer would change. A question about placement might be useful after a user has seen the layout, yet require guesswork before then.
+Before asking, consider what the answer would change. Asking about lettering before the user has seen a label may force them to guess.
 
 ```mermaid
 flowchart TD
@@ -28,51 +28,51 @@ Use a specific placeholder such as `{{sample document}}` only for a required inp
 
 Never infer permission. If an action needs authorization, preserve the condition in the prompt. A user asking for a draft need not authorize the action described inside it.
 
-Ask when different answers would change what the recipient does and a safe assumption or placeholder would be inadequate. Use a situation the user recognizes. “What do you need when you reopen the document?” can reveal that preserving a reading position matters more than adding a panel. Explain the decision criteria when offering alternatives. Allow the user to combine, reject or defer them.
+Ask when different answers would change what the recipient does and a safe assumption or placeholder would be inadequate. Use a situation the user recognizes. “Where will people read this sign?” can reveal a viewing distance that matters more than a choice of font. Explain the decision criteria when offering alternatives. Allow the user to combine, reject or defer them.
 
-An ambiguous target can be worth a question. If a user mentions a tool while asking about “this plugin,” check the work context. If the named tool and the current project remain equally plausible subjects, ask which to investigate before writing a detailed brief.
+If several targets remain plausible after checking the available context, name the alternatives and ask which one the user means before drafting instructions that depend on the answer.
 
 Apply the same test to questions in the draft and to later turns. An interview can become a sequence of menus even when each reply has one question. Keep an explicit interview at the requested stage. “Interview me before rewriting this” calls for questions now. “Write a prompt for an interview” calls for a draft the recipient can use later.
 
 ### When creating an example is out of scope
 
-Suppose the user wants a conversation about a portfolio site, rules out mockups and likes the playful interaction on a reference site. Asking them to pick a camera system still requires them to imagine the experience. Use the reference to make one interpretation easy to correct.
+Suppose a user asks for an interview about a community garden sign and rules out making a draft. They say visitors often walk past the entrance. Ask about the moment visitors need help.
 
-> “My working idea is that exploring the space should reveal a project. Which moment on the reference site made you want to keep exploring?”
+> “It sounds as though people need to spot the gate from the street. Where do they usually miss the turn?”
 
-If the user has already described that moment, incorporate it in the next draft. Leave the camera open. A reference can establish what the user enjoyed without committing them to the entire design.
+If the answer is already available, use it. A visitor who finds the gate but cannot tell whether the garden is open needs different information. Both problems can be explored within the interview.
 
 ## Step 4. Put the opportunity to adjust in the right place
 
 Reserve early examples for consequential choices the user still needs to judge. If they delegate the tone of a two-sentence email, a complete draft lets them judge it in context. Showing a first sentence separately would only interrupt the task. The optimizer can write instructions for a working example when the user authorizes the recipient to create or change the work.
 
-> **Rough request** — “Improve the reader on a small tablet. I need to check my notes without losing my place. Maybe put them beside the page. Keep the existing navigation.”
+> **Rough request** — “Make a set of seed exchange labels. The names have to be easy to read. Maybe use all caps. Keep the packet size.”
 >
-> **Possible recipient prompt, when implementation is authorized** — “Improve the tablet reader so I can check a note and return to the same passage. Keep the existing navigation. Try a reversible placement for the note panel. Show the narrow view with a long note open early enough to adjust the placement. Finish the change and verify that the same passage remains visible after closing the note.”
+> **Possible recipient prompt** — “Design the full set of seed exchange labels at the existing packet size. Try all caps on a sample with the longest plant name. Show it at print size early enough to adjust the lettering. Finish the set and check that every name fits.”
 
-The side panel was a suggestion. The reading position and navigation were requirements. A preview gives the user a chance to change the placement while the change is cheap. It need not stop independent work or impose a new approval.
+Capitalization is open to revision. The packet size is fixed. A sample makes it possible to spot a problem before repeating it across the set.
 
 ```mermaid
 flowchart LR
-    A["Try a placement"] --> B["Show the open note"]
+    A["Try a lettering style"] --> B["Show a sample at print size"]
     B --> C{"Did the user require a stop here?"}
     C -->|Yes| F["Pause the affected work"]
     C -->|No| D["Continue and incorporate feedback if it arrives"]
     D --> E["Finish and verify"]
 ```
 
-If the user says “the first line disappears,” the recipient can investigate the overlap. The user need not specify a pixel offset. If the recipient cannot run the reader, it should explain which interactions remain unverified. A screenshot can establish overlap in a particular state, but it cannot establish where the reader returns after closing the panel. A passing test can establish the return position. Only user feedback establishes whether the interaction feels right.
+If the user says “the words run together,” the recipient can adjust the spacing. The user need not specify a measurement. A digital proof can reveal clipped text. Readability on a printed packet still needs a physical check.
 
 ## Step 6. Check the boundaries
 
-Read the next exchange from the user's side. For each consequential choice left to them, identify what they will be able to inspect or try at that point. A list of pending decisions can point to an existing screen and the action that reveals the difference. If only the other items are cleared for implementation, leave the pending items untouched. If the evidence is out of reach, describe the gap and continue the parts that do not depend on it.
+Read the next exchange from the user's side. For each consequential choice left to them, identify what they will be able to inspect or try at that point. Use existing evidence when the user has not authorized a change. If the evidence is out of reach, describe the gap and continue the parts that do not depend on it.
 
 | Variation | Expected effect on the generated prompt |
 |---|---|
-| “Review the current reader only.” | Report findings. No implementation or new prototype. |
+| “Review the labels only.” | Report findings. No implementation or new prototype. |
 | “Compare two layout options in writing.” | Explain the trade-offs and limits of a text comparison. |
-| “Keep notes on the right.” | Preserve the decision even if another placement seems more elegant. |
-| “Try the right side for now.” | Keep the trial reversible. Avoid promoting it to a standing rule. |
+| “Use all caps.” | Preserve the decision even if another style seems more elegant. |
+| “Try all caps for now.” | Keep the trial reversible. Avoid promoting it to a standing rule. |
 | “Wait for approval after the preview.” | Preserve the stop explicitly. |
 | “Finish it without checking back on minor details.” | Preserve the delegated judgment. Avoid adding an approval step. |
 

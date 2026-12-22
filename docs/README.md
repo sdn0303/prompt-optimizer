@@ -14,7 +14,7 @@ For installation and commands, start with the [project README](../README.md).
 
 ## One request, two distinct tasks
 
-> In Claude Code, write a prompt for Codex to review the save flow. Report only major regressions and leave the files unchanged.
+> In Claude Code, write a prompt for Codex to review how the calendar sorts events. Report only major regressions and leave the files unchanged.
 
 ```mermaid
 flowchart LR

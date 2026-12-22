@@ -65,8 +65,8 @@ These IDs belong to the GPT skill (`gpt`). The Claude skill (`cld`) has a separa
 
 ## Retrieval history
 
-- 2026-12-13 JST. Reviewed the relevant sections of S1–S30 for product, API and prompting guidance. No comparative performance tests were run.
-- 2026-12-14 JST. Rechecked the model picker, selection examples and Astra migration guidance in S2, S4 and S7 while packaging the English edition.
-- 2026-12-23 JST. Reopened S1–S30 and checked the sections used here. Updated the S27 section link, combined picker, CLI defaults, API effort and conversation state. Added S31–S43 for media, specialist access, release notes, oversight and evaluation. Dates in release notes follow the publisher. No account-specific availability or model performance was tested.
+- 2026-12-13. Reviewed the relevant sections of S1–S30 for product, API and prompting guidance. No comparative performance tests were run.
+- 2026-12-14. Rechecked the model picker, selection examples and Astra migration guidance in S2, S4 and S7 while packaging the English edition.
+- 2026-12-23. Reopened S1–S30 and checked the sections used here. Updated the S27 section link, combined picker, CLI defaults, API effort and conversation state. Added S31–S43 for media, specialist access, release notes, oversight and evaluation. Dates in release notes follow the publisher. No account-specific availability or model performance was tested.
 
 For current availability, check the target account and product documentation. Use individual model pages and migration guides for API parameters, and changelogs for effective dates. Mark unsupported claims as unverified. Keep the requested target and improve the general wording when a source cannot be checked.

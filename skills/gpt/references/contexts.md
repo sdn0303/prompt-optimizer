@@ -10,9 +10,9 @@ Use the relevant example as a starting point. The examples below are original ap
 | Check a changing fact | Check the current official documentation for `{{feature}}` in `{{environment}}`. Cite the section and date. Identify any conditions you could not verify. |
 | Draft a message in Work | Use `{{meeting notes}}` to draft a short email to our partner. Include the agreed actions, omit internal comments and leave it unsent. |
 | Review a change in Codex | Report only major regressions introduced between `{{base}}` and `{{head}}`. Give the location, trigger and impact. Leave all files unchanged. |
-| Implement and verify | Match `{{screen}}` to `{{mockup}}`. Preserve the save action. Check the layout and reopen a saved item. Identify any state you could not observe. |
+| Implement and verify | Add a weekday filter to `{{calendar}}`. Check that clearing the filter restores all events. Identify any state you could not observe. |
 
-For authorized interactive work, make the first useful state easy to try while work continues. Give the user a way to reproduce the moment, such as a local preview and a specific drag gesture. Compare later feedback against the same state. Keep requested device checks. OpenAI's Astra walkthrough illustrates this feedback loop. (S1, S7, S8, S41)
+For authorized interactive work, make the first useful state easy to try while work continues. Give the user a way to reproduce the moment, such as a calendar preview and a filter to toggle. Compare later feedback against the same state. Keep requested device checks. OpenAI's Astra walkthrough illustrates this feedback loop. (S1, S7, S8, S41)
 
 When the user sends feedback mid-task, distinguish a correction to apply now from a separate request to queue. State what changes and what stays fixed. Check the current client's controls before suggesting a shortcut. (S1, S28)
 
